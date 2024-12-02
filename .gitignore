@@ -1,0 +1,6 @@
+# Editors
+.vscode
+
+# Binaries
+*.o
+*.out

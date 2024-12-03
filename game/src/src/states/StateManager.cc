@@ -1,24 +1,30 @@
-#include "StateManager.h"
+#include "../../include/states/StateManager.h"
 
 States StateManager::run(RenderWindow* window)
 {
     states.push(new MainMenuState(window));
     Clock clock;
-    auto const target{milliseconds(1000.0 / FPS)};
+    float deltaTime;
 
     while (!states.empty())
     {
         State* current{states.top()};
-        States result{current->tick(0.0)};
+
+        deltaTime = clock.restart().asSeconds();
+        States result{current->tick(deltaTime)};
 
         switch (result)
         {
-        case ExitState:
+        case Exit:
             break;
-
-        case GameState:
+        case GamePlay:
             break;
-
+        case Pause:
+            break;
+        case Upgrade:
+            break;
+        case GameOver:
+            break;
         default:
             break;
         }

@@ -4,12 +4,12 @@
 
 enum States
 {
-    MainMenuState,
-    GameState,
-    PauseState,
-    UpgradeState,
-    GameOverState,
-    ExitState,
+    MainMenu,
+    GamePlay,
+    Pause,
+    Upgrade,
+    GameOver,
+    Exit,
 };
 
 class State

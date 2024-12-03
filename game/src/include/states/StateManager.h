@@ -1,12 +1,14 @@
 #pragma once
+#include "Common.h"
+#include "GameState.h"
+#include "MainMenuState.h"
 #include "State.h"
-#include <Common.h>
 
 class StateManager
 {
 public:
-    int run();
+    States run(RenderWindow* window);
 
 private:
-    std::stack<State> states{};
+    std::stack<State*> states{};
 };

@@ -1,13 +1,28 @@
 #pragma once
 
+#include "Common.h"
+
+enum States
+{
+    MainMenuState,
+    GameState,
+    PauseState,
+    UpgradeState,
+    GameOverState,
+    ExitState,
+};
+
 class State
 {
 public:
-    State();
+    State(RenderWindow* window);
     virtual ~State();
 
-    int tick(float delta);
+    States tick(float delta);
     void draw() const;
+
+protected:
+    RenderWindow* window;
 
 private:
     virtual void begin() = 0;

@@ -2,6 +2,13 @@
 
 int Game::run() const
 {
+    RenderWindow* window = new RenderWindow(sf::VideoMode(WIDTH, HEIGHT), TITLE);
+
     StateManager state_manager{};
-    return state_manager.run();
+    while (window->isOpen())
+    {
+        state_manager.run(window);
+    }
+
+    return 0;
 }

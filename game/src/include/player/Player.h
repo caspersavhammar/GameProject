@@ -1,8 +1,7 @@
-#ifndef PLAYER_H
-#define PLAYER_H
+#pragma once
 
-#include "../entities/Movable.h"
 #include "Common.h"
+#include "entities/Movable.h"
 
 class Player : public Movable
 {
@@ -17,5 +16,3 @@ private:
     // Weapon currentLeftHandWeapon;
     // Weapon currentRightHandWeapon;
 };
-
-#endif

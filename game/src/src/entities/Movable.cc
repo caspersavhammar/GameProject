@@ -1,4 +1,4 @@
-#include "../../include/entities/Movable.h"
+#include "entities/Movable.h"
 
 void Movable::move()
 {

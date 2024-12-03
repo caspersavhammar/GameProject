@@ -1,11 +1,12 @@
 #pragma once
 
-#include "../Common.h"
+#include "Common.h"
 
 class Sprite
 {
 public:
     Sprite() = default;
+    Sprite(Vector2<float> pos, string path);
     virtual ~Sprite() = default;
 
 protected:

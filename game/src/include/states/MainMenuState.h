@@ -1,12 +1,16 @@
 #pragma once
-#include "State.h"
+#include "states/State.h"
 
 class MainMenuState : public State
 {
 public:
     MainMenuState(RenderWindow* window);
+    ~MainMenuState() override = default;
 
-private:
+    States tick(float deltaTime) override;
+    void draw() const override;
+
+protected:
     void begin() override;
     void end() override;
 };

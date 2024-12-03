@@ -1,4 +1,4 @@
-#include "../../include/states/StateManager.h"
+#include "states/StateManager.h"
 
 States StateManager::run(RenderWindow* window)
 {
@@ -29,4 +29,6 @@ States StateManager::run(RenderWindow* window)
             break;
         }
     }
+
+    return States::Exit;
 }

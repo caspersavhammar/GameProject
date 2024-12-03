@@ -1,6 +1,6 @@
 #pragma once
 #include "Common.h"
-#include "include/states/StateManager.h"
+#include "states/StateManager.h"
 
 class Game
 {

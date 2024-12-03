@@ -9,14 +9,12 @@ add_executable (game
 
 main.cc
 src/src/entities/Sprite.cc
-src/src/entities/Entity.cc
 src/src/entities/Movable.cc
 src/src/states/State.cc
 src/src/states/StateManager.cc
 src/src/states/MainMenuState.cc
 src/src/player/Player.cc
 src/src/Game.cc
-src/src/Common.cc
 )
 
 

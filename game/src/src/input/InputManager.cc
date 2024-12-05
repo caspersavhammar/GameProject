@@ -42,17 +42,24 @@ void InputManager::tick()
         // Shoot
         sf::Vector2i localPosition = Mouse::getPosition();
     }
+
+    if (Keyboard::isKeyPressed(Keyboard::P) || Keyboard::isKeyPressed(Keyboard::Pause))
+    {
+        // Pause the game.
+    }
 }
 
 void InputManager::notify()
 {
-    // if (*currentGState == GamePlay)
+    // if (currentGState == GamePlay)
     // {
     //     // Skicka vidare input till Player.
-    //     // ...
     // }
-    // else if (*currentGState == MainMenu)
+    // else if (currentGState == MainMenu)
     // {
     //     // ...
+    // }
+    // else if (currentGState == Pause)
+    // {
     // }
 }

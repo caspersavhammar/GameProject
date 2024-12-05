@@ -10,7 +10,7 @@ Vector2<float> Player::GetPlayerDir() const
     return direction;
 }
 
-bool Player::canMove(Vector2<float> newPos)
+bool Player::canMove(Vector2f newPos)
 {
     float delta = 0.016667;
 
@@ -22,20 +22,20 @@ bool Player::canMove(Vector2<float> newPos)
     return true;
 }
 
-void Player::move(Vector2<float> newPos)
-{
-    // TODO: använd delta från tick() istället.
-    float delta{0.01666};
+// void Player::move(Vector2f newPos)
+// {
+//     // TODO: använd delta från tick() istället.
+//     float delta{0.01666};
 
-    if (canMove(newPos))
-    {
-        pos.x += direction.x * speed * delta;
-        pos.y += direction.y * speed * delta;
-    }
-}
+//     if (canMove(newPos))
+//     {
+//         pos.x += direction.x * speed * delta;
+//         pos.y += direction.y * speed * delta;
+//     }
+// }
 
 void Player::receiveInput(
-    Vector2<int> const& dir, bool const& atkBtnPressed, bool const& shootBtnPressed, bool const& pauseBtnPressed)
+    Vector2f const& dir, bool const& atkBtnPressed, bool const& shootBtnPressed, bool const& pauseBtnPressed)
 {
     if (dir.x != 0 || dir.y != 0)
     {

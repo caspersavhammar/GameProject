@@ -13,9 +13,9 @@ int StateManager::run(RenderWindow* window)
     {
         State* current = states.top();
 
-        if (inputManager.currentState != current)
+        if (inputManager.getGameState() != current)
         {
-            inputManager.currentState = current;
+            inputManager.setGameState(current);
         }
 
         inputManager.tick();

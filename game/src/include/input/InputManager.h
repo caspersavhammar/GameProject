@@ -7,9 +7,22 @@ class InputManager
 {
 public:
     void tick();
-    State* currentState{};
+
+    State* getGameState() const { return currentState; }
+    void setGameState(State* state) { currentState = state; }
 
 private:
-    Vector2<int> input{};
-    void notify();
+    void handleKeyboardInput();
+    void handleMouseInput();
+    void notify() const;
+
+    Vector2f input{};
+    Vector2i mousePos{};
+
+    bool attackPressed{};
+    bool shootPressed{};
+    bool pausePressed{};
+    bool enterPressed{};
+
+    State* currentState{};
 };

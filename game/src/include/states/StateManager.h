@@ -7,7 +7,9 @@
 class StateManager
 {
 public:
-    States run(RenderWindow* window);
+    int run(RenderWindow* window);
+    void handleEvents(RenderWindow* window) const;
+    void handleResize(RenderWindow* winow) const;
 
 private:
     std::stack<State*> states{};

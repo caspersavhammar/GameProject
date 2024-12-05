@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Sprite.h"
+#include "Collider.h"
 
-class Entity : public Sprite
+class Entity : public Collider
 {
 public:
     Entity() = default;

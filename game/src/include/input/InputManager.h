@@ -1,12 +1,13 @@
 #pragma once
 #include "Common.h"
 #include "player/Player.h"
+#include "states/State.h"
 
 class InputManager
 {
 public:
-    Player* player;
-    void tick(float delta);
+    void tick();
+    State* currentGState;
 
 private:
     Vector2<int> input{};

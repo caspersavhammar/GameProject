@@ -3,6 +3,7 @@
 #include "GameState.h"
 #include "MainMenuState.h"
 #include "State.h"
+#include "input/InputManager.h"
 
 class StateManager
 {
@@ -13,4 +14,5 @@ public:
 
 private:
     std::stack<State*> states{};
+    InputManager inputManager{};
 };

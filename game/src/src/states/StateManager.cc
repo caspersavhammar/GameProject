@@ -13,9 +13,16 @@ int StateManager::run(RenderWindow* window)
     {
         State* current{states.top()};
 
+        if (inputManager.currentGState != current)
+        {
+            inputManager.currentGState = current;
+        }
+        inputManager.tick();
+
         handleEvents(window);
 
         delta = clock.restart().asSeconds();
+
         States result{current->tick(delta)};
         current->draw();
 

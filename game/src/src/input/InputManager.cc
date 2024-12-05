@@ -3,13 +3,8 @@
 using sf::Keyboard;
 using sf::Mouse;
 
-void InputManager::tick(float delta)
+void InputManager::tick()
 {
-    if (!player)
-    {
-        throw std::logic_error("DEBUG_ERROR! InputManager is unable to connect to Player!");
-    }
-
     input.x = 0.f;
     input.y = 0.f;
 
@@ -51,9 +46,13 @@ void InputManager::tick(float delta)
 
 void InputManager::notify()
 {
-    // Skicka vidare input till Player.
-    if (input.x != 0 || input.y != 0)
-    {
-        // player->newDir(input);
-    }
+    // if (*currentGState == GamePlay)
+    // {
+    //     // Skicka vidare input till Player.
+    //     // ...
+    // }
+    // else if (*currentGState == MainMenu)
+    // {
+    //     // ...
+    // }
 }

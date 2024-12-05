@@ -2,7 +2,7 @@
 
 #include "Movable.h"
 
-class Projectile : public Sprite
+class Projectile : public Movable
 {
 public:
     Projectile() = default;

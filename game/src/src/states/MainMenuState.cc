@@ -1,13 +1,19 @@
 #include "states/MainMenuState.h"
 
-MainMenuState::MainMenuState(RenderWindow* window) : State(window)
+MainMenuState::MainMenuState(RenderWindow* window) : State(window, States::MainMenu)
 {
     begin();
 }
 
 States MainMenuState::tick(float deltaTime)
 {
-    return States::MainMenu;
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
+        return States::Exit;
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Enter))
+        return States::GamePlay;
+
+    return state;
 }
 
 void MainMenuState::draw() const

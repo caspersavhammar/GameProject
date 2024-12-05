@@ -1,0 +1,19 @@
+#pragma once
+#include "states/State.h"
+
+class GameState : public State
+{
+public:
+    GameState(RenderWindow* window);
+    ~GameState() override = default;
+
+    States tick(float deltaTime) override;
+    void draw() const override;
+
+protected:
+    void begin() override;
+    void end() override;
+
+private:
+    sf::RectangleShape bg;
+};

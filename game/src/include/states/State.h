@@ -15,11 +15,13 @@ enum States
 class State
 {
 public:
-    State(RenderWindow* window);
+    State(RenderWindow* window, States state);
     virtual ~State();
 
     virtual States tick(float delta) = 0;
     virtual void draw() const = 0;
+
+    States const state;
 
 protected:
     RenderWindow* window;

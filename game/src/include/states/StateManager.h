@@ -7,7 +7,7 @@
 class StateManager
 {
 public:
-    States run(RenderWindow* window);
+    int run(RenderWindow* window);
 
 private:
     std::stack<State*> states{};

@@ -1,17 +1,26 @@
 #include "states/StateManager.h"
 
-States StateManager::run(RenderWindow* window)
+int StateManager::run(RenderWindow* window)
 {
     states.push(new MainMenuState(window));
     Clock clock;
     float deltaTime;
 
-    while (!states.empty())
+    while (!states.empty() && window->isOpen())
     {
         State* current{states.top()};
 
         deltaTime = clock.restart().asSeconds();
         States result{current->tick(deltaTime)};
+
+        sf::Event event;
+        while (window->pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+            {
+                window->close();
+            }
+        }
 
         switch (result)
         {
@@ -30,5 +39,5 @@ States StateManager::run(RenderWindow* window)
         }
     }
 
-    return States::Exit;
+    return 0;
 }

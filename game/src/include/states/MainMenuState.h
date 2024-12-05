@@ -13,4 +13,10 @@ public:
 protected:
     void begin() override;
     void end() override;
+
+private:
+    sf::RectangleShape bg;
+    Font font;
+    Text name{TITLE, font};
+    Text start{"PLAY", font};
 };

@@ -9,11 +9,14 @@
 #include <string>
 
 using sf::Clock;
+using sf::Color;
 using sf::Font;
 using sf::milliseconds;
 using sf::Rect;
 using sf::RenderWindow;
+using sf::Text;
 using sf::Vector2;
+using sf::Vector2f;
 
 using std::cout;
 using std::endl;
@@ -26,5 +29,5 @@ inline int const HEIGHT{1080};
 // Aspect ratio for game view
 inline float const RATIO{static_cast<float>(WIDTH) / HEIGHT};
 
-inline string const TITLE{"Game"};
+inline string const TITLE{"TENTA TERRORS"};
 inline double const FPS{60.0};

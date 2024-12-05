@@ -13,6 +13,8 @@ public:
     void receiveInput(Vector2f const& dir = Vector2f(0.f, 0.f), bool const& atkBtnPressed = false,
         bool const& shootBtnPressed = false, bool const& pauseBtnPressed = false);
 
+    void on_collision(Collider& other) override;
+
 private:
     bool canMove(Vector2f newPos) override;
     void move(Vector2f newPos) override;

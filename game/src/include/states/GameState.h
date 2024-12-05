@@ -1,4 +1,5 @@
 #pragma once
+#include "player/Player.h"
 #include "states/State.h"
 
 class GameState : public State
@@ -16,4 +17,6 @@ protected:
 
 private:
     sf::RectangleShape bg;
+    Player player;
+    sf::CircleShape playerShape;
 };

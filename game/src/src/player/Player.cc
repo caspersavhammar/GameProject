@@ -43,7 +43,7 @@ void Player::receiveInput(
     {
         direction.x = dir.x;
         direction.y = dir.y;
-        // move(direction);
+        move(direction);
     }
 
     if (atkBtnPressed)
@@ -61,3 +61,5 @@ void Player::receiveInput(
         // Pause the game
     }
 }
+
+void Player::on_collision(Collider& other) {}

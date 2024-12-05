@@ -1,6 +1,6 @@
 #include "entities/Movable.h"
 
-void Movable::move()
+void Movable::move(Vector2f newPos)
 {
-    position += (direction * speed);
+    position += (newPos * speed);
 }

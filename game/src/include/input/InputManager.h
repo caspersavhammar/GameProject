@@ -7,7 +7,7 @@ class InputManager
 {
 public:
     void tick();
-    State* currentGState;
+    State* currentGState{};
 
 private:
     Vector2<int> input{};

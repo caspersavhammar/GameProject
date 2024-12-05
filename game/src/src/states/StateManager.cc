@@ -11,12 +11,13 @@ int StateManager::run(RenderWindow* window)
 
     while (!states.empty() && window->isOpen())
     {
-        State* current{states.top()};
+        State* current = states.top();
 
         if (inputManager.currentGState != current)
         {
             inputManager.currentGState = current;
         }
+
         inputManager.tick();
 
         handleEvents(window);

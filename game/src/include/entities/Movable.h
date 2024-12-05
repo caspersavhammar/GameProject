@@ -8,11 +8,12 @@ public:
     Movable() = default;
     virtual ~Movable() = default;
 
-    virtual void move(Vector2<float> newPos);
-    virtual bool canMove(Vector2<float> newPos);
+    virtual void tick(float delta);
+    virtual void move(Vector2f newPos);
+    virtual bool canMove(Vector2f newPos);
 
 protected:
-    Vector2<float> pos;
-    Vector2<float> direction;
+    Vector2f pos;
+    Vector2f direction;
     float speed;
 };

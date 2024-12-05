@@ -13,6 +13,8 @@ OBJ_DIR=$(BIN_DIR)/obj
 
 # Locate all source files
 SRCS := $(shell find $(SRC_DIR) -name '*.cc')
+HDRS := $(shell find $(INC_DIR) -name '*.h')
+
 # Generate object file names
 OBJS := $(SRCS:$(SRC_DIR)/%.cc=$(OBJ_DIR)/%.o)
 
@@ -28,7 +30,7 @@ $(TARGET): main.cc $(OBJS)
 	$(CXX) $(CXXFLAGS) $^ -o $(TARGET) $(SFMLFLAGS)
 
 # Compile all object files
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cc
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cc $(HDRS)
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 

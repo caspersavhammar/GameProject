@@ -34,14 +34,14 @@ void Player::move(Vector2<float> newPos)
     }
 }
 
-void Player::receiveInput(Vector2<int> const& dir = Vector2<int>(0, 0), bool const& atkBtnPressed = false,
-    bool const& shootBtnPressed = false, bool const& pauseBtnPressed = false)
+void Player::receiveInput(
+    Vector2<int> const& dir, bool const& atkBtnPressed, bool const& shootBtnPressed, bool const& pauseBtnPressed)
 {
     if (dir.x != 0 || dir.y != 0)
     {
         direction.x = dir.x;
         direction.y = dir.y;
-        move(direction);
+        // move(direction);
     }
 
     if (atkBtnPressed)

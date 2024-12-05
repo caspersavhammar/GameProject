@@ -7,9 +7,12 @@ class Movable : public Entity
 public:
     Movable() = default;
     virtual ~Movable() = default;
-    virtual void move();
+
+    virtual void move(Vector2<float> newPos);
+    virtual bool canMove(Vector2<float> newPos);
 
 protected:
-    float speed;
+    Vector2<float> pos;
     Vector2<float> direction;
+    float speed;
 };

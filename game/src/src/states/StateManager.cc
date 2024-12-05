@@ -13,6 +13,12 @@ int StateManager::run(RenderWindow* window)
     {
         State* current{states.top()};
 
+        if (inputManager.currentGState != current)
+        {
+            inputManager.currentGState = current;
+        }
+        inputManager.tick();
+
         // TODO: Temporary code, remove when Inputmanager is implemented
         sf::Event event;
         while (window->pollEvent(event))
@@ -20,6 +26,7 @@ int StateManager::run(RenderWindow* window)
                 window->close();
 
         delta = clock.restart().asSeconds();
+
         States result{current->tick(delta)};
         current->draw();
 

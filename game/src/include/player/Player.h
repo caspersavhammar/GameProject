@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../Common.h"
-#include "../entities/Movable.h"
+#include "Common.h"
+#include "entities/Movable.h"
 
 class Player : public Movable
 {

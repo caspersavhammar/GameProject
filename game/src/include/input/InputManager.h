@@ -1,8 +1,6 @@
-#ifndef INPUTMANAGER_H
-#define INPUTMANAGER_H
-
-#include "../Common.h"
-#include "../player/Player.h"
+#pragma once
+#include "Common.h"
+#include "player/Player.h"
 
 class InputManager
 {
@@ -14,5 +12,3 @@ private:
     Vector2<int> input{};
     void notify();
 };
-
-#endif

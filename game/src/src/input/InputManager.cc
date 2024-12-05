@@ -1,4 +1,4 @@
-#include "../../include/input/InputManager.h"
+#include "input/InputManager.h"
 
 using sf::Keyboard;
 using sf::Mouse;
@@ -54,6 +54,6 @@ void InputManager::notify()
     // Skicka vidare input till Player.
     if (input.x != 0 || input.y != 0)
     {
-        player->newDir(input);
+        // player->newDir(input);
     }
 }

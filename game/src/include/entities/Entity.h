@@ -7,7 +7,7 @@ class Entity : public Collider
 public:
     Entity() = default;
     virtual ~Entity() = default;
-    virtual void on_collision(Entity& other) = 0;
+    virtual void on_collision(Collider& other) = 0;
 
 protected:
     Rect<float> collider;

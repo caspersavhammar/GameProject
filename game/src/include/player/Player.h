@@ -6,15 +6,17 @@
 class Player : public Movable
 {
 public:
-    Vector2<float> GetPlayerPos() const;
-    Vector2<float> GetPlayerDir() const;
+    ~Player() = default;
+    Vector2f getPlayerPos() const;
+    Vector2f getPlayerDir() const;
 
     void receiveInput(Vector2f const& dir = Vector2f(0.f, 0.f), bool const& atkBtnPressed = false,
         bool const& shootBtnPressed = false, bool const& pauseBtnPressed = false);
 
 private:
-    bool canMove(Vector2<float> newPos) override;
-    void move(Vector2<float> newPos) override;
+    bool canMove(Vector2f newPos) override;
+    void move(Vector2f newPos) override;
+    void tick(float delta) override;
     // Weapon currentLeftHandWeapon;
     // Weapon currentRightHandWeapon;
 };

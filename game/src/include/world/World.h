@@ -8,7 +8,7 @@ class World
 {
 public:
     World() = default;
-    World(int const height, int const width, std::map<Vector2<int>, Sprite> const& world);
+    World(int const height, int const width, vector<pair<Vector2i, Sprite>> const& world);
 
     void update();
 
@@ -19,5 +19,5 @@ private:
     int height;
     int width;
 
-    std::map<Vector2<int>, Sprite> world; 
+    vector<pair<Vector2i, Sprite>> world;
 };

@@ -2,11 +2,10 @@
 
 #include "Excepetions.h"
 #include <SFML/Graphics.hpp>
-#include <SFML/Graphics/Rect.hpp>
-#include <SFML/System/Vector2.hpp>
 #include <iostream>
 #include <stack>
 #include <string>
+#include <vector>
 
 using sf::Clock;
 using sf::Color;
@@ -17,10 +16,13 @@ using sf::RenderWindow;
 using sf::Text;
 using sf::Vector2;
 using sf::Vector2f;
+using sf::Vector2i;
 
 using std::cout;
 using std::endl;
+using std::pair;
 using std::string;
+using std::vector;
 
 // Viritual size of game board
 inline int const WIDTH{1920};

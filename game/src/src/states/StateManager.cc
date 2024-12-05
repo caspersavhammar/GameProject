@@ -13,25 +13,33 @@ int StateManager::run(RenderWindow* window)
     {
         State* current = states.top();
 
-        if (inputManager.currentGState != current)
+        if (inputManager.currentState != current)
         {
-            inputManager.currentGState = current;
+            inputManager.currentState = current;
         }
 
         inputManager.tick();
-
         handleEvents(window);
 
         delta = clock.restart().asSeconds();
-
         States result{current->tick(delta)};
         current->draw();
+
+        auto wait{target - clock.getElapsedTime()};
+        sf::sleep(wait);
+
+        if (result == current->state)
+        {
+            continue;
+        }
 
         switch (result)
         {
         case Exit:
             states.pop();
+            break;
         case GamePlay:
+            states.push(new GameState(window));
             break;
         case Pause:
             break;
@@ -42,9 +50,6 @@ int StateManager::run(RenderWindow* window)
         default:
             break;
         }
-
-        auto wait{target - clock.getElapsedTime()};
-        sf::sleep(wait);
     }
 
     return 0;

@@ -17,7 +17,12 @@ using std::cout;
 using std::endl;
 using std::string;
 
+// Viritual size of game board
 inline int const WIDTH{1920};
 inline int const HEIGHT{1080};
+
+// Aspect ratio for game view
+inline float const RATIO{static_cast<float>(WIDTH) / HEIGHT};
+
 inline string const TITLE{"Game"};
 inline double const FPS{60.0};

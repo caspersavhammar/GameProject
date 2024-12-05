@@ -1,11 +1,11 @@
 #include "player/Player.h"
 
-Vector2<float> Player::GetPlayerPos() const
+Vector2<float> Player::getPlayerPos() const
 {
     return pos;
 }
 
-Vector2<float> Player::GetPlayerDir() const
+Vector2<float> Player::getPlayerDir() const
 {
     return direction;
 }

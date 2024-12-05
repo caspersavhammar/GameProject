@@ -3,29 +3,30 @@
 int StateManager::run(RenderWindow* window)
 {
     states.push(new MainMenuState(window));
+
+    auto const target{milliseconds(1000.0 / FPS)};
+
     Clock clock;
-    float deltaTime;
+    float delta;
 
     while (!states.empty() && window->isOpen())
     {
         State* current{states.top()};
 
-        deltaTime = clock.restart().asSeconds();
-        States result{current->tick(deltaTime)};
-
+        // TODO: Temporary code, remove when Inputmanager is implemented
         sf::Event event;
         while (window->pollEvent(event))
-        {
             if (event.type == sf::Event::Closed)
-            {
                 window->close();
-            }
-        }
+
+        delta = clock.restart().asSeconds();
+        States result{current->tick(delta)};
+        current->draw();
 
         switch (result)
         {
         case Exit:
-            break;
+            states.pop();
         case GamePlay:
             break;
         case Pause:
@@ -37,6 +38,9 @@ int StateManager::run(RenderWindow* window)
         default:
             break;
         }
+
+        auto wait{target - clock.getElapsedTime()};
+        sf::sleep(wait);
     }
 
     return 0;

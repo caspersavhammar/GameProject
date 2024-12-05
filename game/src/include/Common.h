@@ -9,10 +9,12 @@
 #include <string>
 
 using sf::Clock;
+using sf::Font;
 using sf::milliseconds;
 using sf::Rect;
 using sf::RenderWindow;
 using sf::Vector2;
+
 using std::cout;
 using std::endl;
 using std::string;

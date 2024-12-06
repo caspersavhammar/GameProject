@@ -5,16 +5,10 @@ project (game
   LANGUAGES CXX)
 
 
-add_executable (game
+FILE(GLOB_RECURSE ccfiles CollisionManager.cc)
 
-main.cc
-src/src/entities/Sprite.cc
-src/src/entities/Movable.cc
-src/src/states/State.cc
-src/src/states/StateManager.cc
-src/src/states/MainMenuState.cc
-src/src/player/Player.cc
-src/src/Game.cc
+add_executable (game
+${ccfiles}
 )
 
 
@@ -35,6 +29,7 @@ src/src/enemy
 src/src/states
 src/src/player
 src/src/world
+src/src/input
 src/include
 src/include/entities
 src/include/weapons

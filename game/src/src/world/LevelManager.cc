@@ -24,8 +24,9 @@ World LevelManager::loadLvl(string const& lvlName)
         {
             Vector2i coord{x, height};
 
-            int xPos{x * TILE};
-            int yPos{height * TILE};
+            float xPos{static_cast<float>(x * TILE)};
+            float yPos{static_cast<float>(height * TILE)};
+
             switch (c)
             {
             case 'g':

@@ -20,19 +20,19 @@ void InputManager::tick()
     handleMouseInput();
 
     if (input.x != 0 || input.y != 0)
-        events.push_back({InputEvent::Move, {input.x, input.y}});
+        events.push_back({InputEvent::Move, {input.x, input.y}, {0, 0}});
 
     if (shootJustPressed)
-        events.push_back({InputEvent::Shoot, {mousePos.x, mousePos.y}});
+        events.push_back({InputEvent::Shoot, {0, 0}, mousePos});
 
     if (attackJustPressed)
-        events.push_back({InputEvent::Attack});
+        events.push_back({InputEvent::Attack, {0, 0}, {0, 0}});
     if (pauseJustPressed)
-        events.push_back({InputEvent::Pause});
+        events.push_back({InputEvent::Pause, {0, 0}, {0, 0}});
     if (enterJustPressed)
-        events.push_back({InputEvent::Enter});
+        events.push_back({InputEvent::Enter, {0, 0}, {0, 0}});
     if (escapeJustPressed)
-        events.push_back({InputEvent::Escape});
+        events.push_back({InputEvent::Escape, {0, 0}, {0, 0}});
 }
 
 void InputManager::handleKeyboardInput()

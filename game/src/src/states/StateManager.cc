@@ -48,7 +48,7 @@ void StateManager::updateInputState(State* current)
 
 void StateManager::handeStateChange(States const result)
 {
-    if (result == states.top()->state)
+    if (result == states.top()->getState())
         return;
 
     switch (result)
@@ -68,6 +68,8 @@ void StateManager::handeStateChange(States const result)
     case GameOver:
         popState();
         pushState(new GameOverState(window));
+        break;
+    default:
         break;
     }
 }
@@ -133,6 +135,8 @@ void StateManager::handleInput(const vector<InputEvent>& inputEvents)
             break;
         case InputEvent::Pause:
             cout << "Pausing" << endl;
+            break;
+        default:
             break;
         }
     }

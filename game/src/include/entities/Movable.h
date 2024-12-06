@@ -9,7 +9,7 @@ public:
     virtual ~Movable() = default;
 
     virtual void tick(float delta);
-    virtual void move(Vector2f newPos) = 0;
+    virtual void move(Vector2f newPos, float delta);
     virtual bool canMove(Vector2f newPos);
     virtual void on_collision(Collider& other) = 0;
 

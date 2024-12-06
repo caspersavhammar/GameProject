@@ -10,7 +10,6 @@
 using sf::Clock;
 using sf::Color;
 using sf::Font;
-using sf::milliseconds;
 using sf::Rect;
 using sf::RenderWindow;
 using sf::Sprite;

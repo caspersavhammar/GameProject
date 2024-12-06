@@ -2,7 +2,7 @@
 
 World LevelManager::loadLvl(string const& lvlName)
 {
-    vector<pair<Vector2i, sf::Sprite>> level{};
+    vector<pair<Vector2i, Sprite>> level{};
 
     int height{0};
     int width{};

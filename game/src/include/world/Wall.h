@@ -2,7 +2,7 @@
 
 #include "Common.h"
 
-class Wall : public sf::Sprite
+class Wall : public Sprite
 {
 public:
     Wall(float const x, float const y);

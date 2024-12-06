@@ -1,6 +1,6 @@
 #include "world/World.h"
 
-World::World(int const height, int const width, vector<pair<Vector2i, sf::Sprite>> &tiles) :
+World::World(int const height, int const width, vector<pair<Vector2i, Sprite>>& tiles) :
     height{height}, width{width}, tiles{tiles} {};
 
 // void World::update()
@@ -9,7 +9,7 @@ World::World(int const height, int const width, vector<pair<Vector2i, sf::Sprite
 //     return;
 // }
 
-vector<pair<Vector2i, sf::Sprite>> World::getWorld() const 
+vector<pair<Vector2i, Sprite>> World::getWorld() const
 {
     return tiles;
 }

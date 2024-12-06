@@ -10,7 +10,7 @@ StateManager::~StateManager()
 int StateManager::run()
 {
     states.push(new MainMenuState(window));
-    Time const target{milliseconds(1000.0 / FPS)};
+    Time const target{sf::milliseconds(1000.0 / FPS)};
     Clock clock;
 
     while (!states.empty() && window->isOpen())

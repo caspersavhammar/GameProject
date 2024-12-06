@@ -5,7 +5,7 @@ PauseState::PauseState(RenderWindow* window) : State(window, States::Pause)
     begin();
 }
 
-States PauseState::tick(float deltaTime)
+States PauseState::tick(float delta)
 {
     return state;
 }

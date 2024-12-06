@@ -5,7 +5,7 @@ UpgradeState::UpgradeState(RenderWindow* window) : State(window, States::Upgrade
     begin();
 }
 
-States UpgradeState::tick(float deltaTime)
+States UpgradeState::tick(float delta)
 {
     return state;
 }

@@ -5,7 +5,7 @@ GameState::GameState(RenderWindow* window) : State(window, States::GamePlay)
     begin();
 }
 
-States GameState::tick(float deltaTime)
+States GameState::tick(float delta)
 {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
         return States::Exit;

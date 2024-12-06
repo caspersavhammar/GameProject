@@ -5,7 +5,7 @@ MainMenuState::MainMenuState(RenderWindow* window) : State(window, States::MainM
     begin();
 }
 
-States MainMenuState::tick(float deltaTime)
+States MainMenuState::tick(float delta)
 {
     // TODO: This should be handled by InputManager later.
 

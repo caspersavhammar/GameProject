@@ -5,7 +5,7 @@ GameOverState::GameOverState(RenderWindow* window) : State(window, States::GameO
     begin();
 }
 
-States GameOverState::tick(float deltaTime)
+States GameOverState::tick(float delta)
 {
     return state;
 }

@@ -1,8 +1,8 @@
 #include "states/GameState.h"
 
-GameState::GameState(RenderWindow* window) : State(window, States::GamePlay), levelManager{}
+GameState::GameState(RenderWindow* window) : State(window, States::GamePlay), level{}
 {
-    world = levelManager.loadLvl("1.level");
+    world = level.loadLvl("1.level");
     begin();
 }
 
@@ -11,8 +11,7 @@ States GameState::tick(float delta)
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
         return States::Exit;
 
-    player.receiveInput(Vector2f{-1, -1}, false, false, false);
-    playerShape.setPosition(player.getPlayerPos());
+    player.tick(delta);
 
     return state;
 }
@@ -20,24 +19,24 @@ States GameState::tick(float delta)
 void GameState::draw() const
 {
     window->clear();
-    window->draw(bg);
 
     for (auto& tile : world.getWorld())
     {
         window->draw(tile.second);
     }
 
-    window->draw(playerShape);
+    window->draw(player);
     window->display();
 }
 
-void GameState::begin()
+void GameState::handleInput(const InputEvent& event)
 {
-    bg.setSize(Vector2f(WIDTH, HEIGHT));
-    bg.setFillColor(Color::White);
-    playerShape.setRadius(32);
-    playerShape.setFillColor(Color::Red);
-    playerShape.setOrigin(32, 32);
+    if (event.type == InputEvent::Move)
+    {
+        player.setDirection(event.direction);
+    }
 }
+
+void GameState::begin() {}
 
 void GameState::end() {}

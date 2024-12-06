@@ -11,15 +11,14 @@ public:
 
     States tick(float delta) override;
     void draw() const override;
+    void handleInput(const InputEvent& event);
 
 protected:
     void begin() override;
     void end() override;
 
 private:
-    sf::RectangleShape bg;
-    Player player;
-    sf::CircleShape playerShape;
-    LevelManager levelManager;
+    LevelManager level;
     World world;
+    Player player;
 };

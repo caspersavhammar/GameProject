@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Entity.h"
-#include <vector>
+#include "Common.h"
+#include "entities/Entity.h"
 
 class CollisionManager
 {
@@ -13,5 +13,5 @@ public:
 
 private:
     bool checkCollision(Entity* first, Entity* second);
-    std::vector<Entity*> colliders;
+    vector<Entity*> colliders;
 };

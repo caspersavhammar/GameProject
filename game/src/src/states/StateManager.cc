@@ -120,26 +120,39 @@ void StateManager::handleResize() const
 
 void StateManager::handleInput(const vector<InputEvent>& inputEvents)
 {
-    for (const auto& event : inputEvents)
+    if (states.empty())
+        return;
+
+    GameState* gameState = dynamic_cast<GameState*>(states.top());
+
+    if (gameState)
     {
-        switch (event.type)
+        for (const auto& event : inputEvents)
         {
-        case InputEvent::Move:
-            cout << "Moving in direction: " << event.direction.x << ", " << event.direction.y << endl;
-            break;
-        case InputEvent::Shoot:
-            cout << "Shooting towards position: " << event.mousePos.x << ", " << event.mousePos.y << endl;
-            break;
-        case InputEvent::Attack:
-            cout << "Attack" << endl;
-            break;
-        case InputEvent::Pause:
-            cout << "Pausing" << endl;
-            break;
-        default:
-            break;
+            gameState->handleInput(event);
         }
     }
+
+    // for (const auto& event : inputEvents)
+    // {
+    //     switch (event.type)
+    //     {
+    //     case InputEvent::Move:
+    //         cout << "Moving in direction: " << event.direction.x << ", " << event.direction.y << endl;
+    //         break;
+    //     case InputEvent::Shoot:
+    //         cout << "Shooting towards position: " << event.mousePos.x << ", " << event.mousePos.y << endl;
+    //         break;
+    //     case InputEvent::Attack:
+    //         cout << "Attack" << endl;
+    //         break;
+    //     case InputEvent::Pause:
+    //         cout << "Pausing" << endl;
+    //         break;
+    //     default:
+    //         break;
+    //     }
+    // }
 }
 
 void StateManager::pushState(State* state)

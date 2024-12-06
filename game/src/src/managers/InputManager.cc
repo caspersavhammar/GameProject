@@ -79,7 +79,7 @@ void InputManager::handleKeyboardInput()
         {
             enterJustPressed = true;
         }
-        enterPressed = false;
+        enterPressed = true;
     }
     else
     {
@@ -90,8 +90,9 @@ void InputManager::handleKeyboardInput()
     {
         if (!escapePressed)
         {
-            escapeJustPressed = false;
+            escapeJustPressed = true;
         }
+        escapePressed = true;
     }
     else
     {

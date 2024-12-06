@@ -1,10 +1,8 @@
 #include "managers/CollisionManager.h"
-#include "Common.h"
-#include "Entity.h"
 
 void CollisionManager::update()
 {
-    std::vector<Entity*> tmp{colliders};
+    vector<Entity*> tmp{colliders};
 
     for (Entity* collider : colliders)
     {
@@ -12,7 +10,7 @@ void CollisionManager::update()
 
         for (Entity* collidas : tmp)
         {
-            cout << collidas->getHP() << std::endl;
+            cout << collidas->getHP() << endl;
 
             if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
             {
@@ -20,7 +18,7 @@ void CollisionManager::update()
                 collidas->on_collision(*collider);
             };
         }
-        cout << std::endl;
+        cout << endl;
     };
 }
 

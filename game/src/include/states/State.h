@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Common.h"
+#include "InputEvents.h"
 
 enum States
 {

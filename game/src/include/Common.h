@@ -1,8 +1,9 @@
 #pragma once
 
 #include "Excepetions.h"
+
 #include <SFML/Graphics.hpp>
-#include <SFML/Graphics/Rect.hpp>
+#include <cmath>
 #include <iostream>
 #include <stack>
 #include <string>
@@ -12,14 +13,12 @@ using sf::Clock;
 using sf::Color;
 using sf::Font;
 using sf::IntRect;
-using sf::milliseconds;
 using sf::Rect;
 using sf::RenderWindow;
 using sf::Sprite;
 using sf::Text;
 using sf::Texture;
 using sf::Time;
-using sf::Vector2;
 using sf::Vector2f;
 using sf::Vector2i;
 

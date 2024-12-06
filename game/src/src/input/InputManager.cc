@@ -5,61 +5,44 @@ using sf::Mouse;
 
 void InputManager::tick()
 {
+    events.clear();
+
     input.x = 0.f;
     input.y = 0.f;
 
-    if (Keyboard::isKeyPressed(Keyboard::Up) || Keyboard::isKeyPressed(Keyboard::W))
-    {
-        // Move Character Up
-        input.y = 1.f;
-    }
+    handleKeyboardInput();
+    handleMouseInput();
 
-    if (Keyboard::isKeyPressed(Keyboard::Left) || Keyboard::isKeyPressed(Keyboard::A))
-    {
-        // Move Character Left
-        input.x = 1.f;
-    }
+    if (input.x != 0 || input.y != 0)
+        events.push_back({InputEvent::Move, {input.x, input.y}});
 
-    if (Keyboard::isKeyPressed(Keyboard::Down) || Keyboard::isKeyPressed(Keyboard::S))
-    {
-        // Move Character Down
-        input.y = 1.f;
-    }
-
-    if (Keyboard::isKeyPressed(Keyboard::Right) || Keyboard::isKeyPressed(Keyboard::D))
-    {
-        // Move Character Right
-        input.x = 1.f;
-    }
-
-    if (Keyboard::isKeyPressed(Keyboard::Space))
-    {
-        // Attack
-    }
-
-    if (Mouse::isButtonPressed(Mouse::Left))
-    {
-        // Shoot
-        sf::Vector2i localPosition = Mouse::getPosition();
-    }
-
-    if (Keyboard::isKeyPressed(Keyboard::P) || Keyboard::isKeyPressed(Keyboard::Escape))
-    {
-        // Pause the game.
-    }
+    if (attackPressed)
+        events.push_back({InputEvent::Attack});
+    if (pausePressed)
+        events.push_back({InputEvent::Pause});
+    if (shootPressed)
+        events.push_back({InputEvent::Shoot});
 }
 
-void InputManager::notify()
+void InputManager::handleKeyboardInput()
 {
-    // if (currentState == GamePlay)
-    // {
-    //     // Skicka vidare input till Player.
-    // }
-    // else if (currentState == MainMenu)
-    // {
-    //     // ...
-    // }
-    // else if (currentState == Pause)
-    // {
-    // }
+    if (Keyboard::isKeyPressed(Keyboard::Up) || Keyboard::isKeyPressed(Keyboard::W))
+        input.y = -1.f;
+    if (Keyboard::isKeyPressed(Keyboard::Down) || Keyboard::isKeyPressed(Keyboard::S))
+        input.y = 1.f;
+    if (Keyboard::isKeyPressed(Keyboard::Left) || Keyboard::isKeyPressed(Keyboard::A))
+        input.x = -1.f;
+    if (Keyboard::isKeyPressed(Keyboard::Right) || Keyboard::isKeyPressed(Keyboard::D))
+        input.x = 1.f;
+
+    attackPressed = Keyboard::isKeyPressed(Keyboard::Space);
+    pausePressed = Keyboard::isKeyPressed(Keyboard::P) || Keyboard::isKeyPressed(Keyboard::Escape);
+    enterPressed = Keyboard::isKeyPressed(Keyboard::Enter);
+    escapePressed = Keyboard::isKeyPressed(Keyboard::Escape);
+}
+
+void InputManager::handleMouseInput()
+{
+    shootPressed = Mouse::isButtonPressed(Mouse::Left);
+    mousePos = Mouse::getPosition();
 }

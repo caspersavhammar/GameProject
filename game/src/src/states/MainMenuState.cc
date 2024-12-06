@@ -7,6 +7,8 @@ MainMenuState::MainMenuState(RenderWindow* window) : State(window, States::MainM
 
 States MainMenuState::tick(float deltaTime)
 {
+    // TODO: This should be handled by InputManager later.
+
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
         return States::Exit;
 

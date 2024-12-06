@@ -17,7 +17,7 @@ public:
 
 private:
     bool canMove(Vector2f newPos) override;
-    void move(Vector2f newPos) override;
+    void move(Vector2f newPos, float delta) override;
     void tick(float delta) override;
     // Weapon currentLeftHandWeapon;
     // Weapon currentRightHandWeapon;

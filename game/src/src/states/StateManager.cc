@@ -13,13 +13,13 @@ int StateManager::run(RenderWindow* window)
     {
         State* current = states.top();
 
-        if (inputManager.currentState != current)
-        {
-            inputManager.currentState = current;
-        }
+        // Kontrollera att inputManager använder rätt State.
+        if (inputManager.getGameState() != current)
+            inputManager.setGameState(current);
 
+        handleEvents(window, inputManager);
         inputManager.tick();
-        handleEvents(window);
+        handleInput(inputManager.getEvents());
 
         delta = clock.restart().asSeconds();
         States result{current->tick(delta)};
@@ -63,7 +63,7 @@ int StateManager::run(RenderWindow* window)
     return 0;
 }
 
-void StateManager::handleEvents(RenderWindow* window) const
+void StateManager::handleEvents(RenderWindow* window, InputManager inputManager) const
 {
     sf::Event event;
     while (window->pollEvent(event))
@@ -75,6 +75,9 @@ void StateManager::handleEvents(RenderWindow* window) const
         else if (event.type == sf::Event::Resized)
         {
             handleResize(window);
+        }
+        else if (event.type == sf::Event::KeyPressed)
+        {
         }
     }
 }
@@ -108,4 +111,26 @@ void StateManager::handleResize(RenderWindow* window) const
 
     view.setViewport(sf::FloatRect(x, y, width, height));
     window->setView(view);
+}
+
+void StateManager::handleInput(const vector<InputEvent>& inputEvents)
+{
+    for (const auto& event : inputEvents)
+    {
+        switch (event.type)
+        {
+        case InputEvent::Move:
+            cout << "Moving in direction " << event.direction.x << ", " << event.direction.y << endl;
+            break;
+        case InputEvent::Attack:
+            cout << "Attack" << endl;
+            break;
+        case InputEvent::Pause:
+            cout << "Pausing" << endl;
+            break;
+        case InputEvent::Shoot:
+            cout << "Shooting" << endl;
+            break;
+        }
+    }
 }

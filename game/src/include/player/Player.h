@@ -1,9 +1,9 @@
 #pragma once
 
 #include "Common.h"
-#include "entities/Movable.h"
+#include "Entity.h"
 
-class Player : public Movable
+class Player : public Entity
 {
 public:
     ~Player() = default;
@@ -13,12 +13,14 @@ public:
     void receiveInput(Vector2f const& dir = Vector2f(0.f, 0.f), bool const& atkBtnPressed = false,
         bool const& shootBtnPressed = false, bool const& pauseBtnPressed = false);
 
-    void on_collision(Collider& other) override;
+    void on_collision(Entity& other) override;
 
 private:
-    bool canMove(Vector2f newPos) override;
-    void move(Vector2f newPos, float delta) override;
-    void tick(float delta) override;
+    bool canMove(Vector2f newPos);
+    void move(Vector2f newPos, float delta);
+    void tick(float delta);
+    Vector2f direction;
+    Vector2f speed;
     // Weapon currentLeftHandWeapon;
     // Weapon currentRightHandWeapon;
 };

@@ -1,7 +1,8 @@
 #include "states/GameState.h"
 
-GameState::GameState(RenderWindow* window) : State(window, States::GamePlay)
+GameState::GameState(RenderWindow* window) : State(window, States::GamePlay), levelManager{}
 {
+    world = levelManager.loadLvl("level1.txt"); // initieras på fel sätt. Osäker på hur man ska göra
     begin();
 }
 
@@ -20,6 +21,13 @@ void GameState::draw() const
 {
     window->clear();
     window->draw(bg);
+
+    for (auto& tile : world.getWorld())
+    {
+        window->draw(tile.second);
+    }
+
+    window->draw(sprite);
     window->draw(playerShape);
     window->display();
 }
@@ -31,6 +39,9 @@ void GameState::begin()
     playerShape.setRadius(32);
     playerShape.setFillColor(Color::Red);
     playerShape.setOrigin(32, 32);
+    sprite.setPosition(100, 100);
+    tmp.loadFromFile("assets/wall.png");
+    sprite.setTexture(tmp);
 }
 
 void GameState::end() {}

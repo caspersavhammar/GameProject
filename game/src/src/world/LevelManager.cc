@@ -2,7 +2,7 @@
 
 World LevelManager::loadLvl(string const& lvlName)
 {
-    vector<pair<Vector2i, Sprite>> level{};
+    vector<pair<Vector2i, sf::Sprite>> level{};
 
     int height{0};
     int width{};
@@ -16,35 +16,36 @@ World LevelManager::loadLvl(string const& lvlName)
         // kanske borde kasta ett fel istället för cerr
     }
 
-    char c{};
+    // char c{};
+    string line{};
     int x{0};
-
-    while (lvlFile >> c)
+    while (getline(lvlFile, line))
     {
-        Vector2i coord{x, height};
-        if (c == 'g')
+        // while (lvlFile >> c)
+        for (char c : line)
         {
-            Grass grass{static_cast<float>(x) * tileSize, static_cast<float>(height) * tileSize};
+            // populerar level
+            Vector2i coord{x, height};
+            // if (c == 'g')
+            // {
+            //     Grass grass{static_cast<float>(x) * tileSize, static_cast<float>(height) * tileSize};
 
-            level.push_back(std::make_pair(Vector2i{x, height}, grass));
-        }
-        else if (c == 'w')
-        {
-            Wall wall{static_cast<float>(x) * tileSize, static_cast<float>(height) * tileSize};
-            level.push_back(std::make_pair(Vector2i{x, height}, wall));
-        }
+            //     level.push_back(std::make_pair(Vector2i{x, height}, grass));
+            // }
+            if (c == 'w')
+            {
+                Wall wall{static_cast<float>(x) * tileSize, static_cast<float>(height) * tileSize};
+                level.push_back(std::make_pair(Vector2i{x, height}, wall));
+            }
 
-        ++x;
-        if (x > width)
-        {
-            x = width;
+            // beräknar width
+            ++x;
+            if (x > width)
+            {
+                width = x;
+            }
         }
-
-        if (c == '\n')
-        {
-            ++height;
-            x = 0;
-        }
+        ++height;
     }
 
     World world{height, width, level};

@@ -1,3 +1,14 @@
 #include "world/Wall.h"
 
-Wall::Wall(float const x, float const y) : Sprite{Vector2f{x, y}, "/img/wall.png"} {}
+Texture Wall::texture;
+
+Wall::Wall(float const x, float const y) : Sprite()
+{
+    if (!texture.loadFromFile("assets/wall.png"))
+    {
+        throw OpenFileException();
+    }
+
+    setTexture(texture);
+    setPosition(x, y);
+}

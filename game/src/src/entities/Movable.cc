@@ -2,9 +2,9 @@
 
 void Movable::tick(float delta) {}
 
-void Movable::move(Vector2f newPos)
+void Movable::move(Vector2f newPos, float delta)
 {
-    position += (newPos * speed);
+    position += (newPos * speed * delta);
 }
 
 bool Movable::canMove(Vector2f newPos)

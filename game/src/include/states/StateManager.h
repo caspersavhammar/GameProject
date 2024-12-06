@@ -9,8 +9,9 @@ class StateManager
 {
 public:
     int run(RenderWindow* window);
-    void handleEvents(RenderWindow* window) const;
+    void handleEvents(RenderWindow* window, InputManager InputManager) const;
     void handleResize(RenderWindow* window) const;
+    void handleInput(const vector<InputEvent>& inputEvents);
 
 private:
     std::stack<State*> states{};

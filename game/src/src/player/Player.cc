@@ -44,8 +44,6 @@ void Player::receiveInput(
         direction.y = dir.y;
     }
 
-    std::cout << " " << endl;
-
     if (atkBtnPressed)
     {
         // Atk

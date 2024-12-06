@@ -14,6 +14,7 @@ using sf::milliseconds;
 using sf::Rect;
 using sf::RenderWindow;
 using sf::Text;
+using sf::Time;
 using sf::Vector2;
 using sf::Vector2f;
 using sf::Vector2i;

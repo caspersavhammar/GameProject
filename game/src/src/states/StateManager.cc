@@ -1,90 +1,91 @@
 #include "states/StateManager.h"
 
-int StateManager::run(RenderWindow* window)
+StateManager::StateManager(RenderWindow* window) : window{window} {}
+
+StateManager::~StateManager()
+{
+    delete window;
+}
+
+int StateManager::run()
 {
     states.push(new MainMenuState(window));
-
-    auto const target{milliseconds(1000.0 / FPS)};
-
+    Time const target{milliseconds(1000.0 / FPS)};
     Clock clock;
-    float delta;
 
     while (!states.empty() && window->isOpen())
     {
-        State* current = states.top();
+        State* current{states.top()};
+        updateInputState(current);
 
-        // Kontrollera att inputManager använder rätt State.
-        if (inputManager.getGameState() != current)
-            inputManager.setGameState(current);
-
-        handleEvents(window, inputManager);
-        inputManager.tick();
+        handleEvents();
         handleInput(inputManager.getEvents());
 
-        delta = clock.restart().asSeconds();
+        float delta{clock.restart().asSeconds()};
         States result{current->tick(delta)};
         current->draw();
 
-        auto wait{target - clock.getElapsedTime()};
-        sf::sleep(wait);
-
-        if (result == current->state)
-        {
-            continue;
-        }
-
-        State* old{};
-
-        switch (result)
-        {
-        case Exit:
-            old = states.top();
-            states.pop();
-            delete old;
-            break;
-        case GamePlay:
-            states.push(new GameState(window));
-            break;
-        case Pause:
-            states.push(new PauseState(window));
-            break;
-        case Upgrade:
-            states.push(new UpgradeState(window));
-            break;
-        case GameOver:
-            old = states.top();
-            states.pop();
-            delete old;
-            states.push(new GameOverState(window));
-            break;
-        default:
-            break;
-        }
+        limitFrameRate(clock, target);
+        handeStateChange(result);
     }
 
     return 0;
 }
 
-void StateManager::handleEvents(RenderWindow* window, InputManager inputManager) const
+void StateManager::limitFrameRate(Clock const& clock, Time const& target) const
+{
+    auto wait{target - clock.getElapsedTime()};
+    sf::sleep(wait);
+}
+
+void StateManager::updateInputState(State* current)
+{
+    if (inputManager.getGameState() != current)
+        inputManager.setGameState(current);
+
+    inputManager.tick();
+}
+
+void StateManager::handeStateChange(States const result)
+{
+    if (result == states.top()->state)
+        return;
+
+    switch (result)
+    {
+    case Exit:
+        popState();
+        break;
+    case GamePlay:
+        pushState(new GameState(window));
+        break;
+    case Pause:
+        pushState(new PauseState(window));
+        break;
+    case Upgrade:
+        pushState(new UpgradeState(window));
+        break;
+    case GameOver:
+        popState();
+        pushState(new GameOverState(window));
+        break;
+    }
+}
+
+void StateManager::handleEvents() const
 {
     sf::Event event;
     while (window->pollEvent(event))
     {
         if (event.type == sf::Event::Closed)
-        {
             window->close();
-        }
+
         else if (event.type == sf::Event::Resized)
-        {
-            handleResize(window);
-        }
-        else if (event.type == sf::Event::KeyPressed)
-        {
-        }
+            handleResize();
     }
 }
 
-void StateManager::handleResize(RenderWindow* window) const
+void StateManager::handleResize() const
 {
     sf::Vector2f size{window->getSize()};
     float windowRatio{static_cast<float>(size.x) / size.y};
@@ -134,5 +135,20 @@ void StateManager::handleInput(const vector<InputEvent>& inputEvents)
             cout << "Shooting" << endl;
             break;
         }
+    }
+}
+
+void StateManager::pushState(State* state)
+{
+    states.push(state);
+}
+
+void StateManager::popState()
+{
+    if (!states.empty())
+    {
+        State* old{states.top()};
+        states.pop();
+        delete old;
     }
 }

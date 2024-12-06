@@ -14,6 +14,6 @@ int Game::run() const
     view.setCenter(WIDTH / 2, HEIGHT / 2);
     window->setView(view);
 
-    StateManager state_manager{};
-    return state_manager.run(window);
+    StateManager state_manager{window};
+    return state_manager.run();
 }

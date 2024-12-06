@@ -1,16 +1,24 @@
 #pragma once
 
-#include "Collider.h"
+#include "Common.h"
+#include <SFML/Graphics/Rect.hpp>
+#include <SFML/Graphics/Texture.hpp>
+#include <SFML/System/Vector2.hpp>
 
-class Entity : public Collider
+class Entity : public Sprite
 {
 public:
     Entity() = default;
-    virtual ~Entity() = default;
-    virtual void on_collision(Collider& other) = 0;
+    Entity(Vector2<int> pos, Vector2<int> size)
+    {
+        this->setTextureRect(*(new IntRect{0, 0, size.x, size.y}));
+        this->setPosition(pos.x, pos.y);
+    };
+    ~Entity() = default;
+    void on_collision(Sprite& other);
+    int getHP() { return currentHP; }
 
 protected:
-    Rect<float> collider;
     int currentHP;
     int maxHP;
 };

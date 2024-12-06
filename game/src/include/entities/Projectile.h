@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Movable.h"
+#include "Entity.h"
 
-class Projectile : public Movable
+class Projectile : public Entity
 {
 public:
     Projectile() = default;

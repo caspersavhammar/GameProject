@@ -33,10 +33,12 @@ int StateManager::run(RenderWindow* window)
             continue;
         }
 
+        State* old{};
+
         switch (result)
         {
         case Exit:
-            State* old{states.top()};
+            old = states.top();
             states.pop();
             delete old;
             break;
@@ -50,7 +52,7 @@ int StateManager::run(RenderWindow* window)
             states.push(new UpgradeState(window));
             break;
         case GameOver:
-            State* old{states.top()};
+            old = states.top();
             states.pop();
             delete old;
             states.push(new GameOverState(window));

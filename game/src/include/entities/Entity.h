@@ -15,7 +15,7 @@ public:
         this->setPosition(pos.x, pos.y);
     };
     ~Entity() = default;
-    void on_collision(Sprite& other);
+    virtual void on_collision(Sprite& other) = 0;
     int getHP() { return currentHP; }
 
 protected:

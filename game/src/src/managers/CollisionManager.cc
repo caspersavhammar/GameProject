@@ -1,4 +1,5 @@
 #include "managers/CollisionManager.h"
+#include "Common.h"
 #include "Entity.h"
 
 void CollisionManager::update()

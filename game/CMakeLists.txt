@@ -5,7 +5,7 @@ project (game
   LANGUAGES CXX)
 
 
-FILE(GLOB_RECURSE ccfiles CollisionManager.cc)
+FILE(GLOB_RECURSE ccfiles *.cc)
 
 add_executable (game
 ${ccfiles}

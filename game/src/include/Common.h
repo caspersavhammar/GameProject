@@ -27,8 +27,9 @@ using std::string;
 using std::vector;
 
 // Viritual size of game board
-inline int const WIDTH{1920};
-inline int const HEIGHT{1080};
+inline int const WIDTH{1920};  // 60 32x32 tiles
+inline int const HEIGHT{1088}; // 34 32x32 tiles
+inline int const TILE{32};
 
 // Aspect ratio for game view
 inline float const RATIO{static_cast<float>(WIDTH) / HEIGHT};

@@ -21,11 +21,10 @@ World LevelManager::loadLvl(string const& lvlName)
     int x{0};
     while (getline(lvlFile, line))
     {
-
         // while (lvlFile >> c)
         for (char c : line)
         {
-            //populerar level
+            // populerar level
             Vector2i coord{x, height};
             // if (c == 'g')
             // {
@@ -33,7 +32,6 @@ World LevelManager::loadLvl(string const& lvlName)
 
             //     level.push_back(std::make_pair(Vector2i{x, height}, grass));
             // }
-            std::cout << x << " " << height << " " << c << std::endl;
             if (c == 'w')
             {
                 Wall wall{static_cast<float>(x) * tileSize, static_cast<float>(height) * tileSize};

@@ -21,13 +21,12 @@ void GameState::draw() const
 {
     window->clear();
     window->draw(bg);
-    std::cout << "början" << std::endl;
+
     for (auto& tile : world.getWorld())
     {
-        std::cout << tile.second.getPosition().x << " " << tile.second.getPosition().y << std::endl;
         window->draw(tile.second);
     }
-    std::cout << "slut" << std::endl;
+
     window->draw(sprite);
     window->draw(playerShape);
     window->display();

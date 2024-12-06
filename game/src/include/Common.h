@@ -22,6 +22,7 @@ using sf::Vector2i;
 
 using std::cout;
 using std::endl;
+using std::map;
 using std::pair;
 using std::string;
 using std::vector;

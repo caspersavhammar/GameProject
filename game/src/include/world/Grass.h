@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Common.h"
+#include "managers/TextureManager.h"
 
 class Grass : public Sprite
 {

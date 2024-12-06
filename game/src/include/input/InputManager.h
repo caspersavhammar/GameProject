@@ -10,6 +10,6 @@ public:
     State* currentState{};
 
 private:
-    Vector2<int> input{};
+    Vector2i input{};
     void notify();
 };

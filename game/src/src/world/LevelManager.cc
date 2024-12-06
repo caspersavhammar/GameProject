@@ -21,7 +21,7 @@ World LevelManager::loadLvl(string const& lvlName)
 
     while (lvlFile >> c)
     {
-        Vector2<int> coord{x, height};
+        Vector2i coord{x, height};
         if (c == 'g')
         {
             Grass grass{static_cast<float>(x) * tileSize, static_cast<float>(height) * tileSize};

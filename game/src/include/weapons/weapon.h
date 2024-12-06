@@ -6,9 +6,9 @@ class Weapon
 {
 public:
     virtual void attack() = 0;
-    Weapon(Vector2<float> pos, Vector2<float> targetpos) : pos{pos}, targetpos{targetpos} {};
+    Weapon(Vector2f pos, Vector2f targetpos) : pos{pos}, targetpos{targetpos} {};
 
 private:
-    Vector2<float> pos;
-    Vector2<float> targetpos;
+    Vector2f pos;
+    Vector2f targetpos;
 };

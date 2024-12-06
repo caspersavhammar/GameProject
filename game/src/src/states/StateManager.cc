@@ -36,16 +36,24 @@ int StateManager::run(RenderWindow* window)
         switch (result)
         {
         case Exit:
+            State* old{states.top()};
             states.pop();
+            delete old;
             break;
         case GamePlay:
             states.push(new GameState(window));
             break;
         case Pause:
+            states.push(new PauseState(window));
             break;
         case Upgrade:
+            states.push(new UpgradeState(window));
             break;
         case GameOver:
+            State* old{states.top()};
+            states.pop();
+            delete old;
+            states.push(new GameOverState(window));
             break;
         default:
             break;
@@ -73,13 +81,8 @@ void StateManager::handleEvents(RenderWindow* window) const
 
 void StateManager::handleResize(RenderWindow* window) const
 {
-    // Get window size
     sf::Vector2f size{window->getSize()};
-
-    // Calculate window aspect ratio
     float windowRatio{static_cast<float>(size.x) / size.y};
-
-    // Get the game view
     sf::View view = window->getView();
 
     // Offsets + Scaling
@@ -93,6 +96,7 @@ void StateManager::handleResize(RenderWindow* window) const
         width = RATIO / windowRatio;
         height = 1.0;
     }
+
     // Window is taller than target aspect ratio
     else
     {
@@ -103,6 +107,5 @@ void StateManager::handleResize(RenderWindow* window) const
     }
 
     view.setViewport(sf::FloatRect(x, y, width, height));
-
     window->setView(view);
 }

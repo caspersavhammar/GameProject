@@ -1,4 +1,4 @@
-#include "input/InputManager.h"
+#include "managers/InputManager.h"
 
 using sf::Keyboard;
 using sf::Mouse;

@@ -22,7 +22,7 @@ public:
     void handeStateChange(States const result);
     void handleEvents() const;
     void handleResize() const;
-    void handleInput(const vector<InputEvent>& inputEvents);
+    void handleInput(InputManager const& inputManager);
 
     void pushState(State* state);
     void popState();

@@ -3,12 +3,15 @@
 using sf::Keyboard;
 using sf::Mouse;
 
-void InputManager::tick()
+void InputManager::tick(RenderWindow* window)
 {
     events.clear();
 
     input.x = 0.f;
     input.y = 0.f;
+
+    mousePos.x = 0;
+    mousePos.y = 0;
 
     attackJustPressed = false;
     pauseJustPressed = false;
@@ -17,13 +20,13 @@ void InputManager::tick()
     escapeJustPressed = false;
 
     handleKeyboardInput();
-    handleMouseInput();
+    handleMouseInput(window);
 
     if (input.x != 0 || input.y != 0)
         events.push_back({InputEvent::Move, {input.x, input.y}});
 
     if (shootJustPressed)
-        events.push_back({InputEvent::Shoot, {mousePos.x, mousePos.y}});
+        events.push_back({InputEvent::Shoot, {}, mousePos}); // TODO: fix the InputEvents constructor
 
     if (attackJustPressed)
         events.push_back({InputEvent::Attack});
@@ -90,7 +93,7 @@ void InputManager::handleKeyboardInput()
     {
         if (!escapePressed)
         {
-            escapeJustPressed = false;
+            escapeJustPressed = true;
         }
     }
     else
@@ -99,14 +102,17 @@ void InputManager::handleKeyboardInput()
     }
 }
 
-void InputManager::handleMouseInput()
+void InputManager::handleMouseInput(RenderWindow* window)
 {
-    if (sf::Mouse::isButtonPressed(Mouse::Left))
+    using sf::Mouse;
+
+    mousePos = Mouse::getPosition(*window);
+
+    if (Mouse::isButtonPressed(Mouse::Left) && window->hasFocus())
     {
         if (!shootPressed)
         {
             shootJustPressed = true;
-            mousePos = static_cast<sf::Vector2i>(sf::Mouse::getPosition());
         }
         shootPressed = true;
     }

@@ -7,16 +7,13 @@
 class InputManager
 {
 public:
-    void tick();
-
-    State* getGameState() const { return currentState; }
-    void setGameState(State* state) { currentState = state; }
+    void tick(RenderWindow* window);
 
     const vector<InputEvent>& getEvents() const { return events; }
 
 private:
     void handleKeyboardInput();
-    void handleMouseInput();
+    void handleMouseInput(RenderWindow* window);
 
     vector<InputEvent> events;
 
@@ -36,6 +33,4 @@ private:
     bool pausePressed{};
     bool enterPressed{};
     bool escapePressed{};
-
-    State* currentState{};
 };

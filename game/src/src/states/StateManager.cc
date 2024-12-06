@@ -16,10 +16,11 @@ int StateManager::run()
     while (!states.empty() && window->isOpen())
     {
         State* current{states.top()};
-        updateInputState(current);
 
         handleEvents();
-        handleInput(inputManager.getEvents());
+
+        inputManager.tick(window);
+        handleInput(inputManager);
 
         float delta{clock.restart().asSeconds()};
         States result{current->tick(delta)};
@@ -36,14 +37,6 @@ void StateManager::limitFrameRate(Clock const& clock, Time const& target) const
 {
     auto wait{target - clock.getElapsedTime()};
     sf::sleep(wait);
-}
-
-void StateManager::updateInputState(State* current)
-{
-    if (inputManager.getGameState() != current)
-        inputManager.setGameState(current);
-
-    inputManager.tick();
 }
 
 void StateManager::handeStateChange(States const result)
@@ -116,8 +109,10 @@ void StateManager::handleResize() const
     window->setView(view);
 }
 
-void StateManager::handleInput(const vector<InputEvent>& inputEvents)
+void StateManager::handleInput(InputManager const& inputManager)
 {
+    vector<InputEvent> const& inputEvents = inputManager.getEvents();
+
     for (const auto& event : inputEvents)
     {
         switch (event.type)

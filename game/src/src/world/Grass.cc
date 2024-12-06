@@ -6,7 +6,7 @@ Grass::Grass(float const x, float const y) : Sprite()
 {
     if (!texture.loadFromFile("assets/grass.png"))
     {
-        throw OpenFileException();
+        throw OpenFileException("assets/grass.png");
     }
 
     setTexture(texture);

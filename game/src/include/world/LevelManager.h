@@ -4,12 +4,11 @@
 #include "Wall.h"
 #include "World.h"
 #include <fstream>
+#include <iostream>
 
 class LevelManager
 {
 public:
     LevelManager() = default;
-
     World loadLvl(string const& lvlName);
-    // intreaktivt interface?? Eller görs det i main menu?
 };

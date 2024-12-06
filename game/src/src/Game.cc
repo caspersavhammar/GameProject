@@ -1,12 +1,28 @@
 #include "Game.h"
 
-int Game::run() const
+int Game::run(DisplayMode mode) const
 {
-    // Get the current display/desktop
+    RenderWindow* window;
+
     sf::VideoMode desktop{sf::VideoMode::getDesktopMode()};
 
-    // Create a fullscreen window with a "titlebar"
-    RenderWindow* window = new RenderWindow(sf::VideoMode(desktop.width, desktop.height), TITLE);
+    switch (mode)
+    {
+    case Full:
+        window = new RenderWindow(sf::VideoMode(desktop.width, desktop.height), TITLE, sf::Style::Fullscreen);
+        break;
+
+    case Max:
+        window = new RenderWindow(sf::VideoMode(desktop.width, desktop.height), TITLE);
+        break;
+
+    case Small:
+        window = new RenderWindow(sf::VideoMode(960, 540), TITLE);
+        break;
+
+    default:
+        return 1;
+    }
 
     // Create a view with correct aspect ration in the middle of the screen
     sf::View view;

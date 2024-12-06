@@ -2,9 +2,16 @@
 #include "Common.h"
 #include "states/StateManager.h"
 
+enum DisplayMode
+{
+    Full,
+    Max,
+    Small
+};
+
 class Game
 {
 public:
     Game() = default;
-    int run() const;
+    int run(DisplayMode mode) const;
 };

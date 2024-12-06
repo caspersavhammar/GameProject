@@ -3,5 +3,5 @@
 int main()
 {
     Game game{};
-    return game.run();
+    return game.run(DisplayMode::Small);
 }

@@ -22,6 +22,4 @@ private:
     sf::CircleShape playerShape;
     LevelManager levelManager;
     World world;
-    Sprite sprite;
-    Texture tmp;
 };

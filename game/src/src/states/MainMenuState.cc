@@ -31,7 +31,7 @@ void MainMenuState::begin()
 {
     if (!font.loadFromFile("assets/pixel.ttf"))
     {
-        throw OpenFileException();
+        throw OpenFileException("assets/pixel.ttf");
     }
 
     bg.setSize(Vector2f(WIDTH, HEIGHT));

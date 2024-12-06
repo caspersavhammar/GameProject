@@ -4,11 +4,7 @@ Texture Grass::texture;
 
 Grass::Grass(float const x, float const y) : Sprite()
 {
-    if (!texture.loadFromFile("assets/grass.png"))
-    {
-        throw OpenFileException();
-    }
-
-    setTexture(texture);
+    setTexture(TextureManager::getInstance().getTexture("assets/grass.png"));
     setPosition(x, y);
+    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
 }

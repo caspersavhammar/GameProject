@@ -1,8 +1,9 @@
 #pragma once
 
 #include "Common.h"
+#include "managers/TextureManager.h"
 
-class Wall : public sf::Sprite
+class Wall : public Sprite
 {
 public:
     Wall(float const x, float const y);

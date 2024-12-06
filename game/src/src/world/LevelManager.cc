@@ -2,52 +2,46 @@
 
 World LevelManager::loadLvl(string const& lvlName)
 {
-    vector<pair<Vector2i, Sprite>> level{};
-
-    int height{0};
-    int width{};
-    float tileSize{32};
-
-    std::ifstream lvlFile{"levels/" + lvlName};
-
-    if (!lvlFile.is_open())
+    if (lvlName.empty())
     {
-        std::cerr << "level not found" << std::endl;
-        // kanske borde kasta ett fel istället för cerr
+        throw std::invalid_argument("Level name cannot be empty.");
     }
 
-    // char c{};
-    string line{};
-    int x{0};
-    while (getline(lvlFile, line))
+    vector<pair<Vector2i, Sprite>> level{};
+    int height{};
+    int width{};
+
+    std::ifstream lvlFile{"levels/" + lvlName};
+    if (!lvlFile.is_open())
     {
-        // while (lvlFile >> c)
+        throw OpenFileException(lvlName);
+    }
+
+    for (string line; getline(lvlFile, line);)
+    {
+        int x{};
         for (char c : line)
         {
-            // populerar level
             Vector2i coord{x, height};
-            // if (c == 'g')
-            // {
-            //     Grass grass{static_cast<float>(x) * tileSize, static_cast<float>(height) * tileSize};
 
-            //     level.push_back(std::make_pair(Vector2i{x, height}, grass));
-            // }
-            if (c == 'w')
+            int xPos{x * TILE};
+            int yPos{height * TILE};
+            switch (c)
             {
-                Wall wall{static_cast<float>(x) * tileSize, static_cast<float>(height) * tileSize};
-                level.push_back(std::make_pair(Vector2i{x, height}, wall));
+            case 'g':
+                level.emplace_back(coord, Grass{xPos, yPos});
+                break;
+            case 'w':
+                level.emplace_back(coord, Wall{xPos, yPos});
+                break;
             }
 
-            // beräknar width
-            ++x;
-            if (x > width)
-            {
-                width = x;
-            }
+            width = std::max(width, ++x);
         }
+
         ++height;
     }
 
-    World world{height, width, level};
-    return world;
+    lvlFile.close();
+    return World{height, width, level};
 }

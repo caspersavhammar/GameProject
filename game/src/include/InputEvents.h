@@ -9,8 +9,11 @@ struct InputEvent
         Attack,
         Pause,
         Move,
-        Shoot
+        Shoot,
+        Enter,
+        Escape
     } type;
 
     Vector2f direction;
+    Vector2i mousePos;
 };

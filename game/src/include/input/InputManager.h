@@ -23,6 +23,14 @@ private:
     Vector2f input{};
     Vector2i mousePos{};
 
+    // Flags for handling single press keys
+    bool attackJustPressed{};
+    bool pauseJustPressed{};
+    bool shootJustPressed{};
+    bool enterJustPressed{};
+    bool escapeJustPressed{};
+
+    // Single Keys pressed
     bool attackPressed{};
     bool shootPressed{};
     bool pausePressed{};

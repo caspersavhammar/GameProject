@@ -10,18 +10,29 @@ void InputManager::tick()
     input.x = 0.f;
     input.y = 0.f;
 
+    attackJustPressed = false;
+    pauseJustPressed = false;
+    shootJustPressed = false;
+    enterJustPressed = false;
+    escapeJustPressed = false;
+
     handleKeyboardInput();
     handleMouseInput();
 
     if (input.x != 0 || input.y != 0)
         events.push_back({InputEvent::Move, {input.x, input.y}});
 
-    if (attackPressed)
+    if (shootJustPressed)
+        events.push_back({InputEvent::Shoot, {mousePos.x, mousePos.y}});
+
+    if (attackJustPressed)
         events.push_back({InputEvent::Attack});
-    if (pausePressed)
+    if (pauseJustPressed)
         events.push_back({InputEvent::Pause});
-    if (shootPressed)
-        events.push_back({InputEvent::Shoot});
+    if (enterJustPressed)
+        events.push_back({InputEvent::Enter});
+    if (escapeJustPressed)
+        events.push_back({InputEvent::Escape});
 }
 
 void InputManager::handleKeyboardInput()
@@ -35,14 +46,72 @@ void InputManager::handleKeyboardInput()
     if (Keyboard::isKeyPressed(Keyboard::Right) || Keyboard::isKeyPressed(Keyboard::D))
         input.x = 1.f;
 
-    attackPressed = Keyboard::isKeyPressed(Keyboard::Space);
-    pausePressed = Keyboard::isKeyPressed(Keyboard::P) || Keyboard::isKeyPressed(Keyboard::Escape);
-    enterPressed = Keyboard::isKeyPressed(Keyboard::Enter);
-    escapePressed = Keyboard::isKeyPressed(Keyboard::Escape);
+    // Flags to make sure that the keys are only pressed once, and not continously held down.
+    if (Keyboard::isKeyPressed(Keyboard::Space))
+    {
+        if (!attackPressed)
+        {
+            attackJustPressed = true;
+        }
+        attackPressed = true;
+    }
+    else
+    {
+        attackPressed = false;
+    }
+
+    if (Keyboard::isKeyPressed(Keyboard::P))
+    {
+        if (!pausePressed)
+        {
+            pauseJustPressed = true;
+        }
+        pausePressed = true;
+    }
+    else
+    {
+        pausePressed = false;
+    }
+
+    if (Keyboard::isKeyPressed(Keyboard::Enter))
+    {
+        if (!enterPressed)
+        {
+            enterJustPressed = true;
+        }
+        enterPressed = false;
+    }
+    else
+    {
+        enterPressed = false;
+    }
+
+    if (Keyboard::isKeyPressed(Keyboard::Escape))
+    {
+        if (!escapePressed)
+        {
+            escapeJustPressed = false;
+        }
+    }
+    else
+    {
+        escapePressed = false;
+    }
 }
 
 void InputManager::handleMouseInput()
 {
-    shootPressed = Mouse::isButtonPressed(Mouse::Left);
-    mousePos = Mouse::getPosition();
+    if (sf::Mouse::isButtonPressed(Mouse::Left))
+    {
+        if (!shootPressed)
+        {
+            shootJustPressed = true;
+            mousePos = static_cast<sf::Vector2i>(sf::Mouse::getPosition());
+        }
+        shootPressed = true;
+    }
+    else
+    {
+        shootPressed = false;
+    }
 }

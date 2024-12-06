@@ -11,4 +11,5 @@ Wall::Wall(float const x, float const y) : Sprite()
 
     setTexture(texture);
     setPosition(x, y);
+    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
 }

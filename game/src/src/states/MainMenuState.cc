@@ -7,49 +7,88 @@ MainMenuState::MainMenuState(RenderWindow* window) : State(window, States::MainM
 
 States MainMenuState::tick(float delta)
 {
-    // TODO: This should be handled by InputManager later.
+    for (auto& menuItem : menu)
+    {
+        menuItem.first.setFillColor(Color::White);
+        sf::Rect bbox{menuItem.first.getGlobalBounds()};
+        if (bbox.contains(mousePos) && mouseClick)
+        {
+            mouseClick = false;
+            return menuItem.second;
+        }
+    }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
-        return States::Exit;
+    menu[selectedItem].first.setFillColor(Color::Red);
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Enter))
-        return States::GamePlay;
+    if (itemSelected)
+    {
+        itemSelected = false;
+        return menu[selectedItem].second;
+    }
 
     return state;
 }
 
-void MainMenuState::handleInput(const InputEvent& event) {}
+void MainMenuState::handleInput(const InputEvent& event)
+{
+    if (event.type == InputEvent::Up && selectedItem > 0)
+        --selectedItem;
+    if (event.type == InputEvent::Down && selectedItem < menu.size() - 1)
+        ++selectedItem;
+    if (event.type == InputEvent::Enter)
+        itemSelected = true;
+    if (event.type == InputEvent::LClick)
+    {
+        mousePos = event.mousePos;
+        mouseClick = true;
+    }
+}
 
 void MainMenuState::draw() const
 {
     window->clear();
-    window->draw(bg);
-    window->draw(name);
-    window->draw(start);
+    window->draw(background);
+    window->draw(title);
+    for (auto menuItem : menu)
+    {
+        window->draw(menuItem.first);
+    }
     window->display();
 }
 
 void MainMenuState::begin()
 {
-    if (!font.loadFromFile("assets/pixel.ttf"))
-    {
+    if (!titleFont.loadFromFile("assets/title.ttf"))
+        throw OpenFileException("assets/title.ttf");
+
+    if (!textFont.loadFromFile("assets/pixel.ttf"))
         throw OpenFileException("assets/pixel.ttf");
+
+    if (!bgTexture.loadFromFile("assets/bg.png"))
+        throw OpenFileException("assets/bg.png");
+
+    // Set and scale BG to fill page
+    background.setTexture(bgTexture);
+    float scaleX = static_cast<float>(WIDTH) / bgTexture.getSize().x;
+    float scaleY = static_cast<float>(HEIGHT) / bgTexture.getSize().y;
+    background.setScale(scaleX, scaleY);
+
+    // Set title text
+    title.setFillColor(Color::White);
+    title.setCharacterSize(128);
+    title.setPosition(64, 32);
+
+    menu.push_back({Text("Start", textFont), States::GamePlay});
+    menu.push_back({Text("Exit", textFont), States::Exit});
+
+    int y = 256;
+    for (auto& menuItem : menu)
+    {
+        menuItem.first.setFillColor(Color::White);
+        menuItem.first.setPosition(64, y);
+        menuItem.first.setCharacterSize(80);
+        y += 100;
     }
-
-    bg.setSize(Vector2f(WIDTH, HEIGHT));
-    bg.setFillColor(Color::White);
-
-    name.setFillColor(Color::Red);
-    name.setCharacterSize(64);
-    sf::FloatRect nameBounds{name.getLocalBounds()};
-    name.setOrigin(nameBounds.width / 2, nameBounds.height / 2);
-    name.setPosition(WIDTH / 2, HEIGHT / 4);
-
-    start.setFillColor(Color::Black);
-    start.setCharacterSize(32);
-    sf::FloatRect startBounds{start.getLocalBounds()};
-    start.setOrigin(startBounds.width / 2, startBounds.height / 2);
-    start.setPosition(WIDTH / 2, HEIGHT / 2.5);
 }
 
 void MainMenuState::end() {}

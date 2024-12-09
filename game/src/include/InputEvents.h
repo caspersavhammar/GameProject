@@ -22,5 +22,5 @@ struct InputEvent
     } type;
 
     Vector2f direction;
-    Vector2i mousePos;
+    Vector2f mousePos;
 };

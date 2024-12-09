@@ -23,6 +23,9 @@ void InputManager::tick(RenderWindow* window)
     mousePos.x = 0;
     mousePos.y = 0;
 
+    if (!window->hasFocus())
+        return;
+
     // Set just pressed to false.
     for (int i{InputEvent::Move}; i <= InputEvent::Escape; i++)
     {
@@ -92,8 +95,7 @@ void InputManager::handleKeyboardInput()
 void InputManager::handleMouseInput(RenderWindow* window)
 {
     Vector2i windowMousePos = Mouse::getPosition(*window);
-    Vector2f worldPos = window->mapPixelToCoords(windowMousePos);
-    mousePos = Vector2i(static_cast<int>(worldPos.x), static_cast<int>(worldPos.y));
+    mousePos = window->mapPixelToCoords(windowMousePos);
 
     if (Mouse::isButtonPressed(Mouse::Left) && window->hasFocus())
     {

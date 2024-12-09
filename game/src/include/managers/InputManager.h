@@ -21,5 +21,5 @@ private:
     map<InputEvent::Type, bool> justPressed;
 
     Vector2f moveDir;
-    Vector2i mousePos;
+    Vector2f mousePos;
 };

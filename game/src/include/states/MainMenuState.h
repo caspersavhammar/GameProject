@@ -16,8 +16,17 @@ protected:
     void end() override;
 
 private:
-    sf::RectangleShape bg;
-    Font font;
-    Text name{TITLE, font};
-    Text start{"PLAY", font};
+    Font titleFont;
+    Font textFont;
+
+    Texture bgTexture;
+    Sprite background;
+
+    Text title{TITLE, titleFont};
+    vector<pair<Text, States>> menu;
+
+    int selectedItem{};
+    bool itemSelected{};
+    bool mouseClick{};
+    Vector2f mousePos{};
 };

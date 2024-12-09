@@ -21,6 +21,7 @@ public:
 
     virtual States tick(float delta) = 0;
     virtual void draw() const = 0;
+    virtual void handleInput(const InputEvent& event) = 0;
 
     States getState() const { return state; };
 

@@ -16,6 +16,8 @@ void PauseState::draw() const
     window->display();
 }
 
+void PauseState::handleInput(const InputEvent& event) {}
+
 void PauseState::begin() {}
 
 void PauseState::end() {}

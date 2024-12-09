@@ -18,6 +18,8 @@ States MainMenuState::tick(float delta)
     return state;
 }
 
+void MainMenuState::handleInput(const InputEvent& event) {}
+
 void MainMenuState::draw() const
 {
     window->clear();

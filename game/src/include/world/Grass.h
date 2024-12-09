@@ -1,12 +1,13 @@
 #pragma once
 
 #include "Common.h"
-#include "entities/Sprite.h"
+#include "managers/TextureManager.h"
 
-class Grass: public Sprite
+class Grass : public Sprite
 {
 public:
     Grass(float const x, float const y);
 
 private:
+    static Texture texture;
 };

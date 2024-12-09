@@ -1,3 +1,10 @@
 #include "world/Wall.h"
 
-Wall::Wall(float const x, float const y) : Sprite{Vector2f{x, y}, "/img/wall.png"} {}
+Texture Wall::texture;
+
+Wall::Wall(float const x, float const y) : Sprite()
+{
+    setTexture(TextureManager::getInstance().getTexture("assets/wall.png"));
+    setPosition(x, y);
+    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
+}

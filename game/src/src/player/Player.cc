@@ -1,63 +1,50 @@
 #include "player/Player.h"
 
-Vector2f Player::getPlayerPos() const
+Player::Player() : Entity()
 {
-    return pos;
+    setTexture(TextureManager::getInstance().getTexture("assets/player.png"));
+    setPosition(Vector2f{WIDTH / 2, HEIGHT / 2});
+    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
+    setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
 }
 
-Vector2f Player::getPlayerDir() const
+Player::~Player() {}
+
+void Player::tick(float delta)
 {
-    return direction;
+    move(delta);
+    direction = Vector2f{};
+}
+
+void Player::on_collision(Entity& other) {}
+
+void Player::setDirection(Vector2f const& newDirection)
+{
+    direction = newDirection;
 }
 
 bool Player::canMove(Vector2f newPos)
 {
-    if (newPos.x < 0 || newPos.x > WIDTH || newPos.x < 0 || newPos.y > HEIGHT)
-    {
-        return false;
-    }
-
-    return true;
+    return newPos.x > 0 && newPos.x < WIDTH && newPos.y > 0 && newPos.y < HEIGHT;
 }
 
-void Player::move(Vector2f newPos, float delta)
+void Player::move(float delta)
 {
+    if (direction.x == 0 && direction.y == 0)
+        return;
+
+    float length{std::sqrt(direction.x * direction.x + direction.y * direction.y)};
+
+    if (length != 0)
+    {
+        direction.x /= length;
+        direction.y /= length;
+    }
+
+    float x{direction.x * speed.x * delta};
+    float y{direction.y * speed.y * delta};
+    Vector2f newPos{getPosition() + Vector2f(x, y)};
+
     if (canMove(newPos))
-    {
-        pos.x += direction.x * speed * delta;
-        pos.y += direction.y * speed * delta;
-    }
+        setPosition(newPos);
 }
-
-void Player::tick(float delta)
-{
-    receiveInput();
-    move(direction, delta);
-}
-
-void Player::receiveInput(
-    Vector2f const& dir, bool const& atkBtnPressed, bool const& shootBtnPressed, bool const& pauseBtnPressed)
-{
-    if (dir.x != 0 || dir.y != 0)
-    {
-        direction.x = dir.x;
-        direction.y = dir.y;
-    }
-
-    if (atkBtnPressed)
-    {
-        // Atk
-    }
-
-    if (shootBtnPressed)
-    {
-        // Shoot
-    }
-
-    if (pauseBtnPressed)
-    {
-        // Pause the game
-    }
-}
-
-void Player::on_collision(Collider& other) {}

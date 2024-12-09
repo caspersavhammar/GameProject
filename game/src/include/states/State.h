@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Common.h"
+#include "InputEvents.h"
 
 enum States
 {
@@ -21,10 +22,11 @@ public:
     virtual States tick(float delta) = 0;
     virtual void draw() const = 0;
 
-    States const state;
+    States getState() const { return state; };
 
 protected:
     RenderWindow* window;
+    States const state;
     virtual void begin() = 0;
     virtual void end() = 0;
 };

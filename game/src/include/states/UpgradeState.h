@@ -7,7 +7,7 @@ public:
     UpgradeState(RenderWindow* window);
     ~UpgradeState() override = default;
 
-    States tick(float deltaTime) override;
+    States tick(float delta) override;
     void draw() const override;
 
 protected:

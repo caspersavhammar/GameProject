@@ -1,14 +1,17 @@
 #pragma once
 
-#include "Collider.h"
-#include <vector>
+#include "Common.h"
+#include "entities/Entity.h"
 
 class CollisionManager
 {
 public:
     void update();
-    void addEntity(Collider*);
+    void addCollider(Entity*);
+    void removeEntity(Entity*);
+    void printColliders();
 
 private:
-    std::vector<Collider*> entities;
+    bool checkCollision(Entity* first, Entity* second);
+    vector<Entity*> colliders;
 };

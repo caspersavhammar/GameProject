@@ -10,7 +10,7 @@ StateManager::~StateManager()
 int StateManager::run()
 {
     states.push(new MainMenuState(window));
-    Time const target{milliseconds(1000.0 / FPS)};
+    Time const target{sf::milliseconds(1000.0 / FPS)};
     Clock clock;
 
     while (!states.empty() && window->isOpen())
@@ -41,7 +41,7 @@ void StateManager::limitFrameRate(Clock const& clock, Time const& target) const
 
 void StateManager::handeStateChange(States const result)
 {
-    if (result == states.top()->state)
+    if (result == states.top()->getState())
         return;
 
     switch (result)
@@ -61,6 +61,8 @@ void StateManager::handeStateChange(States const result)
     case GameOver:
         popState();
         pushState(new GameOverState(window));
+        break;
+    default:
         break;
     }
 }
@@ -111,7 +113,19 @@ void StateManager::handleResize() const
 
 void StateManager::handleInput(InputManager const& inputManager)
 {
+    if (states.empty())
+        return;
+
     vector<InputEvent> const& inputEvents = inputManager.getEvents();
+    GameState* gameState = dynamic_cast<GameState*>(states.top());
+
+    if (gameState)
+    {
+        for (const auto& event : inputEvents)
+        {
+            gameState->handleInput(event);
+        }
+    }
 
     for (const auto& event : inputEvents)
     {
@@ -128,6 +142,8 @@ void StateManager::handleInput(InputManager const& inputManager)
             break;
         case InputEvent::Pause:
             cout << "Pausing" << endl;
+            break;
+        default:
             break;
         }
     }

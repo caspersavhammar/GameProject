@@ -5,7 +5,7 @@ MainMenuState::MainMenuState(RenderWindow* window) : State(window, States::MainM
     begin();
 }
 
-States MainMenuState::tick(float deltaTime)
+States MainMenuState::tick(float delta)
 {
     // TODO: This should be handled by InputManager later.
 
@@ -31,7 +31,7 @@ void MainMenuState::begin()
 {
     if (!font.loadFromFile("assets/pixel.ttf"))
     {
-        throw OpenFileException();
+        throw OpenFileException("assets/pixel.ttf");
     }
 
     bg.setSize(Vector2f(WIDTH, HEIGHT));

@@ -6,7 +6,7 @@
 #include "PauseState.h"
 #include "State.h"
 #include "UpgradeState.h"
-#include "input/InputManager.h"
+#include "managers/InputManager.h"
 
 class StateManager
 {

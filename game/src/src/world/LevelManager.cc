@@ -2,51 +2,47 @@
 
 World LevelManager::loadLvl(string const& lvlName)
 {
-    vector<pair<Vector2i, Sprite>> level{};
+    if (lvlName.empty())
+    {
+        throw std::invalid_argument("Level name cannot be empty.");
+    }
 
-    int height{0};
+    vector<pair<Vector2i, Sprite>> level{};
+    int height{};
     int width{};
-    float tileSize{32};
 
     std::ifstream lvlFile{"levels/" + lvlName};
-
     if (!lvlFile.is_open())
     {
-        std::cerr << "level not found" << std::endl;
-        // kanske borde kasta ett fel istället för cerr
+        throw OpenFileException(lvlName);
     }
 
-    char c{};
-    int x{0};
-
-    while (lvlFile >> c)
+    for (string line; getline(lvlFile, line);)
     {
-        Vector2i coord{x, height};
-        if (c == 'g')
+        int x{};
+        for (char c : line)
         {
-            Grass grass{static_cast<float>(x) * tileSize, static_cast<float>(height) * tileSize};
+            Vector2i coord{x, height};
 
-            level.push_back(std::make_pair(Vector2i{x, height}, grass));
-        }
-        else if (c == 'w')
-        {
-            Wall wall{static_cast<float>(x) * tileSize, static_cast<float>(height) * tileSize};
-            level.push_back(std::make_pair(Vector2i{x, height}, wall));
+            float xPos{static_cast<float>(x * TILE)};
+            float yPos{static_cast<float>(height * TILE)};
+
+            switch (c)
+            {
+            case 'g':
+                level.emplace_back(coord, Grass{xPos, yPos});
+                break;
+            case 'w':
+                level.emplace_back(coord, Wall{xPos, yPos});
+                break;
+            }
+
+            width = std::max(width, ++x);
         }
 
-        ++x;
-        if (x > width)
-        {
-            x = width;
-        }
-
-        if (c == '\n')
-        {
-            ++height;
-            x = 0;
-        }
+        ++height;
     }
 
-    World world{height, width, level};
-    return world;
+    lvlFile.close();
+    return World{height, width, level};
 }

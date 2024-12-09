@@ -1,16 +1,19 @@
 #pragma once
+#include "Common.h"
 
-#include "Collider.h"
-
-class Entity : public Collider
+class Entity : public Sprite
 {
 public:
     Entity() = default;
-    virtual ~Entity() = default;
-    virtual void on_collision(Collider& other) = 0;
+    Entity(Vector2i pos);
+    ~Entity() = default;
+
+    int getHP() const { return currentHP; }
+    int getMaxHP() const { return maxHP; }
+
+    virtual void on_collision(Entity& other) = 0;
 
 protected:
-    Rect<float> collider;
-    int currentHP;
     int maxHP;
+    int currentHP;
 };

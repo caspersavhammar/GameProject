@@ -7,7 +7,7 @@ public:
     MainMenuState(RenderWindow* window);
     ~MainMenuState() override = default;
 
-    States tick(float deltaTime) override;
+    States tick(float delta) override;
     void draw() const override;
 
 protected:

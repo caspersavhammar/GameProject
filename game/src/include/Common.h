@@ -37,5 +37,5 @@ inline int const TILE{32};
 // Aspect ratio for game view
 inline float const RATIO{static_cast<float>(WIDTH) / HEIGHT};
 
-inline string const TITLE{"TENTA TERRORS"};
+inline string const TITLE{"Game"};
 inline double const FPS{60.0};

@@ -10,6 +10,7 @@ public:
 
     States tick(float delta) override;
     void draw() const override;
+    void handleInput(const InputEvent& event) override;
 
 
 private:

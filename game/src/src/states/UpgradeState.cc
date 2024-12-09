@@ -45,5 +45,8 @@ void UpgradeState::begin()
     bg.setSize(Vector2f(WIDTH, HEIGHT));
     bg.setFillColor(Color::White);
 }
+void UpgradeState::handleInput(const InputEvent& event) {}
+
+void UpgradeState::begin() {}
 
 void UpgradeState::end() {}

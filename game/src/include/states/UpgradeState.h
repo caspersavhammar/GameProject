@@ -17,8 +17,21 @@ private:
     void begin() override; 
     void end() override;
 
+
+    Font titleFont;
+    Font textFont;
+
+    Texture bgTexture;
+    Sprite background;
+
+    Text title{"Upgrades", titleFont};
+    vector<Text> upgrades;
+
     sf::RectangleShape bg;
-    int choice;
+    int selectedItem{};
+    bool itemSelected{};
+    bool mouseClick{};
+    Vector2f mousePos{};
     Player* player;
 
 };

@@ -13,12 +13,32 @@ public:
     void draw() const override;
     void handleInput(const InputEvent& event) override;
 
-protected:
+private:
     void begin() override;
     void end() override;
+    void initText(Text& text);
 
-private:
     LevelManager level;
     World world;
     Player player;
+
+    // GUI
+    Font textFont;
+
+    unsigned const int PADDING{40};
+    unsigned const int BAR_WIDTH{320};
+    unsigned const int BAR_HEIGHT{32};
+
+    RectangleShape hpBar;
+    RectangleShape hpBarBackground;
+
+    RectangleShape xpBar;
+    RectangleShape xpBarBackground;
+
+    CircleShape reloadIndicator;
+
+    Text hpText;
+    Text xpText;
+    Text ammoText;
+    Text weaponText;
 };

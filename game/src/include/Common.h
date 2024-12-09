@@ -9,11 +9,13 @@
 #include <string>
 #include <vector>
 
+using sf::CircleShape;
 using sf::Clock;
 using sf::Color;
 using sf::Font;
 using sf::IntRect;
 using sf::Rect;
+using sf::RectangleShape;
 using sf::RenderWindow;
 using sf::Sprite;
 using sf::Text;
@@ -30,9 +32,9 @@ using std::string;
 using std::vector;
 
 // Viritual size of game board
-inline int const WIDTH{1920};  // 60 32x32 tiles
-inline int const HEIGHT{1088}; // 34 32x32 tiles
-inline int const TILE{32};
+inline unsigned int const WIDTH{1920};  // 60 32x32 tiles
+inline unsigned int const HEIGHT{1088}; // 34 32x32 tiles
+inline unsigned int const TILE{32};
 
 // Aspect ratio for game view
 inline float const RATIO{static_cast<float>(WIDTH) / HEIGHT};

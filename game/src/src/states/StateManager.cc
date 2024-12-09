@@ -43,6 +43,7 @@ void StateManager::handeStateChange(States const result)
 {
     if (result == states.top()->getState())
         return;
+    GameState* gameState {};
 
     switch (result)
     {
@@ -56,7 +57,9 @@ void StateManager::handeStateChange(States const result)
         pushState(new PauseState(window));
         break;
     case Upgrade:
-        pushState(new UpgradeState(window));
+        gameState = dynamic_cast<GameState*>(states.top());
+        if (gameState)
+            pushState(new UpgradeState(window, gameState->getPlayer()));
         break;
     case GameOver:
         popState();

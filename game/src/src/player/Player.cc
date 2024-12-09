@@ -1,7 +1,9 @@
 #include "player/Player.h"
 
-Player::Player() : Entity()
+Player::Player() : Entity() 
 {
+    maxHP = 100;
+    currentHP = 100;
     setTexture(TextureManager::getInstance().getTexture("assets/player.png"));
     setPosition(Vector2f{WIDTH / 2, HEIGHT / 2});
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
@@ -23,6 +25,25 @@ void Player::setDirection(Vector2f const& newDirection)
     direction = newDirection;
 }
 
+void Player::upgradeSpeed()
+{
+    if (speed <= maxSpeed)
+        speed *= 1.05;
+    std::cout << speed << std::endl;
+    return;
+}
+
+void Player::upgradeMaxHP()
+{
+    if (maxHP <= 200)
+    {
+        maxHP = (maxHP * 105) / 100;
+    }
+    currentHP = maxHP;
+    std::cout << maxHP << std::endl;
+    return;
+}
+
 bool Player::canMove(Vector2f newPos)
 {
     return newPos.x > 0 && newPos.x < WIDTH && newPos.y > 0 && newPos.y < HEIGHT;
@@ -41,8 +62,8 @@ void Player::move(float delta)
         direction.y /= length;
     }
 
-    float x{direction.x * speed.x * delta};
-    float y{direction.y * speed.y * delta};
+    float x{direction.x * speed * delta};
+    float y{direction.y * speed * delta};
     Vector2f newPos{getPosition() + Vector2f(x, y)};
 
     if (canMove(newPos))

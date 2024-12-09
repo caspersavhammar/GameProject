@@ -7,8 +7,8 @@
 class InputManager
 {
 public:
+    InputManager();
     void tick(RenderWindow* window);
-
     const vector<InputEvent>& getEvents() const { return events; }
 
 private:
@@ -17,20 +17,9 @@ private:
 
     vector<InputEvent> events;
 
-    Vector2f input{};
-    Vector2i mousePos{};
+    map<InputEvent::Type, bool> pressed;
+    map<InputEvent::Type, bool> justPressed;
 
-    // Flags for handling single press keys
-    bool attackJustPressed{};
-    bool pauseJustPressed{};
-    bool shootJustPressed{};
-    bool enterJustPressed{};
-    bool escapeJustPressed{};
-
-    // Single Keys pressed
-    bool attackPressed{};
-    bool shootPressed{};
-    bool pausePressed{};
-    bool enterPressed{};
-    bool escapePressed{};
+    Vector2f moveDir;
+    Vector2i mousePos;
 };

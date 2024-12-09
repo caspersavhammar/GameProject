@@ -30,6 +30,11 @@ int Game::run(DisplayMode mode) const
     view.setCenter(WIDTH / 2, HEIGHT / 2);
     window->setView(view);
 
+    // Important delay, do NOT remove!
+    // Gives window time to initialize before checking for user inputs.
+    // This prevents window closing right after reopen... Spooky stuff.
+    sf::sleep(sf::milliseconds(100));
+
     StateManager state_manager{window};
     return state_manager.run();
 }

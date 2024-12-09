@@ -16,6 +16,8 @@ void GameOverState::draw() const
     window->display();
 }
 
+void GameOverState::handleInput(const InputEvent& event) {}
+
 void GameOverState::begin() {}
 
 void GameOverState::end() {}

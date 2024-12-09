@@ -16,6 +16,8 @@ void UpgradeState::draw() const
     window->display();
 }
 
+void UpgradeState::handleInput(const InputEvent& event) {}
+
 void UpgradeState::begin() {}
 
 void UpgradeState::end() {}

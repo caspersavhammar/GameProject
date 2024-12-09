@@ -6,14 +6,21 @@ struct InputEvent
 {
     enum Type
     {
-        Attack,
-        Pause,
         Move,
+        Up,
+        Right,
+        Down,
+        Left,
+        Attack,
         Shoot,
+        LClick,
+        RClick,
+        Pause,
         Enter,
-        Escape
+        Escape,
+
     } type;
 
     Vector2f direction;
-    Vector2i mousePos;
+    Vector2f mousePos;
 };

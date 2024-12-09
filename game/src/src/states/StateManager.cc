@@ -116,36 +116,10 @@ void StateManager::handleInput(InputManager const& inputManager)
     if (states.empty())
         return;
 
-    vector<InputEvent> const& inputEvents = inputManager.getEvents();
-    GameState* gameState = dynamic_cast<GameState*>(states.top());
-
-    if (gameState)
+    State* current{states.top()};
+    for (const auto& event : inputManager.getEvents())
     {
-        for (const auto& event : inputEvents)
-        {
-            gameState->handleInput(event);
-        }
-    }
-
-    for (const auto& event : inputEvents)
-    {
-        switch (event.type)
-        {
-        case InputEvent::Move:
-            // cout << "Moving in direction: " << event.direction.x << ", " << event.direction.y << endl;
-            break;
-        case InputEvent::Shoot:
-            // cout << "Shooting towards position: " << event.mousePos.x << ", " << event.mousePos.y << endl;
-            break;
-        case InputEvent::Attack:
-            // cout << "Attack" << endl;
-            break;
-        case InputEvent::Pause:
-            // cout << "Pausing" << endl;
-            break;
-        default:
-            break;
-        }
+        current->handleInput(event);
     }
 }
 

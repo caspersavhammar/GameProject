@@ -132,16 +132,16 @@ void StateManager::handleInput(InputManager const& inputManager)
         switch (event.type)
         {
         case InputEvent::Move:
-            cout << "Moving in direction: " << event.direction.x << ", " << event.direction.y << endl;
+            // cout << "Moving in direction: " << event.direction.x << ", " << event.direction.y << endl;
             break;
         case InputEvent::Shoot:
-            cout << "Shooting towards position: " << event.mousePos.x << ", " << event.mousePos.y << endl;
+            // cout << "Shooting towards position: " << event.mousePos.x << ", " << event.mousePos.y << endl;
             break;
         case InputEvent::Attack:
-            cout << "Attack" << endl;
+            // cout << "Attack" << endl;
             break;
         case InputEvent::Pause:
-            cout << "Pausing" << endl;
+            // cout << "Pausing" << endl;
             break;
         default:
             break;

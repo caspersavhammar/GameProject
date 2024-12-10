@@ -1,4 +1,5 @@
 #pragma once
+#include "managers/EnemyManager.h"
 #include "player/Player.h"
 #include "states/State.h"
 #include "world/LevelManager.h"
@@ -12,7 +13,7 @@ public:
     States tick(float delta) override;
     void draw() const override;
     void handleInput(const InputEvent& event) override;
-    Player* getPlayer() {return &player;};
+    Player* getPlayer() { return &player; };
 
 private:
     void begin() override;
@@ -22,6 +23,7 @@ private:
     LevelManager levelManager;
     World world;
     Player player;
+    EnemyManager enemyManager;
 
     // GUI
     Font textFont;

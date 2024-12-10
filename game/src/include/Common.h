@@ -42,3 +42,5 @@ inline float const RATIO{static_cast<float>(WIDTH) / HEIGHT};
 
 inline string const TITLE{"Game"};
 inline double const FPS{60.0};
+
+inline bool DEBUG{false};

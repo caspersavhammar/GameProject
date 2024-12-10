@@ -1,5 +1,4 @@
 #pragma once
-class weapon;
 #include "Common.h"
 #include "entities/Entity.h"
 #include "managers/TextureManager.h"

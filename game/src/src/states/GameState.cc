@@ -1,5 +1,6 @@
 #include "states/GameState.h"
 #include "InputEvents.h"
+#include "managers/CollisionManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) : State(window, States::GamePlay), level{level}
 {
@@ -27,6 +28,11 @@ void GameState::draw() const
     for (auto const& tile : world.getWorld())
     {
         window->draw(tile.second);
+    }
+
+    for (Entity* e : CollisionManager::getInstance().getEntities())
+    {
+        window->draw(*e);
     }
 
     window->draw(player);

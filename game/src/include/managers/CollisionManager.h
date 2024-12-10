@@ -10,7 +10,7 @@ public:
     void update();
     void addCollider(Entity*);
     void removeEntity(Entity*);
-    void printColliders();
+    vector<Entity*>& getEntities();
 
 private:
     CollisionManager() = default;

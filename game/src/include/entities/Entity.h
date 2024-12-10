@@ -1,6 +1,9 @@
 #pragma once
 #include "Common.h"
 
+// TODO:
+// ge entity en shape för collidern ist för sprite
+
 class Entity : public Sprite
 {
 public:

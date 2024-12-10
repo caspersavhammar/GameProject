@@ -1,6 +1,8 @@
 #include "weapons/Sword.h"
 #include "managers/CollisionManager.h"
-#include "weapons/Attack.h"
+#include "player/Player.h"
+#include "weapons/Slash.h"
+#include <SFML/Graphics/Rect.hpp>
 
 Sword::Sword(CollisionManager& cm, Player* player) : Weapon(cm, player) {}
 void Sword::setup()
@@ -11,7 +13,7 @@ void Sword::setup()
 void Sword::attack(Vector2f targetPos)
 {
     CollisionManager cm{CollisionManager::getInstance()};
-    cm.addCollider(new Attack(sf::IntRect(200, 200, 50, 50)));
-
+    Slash* slash = new Slash(player->getPosition(), targetPos, player);
+    cm.addCollider(slash);
     cm.update();
 }

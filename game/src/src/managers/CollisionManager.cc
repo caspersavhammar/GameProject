@@ -15,6 +15,11 @@ CollisionManager& CollisionManager::getInstance()
     return *instance;
 }
 
+vector<Entity*>& CollisionManager::getEntities()
+{
+    return instance->colliders;
+}
+
 void CollisionManager::update()
 {
     vector<Entity*> tmp{instance->colliders};

@@ -1,9 +1,7 @@
 #include "managers/CollisionManager.h"
-#include "Entity.h"
+#include "entities/Entity.h"
 #include <algorithm>
-#include <iterator>
 #include <ostream>
-#include <pstl/glue_algorithm_defs.h>
 
 CollisionManager* CollisionManager::instance;
 
@@ -29,11 +27,6 @@ void CollisionManager::update()
         {
             if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
             {
-                // auto it = std::find(instance->colliders.begin(), colliders.end(), collidas);
-                // int i = std::distance(instance->colliders.begin(), it);
-
-                // Entity* other{instance->colliders.at(i)};
-
                 collider->on_collision(*collidas);
 
                 collidas->on_collision(*collider);
@@ -59,7 +52,6 @@ bool CollisionManager::checkCollision(Entity* first, Entity* second)
 }
 
 void CollisionManager::removeEntity(Entity* entity)
-
 {
     instance->graveyard.push_back(entity);
     cout << graveyard.size();

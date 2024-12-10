@@ -1,9 +1,6 @@
 #pragma once
 
-#include "Common.h"
 #include "entities/Entity.h"
-#include "managers/CollisionManager.h"
-#include <SFML/Graphics/Rect.hpp>
 
 class Attack : public Entity
 {

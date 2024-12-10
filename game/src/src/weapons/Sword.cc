@@ -1,8 +1,6 @@
 #include "weapons/Sword.h"
-#include "Common.h"
 #include "managers/CollisionManager.h"
 #include "weapons/Attack.h"
-#include "weapons/Weapon.h"
 
 Sword::Sword(CollisionManager& cm, Player* player) : Weapon(cm, player) {}
 void Sword::setup()

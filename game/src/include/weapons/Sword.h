@@ -4,8 +4,6 @@
 
 class Sword : public Weapon
 {
-    // using Weapon::Weapon;
-
 public:
     Sword(CollisionManager& cm, Player* player);
     void attack(Vector2f targetPos) override;

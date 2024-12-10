@@ -8,8 +8,6 @@ Attack::Attack(sf::Rect<int> pos)
 
 void Attack::on_collision(Entity& other)
 {
-    cout << "Collition!";
-
     CollisionManager cm{CollisionManager::getInstance()};
     cm.removeEntity(this);
 }

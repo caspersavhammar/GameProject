@@ -9,7 +9,7 @@ StateManager::~StateManager()
 
 int StateManager::run()
 {
-    states.push(new MainMenuState(window));
+    pushState(new MainMenuState(window));
     Time const target{sf::milliseconds(1000.0 / FPS)};
     Clock clock;
 
@@ -43,12 +43,16 @@ void StateManager::handeStateChange(States const result)
 {
     if (result == states.top()->getState())
         return;
-    GameState* gameState {};
-
+    GameState* gameState{};
     switch (result)
     {
     case Exit:
         popState();
+        break;
+    case MainMenu:
+        while (!states.empty())
+            popState();
+        pushState(new MainMenuState(window));
         break;
     case GamePlay:
         pushState(new GameState(window, "1.level"));

@@ -10,7 +10,7 @@ EnemyManager::EnemyManager(const Player* _player) : player(_player), countDown{2
         benchedEnemies.push_back(new MeleeEnemy());
     }
 
-    cout << "populated benchedEnemies with:" << benchedEnemies.size() << endl;
+    // cout << "populated benchedEnemies with:" << benchedEnemies.size() << endl;
 }
 
 EnemyManager::~EnemyManager()

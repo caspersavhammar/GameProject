@@ -21,6 +21,20 @@ States UpgradeState::tick(float delta)
     for (auto& upgrade : upgrades)
     {
         upgrade.setFillColor(Color::White);
+
+        sf::Rect bbox{upgrade.getGlobalBounds()};
+        if (bbox.contains(mousePos) && mouseClick)
+        {
+            if (mousePos.x < WIDTH / 2)
+            {
+                player->upgradeSpeed();
+            }
+            else
+            {
+                player->upgradeMaxHP();
+            }
+            return States::Exit;
+        }
     }
 
     upgrades[selectedItem].setFillColor(Color::Red);
@@ -44,9 +58,9 @@ void UpgradeState::draw() const
 
 void UpgradeState::handleInput(const InputEvent& event) 
 {
-    if (event.type == (InputEvent::Up || InputEvent::Right) && selectedItem > 0)
+    if (event.type == InputEvent::Left && selectedItem > 0)
         --selectedItem;
-    if (event.type == (InputEvent::Down || InputEvent::Left) && selectedItem < upgrades.size() - 1)
+    if (event.type == InputEvent::Right && selectedItem < upgrades.size() - 1)
         ++selectedItem;
     if (event.type == InputEvent::Enter)
         itemSelected = true;

@@ -9,8 +9,8 @@ public:
     ~UpgradeState() override = default;
 
     States tick(float delta) override;
-    void draw() const override;
     void handleInput(const InputEvent& event) override;
+    void draw() const override;
 
 
 private:

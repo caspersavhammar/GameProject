@@ -1,18 +1,24 @@
 #pragma once
 
 #include "Common.h"
-#include "Entity.h"
+#include "entities/Entity.h"
+#include "managers/CollisionManager.h"
+#include <SFML/Graphics/Rect.hpp>
 
-class attack
+class Attack : public Entity
 {
 public:
-    attack(float ttl, Vector2i pos, Vector2i targetPos, int damage, Collider* owner, Rect<float> size) :
-        ttl{ttl}, targetPos{targetPos}, damage{damage}, owner{owner}, shape{size} {};
+    ~Attack();
+    Attack(sf::Rect<int> pos);
+    // Attack(Vector2i startPos, Vector2i targetPos, Rect<float> size, float ttl, int damage, Entity* owner) :
+    // ttl{ttl}, targetPos{targetPos}, damage{damage}, owner{owner}, shape{size} {};
+
+    void on_collision(Entity& other) override;
 
 private:
     float ttl;
     Vector2i targetPos;
     int damage;
-    Collider* owner;
+    Entity* owner;
     Rect<float> shape;
 };

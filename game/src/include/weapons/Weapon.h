@@ -6,7 +6,7 @@ class Weapon
 {
 public:
     Weapon(CollisionManager& cm, Player* player);
-    virtual void attack(Vector2i targetPos) = 0;
+    virtual void attack(Vector2f targetPos) = 0;
 
 protected:
     virtual void setup() {};

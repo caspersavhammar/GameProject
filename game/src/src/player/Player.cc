@@ -1,13 +1,21 @@
 #include "player/Player.h"
+#include "managers/CollisionManager.h"
+#include "weapons/Sword.h"
 
-Player::Player() : Entity() 
+Player::Player() : Entity()
 {
     maxHP = 100;
     currentHP = 100;
     setTexture(TextureManager::getInstance().getTexture("assets/player.png"));
-    setPosition(Vector2f{WIDTH / 2, HEIGHT / 2});
+    setPosition(Vector2f{WIDTH / 2.0, HEIGHT / 2.0});
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
+
+    CollisionManager cm = CollisionManager::getInstance();
+
+    currentRightHandWeapon = new Sword(cm, this);
+
+    currentLeftHandWeapon = new Sword{cm, this};
 }
 
 Player::~Player() {}
@@ -68,4 +76,14 @@ void Player::move(float delta)
 
     if (canMove(newPos))
         setPosition(newPos);
+}
+
+void Player::attack(bool rightHand, Vector2f targetPos)
+{
+    if (rightHand)
+    {
+        currentRightHandWeapon->attack(targetPos);
+        return;
+    }
+    currentLeftHandWeapon->attack(targetPos);
 }

@@ -1,4 +1,5 @@
 #include "states/GameState.h"
+#include "InputEvents.h"
 
 GameState::GameState(RenderWindow* window, string const& level) : State(window, States::GamePlay), level{level}
 {
@@ -45,6 +46,15 @@ void GameState::handleInput(const InputEvent& event)
     if (event.type == InputEvent::Move)
     {
         player.setDirection(event.direction);
+    }
+
+    if (event.type == InputEvent::Attack)
+    {
+        player.attack(true, event.mousePos);
+    }
+    if (event.type == InputEvent::Shoot)
+    {
+        player.attack(false, event.mousePos);
     }
 }
 

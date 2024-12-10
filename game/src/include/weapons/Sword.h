@@ -8,7 +8,7 @@ class Sword : public Weapon
 
 public:
     Sword(CollisionManager& cm, Player* player);
-    void attack(Vector2i targetPos) override;
+    void attack(Vector2f targetPos) override;
 
 private:
     void setup() override;

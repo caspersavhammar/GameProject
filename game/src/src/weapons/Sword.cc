@@ -10,9 +10,10 @@ void Sword::setup()
     return;
 };
 
-void Sword::attack(Vector2i targetPos)
+void Sword::attack(Vector2f targetPos)
 {
     CollisionManager cm{CollisionManager::getInstance()};
     cm.addCollider(new Attack(sf::IntRect(200, 200, 50, 50)));
+
     cm.update();
 }

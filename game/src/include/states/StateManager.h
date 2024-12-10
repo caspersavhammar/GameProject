@@ -1,11 +1,12 @@
 #pragma once
 #include "Common.h"
-#include "GameOverState.h"
-#include "GameState.h"
 #include "MainMenuState.h"
+#include "LevelState.h"
+#include "GameState.h"
 #include "PauseState.h"
-#include "State.h"
 #include "UpgradeState.h"
+#include "GameOverState.h"
+#include "State.h"
 #include "managers/InputManager.h"
 
 class StateManager

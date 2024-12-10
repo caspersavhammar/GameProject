@@ -42,20 +42,6 @@ States UpgradeState::tick(float delta)
     return state;
 }
 
-void UpgradeState::draw() const
-{
-    window->clear();
-    
-    window->draw(background);
-    window->draw(title);
-    for (auto upgrade : upgrades)
-    {
-        window->draw(upgrade);
-    }
-    
-    window->display();
-}
-
 void UpgradeState::handleInput(const InputEvent& event) 
 {
     if (event.type == InputEvent::Left && selectedItem > 0)
@@ -69,6 +55,20 @@ void UpgradeState::handleInput(const InputEvent& event)
         mousePos = event.mousePos;
         mouseClick = true;
     }
+
+}
+void UpgradeState::draw() const
+{
+    window->clear();
+    
+    window->draw(background);
+    window->draw(title);
+    for (auto upgrade : upgrades)
+    {
+        window->draw(upgrade);
+    }
+    
+    window->display();
 }
 
 void UpgradeState::begin() 

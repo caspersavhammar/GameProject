@@ -14,6 +14,9 @@ public:
     void on_collision(Entity& other) override;
     void setDirection(Vector2f const& direction);
 
+    void upgradeSpeed();
+    void upgradeMaxHP();
+
     Vector2f getDirection() const { return direction; };
 
 private:
@@ -21,7 +24,8 @@ private:
     void move(float delta);
 
     Vector2f direction{0.0f, 0.0f};
-    Vector2f speed{500.0f, 500.0f};
+    float speed{500.0f};
+    float maxSpeed{800.0f};
 
     // Weapon currentLeftHandWeapon;
     // Weapon currentRightHandWeapon;

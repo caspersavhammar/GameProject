@@ -12,6 +12,7 @@ public:
     States tick(float delta) override;
     void draw() const override;
     void handleInput(const InputEvent& event) override;
+    Player* getPlayer() {return &player;};
 
 private:
     void begin() override;

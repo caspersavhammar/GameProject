@@ -11,6 +11,9 @@ States GameState::tick(float delta)
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
         return States::Exit;
 
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::U))
+        return States::Upgrade;
+
     player.tick(delta);
 
     return state;

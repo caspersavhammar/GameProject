@@ -4,19 +4,20 @@
 
 EnemyManager::EnemyManager(const Player* _player) : player(_player), countDown{2}, numberOfEnemiesToSpawn{1}
 {
-    // Populate benchedEnemies with 25 new MeleeEnemy instances
-    for (int i = 0; i < 50; ++i)
+    for (int i = 0; i < 200; ++i)
     {
-        benchedEnemies.push_back(new MeleeEnemy());
+        cachedEnemies.push_back(new MeleeEnemy());
     }
 
-    cout << "populated benchedEnemies with:" << benchedEnemies.size() << endl;
+    // Seed the random generator
+    srand(time(NULL));
+
+    maximumAllowedEnemies = cachedEnemies.size();
 }
 
 EnemyManager::~EnemyManager()
 {
-    // Clean up benchedEnemies
-    for (Enemy* enemy : benchedEnemies)
+    for (Enemy* enemy : cachedEnemies)
     {
         delete enemy;
     }
@@ -24,8 +25,8 @@ EnemyManager::~EnemyManager()
 
 void EnemyManager::SpawnNewEnemy()
 {
-    // TODO: Currently only creates one enemy.
-    for (Enemy* i : benchedEnemies)
+    // TODO: Currently only creates one type of enemy.
+    for (Enemy* i : cachedEnemies)
     {
         if ((i->activeInTheField) == false)
         {
@@ -36,25 +37,24 @@ void EnemyManager::SpawnNewEnemy()
     }
 }
 
+Vector2f EnemyManager::RandomSpawnPoint()
+{
+    return spawnPositions[rand() % spawnPositions.size()];
+}
+
 void EnemyManager::BenchEnemy(Enemy* deadEnemy)
 {
     deadEnemy->activeInTheField = false;
 }
 
-Vector2f EnemyManager::RandomSpawnPoint()
-{
-    srand(time(0));
-    return spawnPositions[rand() % 8];
-}
-
 void EnemyManager::tick(float const& delta)
 {
-    // When countdown reaches zero
-    if (countDown <= 0)
+    // When countdown reaches zero and there are still enemies to spawn
+    if (countDown <= 0 && activeEnemies <= maximumAllowedEnemies)
     {
         countDown = timeBetweenSpawn;
 
-        if (timeBetweenSpawn > 0.1f)
+        if (timeBetweenSpawn > 0.2f)
         {
             // If timeBetweenSpawns is still fairly long, just make the wait-time between each spawn slightly shorter.
             timeBetweenSpawn -= delta;
@@ -77,7 +77,7 @@ void EnemyManager::tick(float const& delta)
 
     countDown -= delta;
 
-    for (Enemy* enemy : benchedEnemies)
+    for (Enemy* enemy : cachedEnemies)
     {
         if (enemy->activeInTheField)
         {

@@ -1,6 +1,6 @@
 #pragma once
-#include "Common.h"
 #include "entities/Entity.h"
+#include "managers/TextureManager.h"
 
 class Enemy : public Entity
 {

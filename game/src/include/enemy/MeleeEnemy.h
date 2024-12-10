@@ -1,7 +1,5 @@
 #pragma once
-#include "Common.h"
 #include "enemy/Enemy.h"
-#include "managers/TextureManager.h"
 
 class MeleeEnemy : public Enemy
 {

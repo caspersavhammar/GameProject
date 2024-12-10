@@ -3,7 +3,7 @@
 
 MeleeEnemy::MeleeEnemy() : Enemy()
 {
-    setTexture(TextureManager::getInstance().getTexture("assets/enemy.png"));
+    setTexture(TextureManager::getInstance().getTexture("assets/meleeEnemy.png"));
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
 }
@@ -32,6 +32,7 @@ void MeleeEnemy::move(float const& delta, Vector2f const& playerPos)
             direction /= length;
         }
 
+        // Reset the timer
         countDown = updateFrequency;
     }
 

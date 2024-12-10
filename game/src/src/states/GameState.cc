@@ -30,7 +30,7 @@ void GameState::draw() const
         window->draw(tile.second);
     }
 
-    for (auto const& enemy : enemyManager.benchedEnemies)
+    for (auto const& enemy : enemyManager.cachedEnemies)
     {
         if (enemy->activeInTheField)
         {

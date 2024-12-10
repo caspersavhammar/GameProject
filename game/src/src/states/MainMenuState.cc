@@ -80,7 +80,7 @@ void MainMenuState::begin()
     title.setCharacterSize(128);
     title.setPosition(64, 32);
 
-    menu.push_back({Text("Start", textFont), States::GamePlay});
+    menu.push_back({Text("Start", textFont), States::Level});
     menu.push_back({Text("Exit", textFont), States::Exit});
 
     int y = 256;

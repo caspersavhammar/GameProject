@@ -2,7 +2,6 @@
 
 int Game::run(DisplayMode mode) const
 {
-    // Git test
     RenderWindow* window;
 
     sf::VideoMode desktop{sf::VideoMode::getDesktopMode()};

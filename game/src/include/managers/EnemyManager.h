@@ -8,23 +8,34 @@ class EnemyManager
 {
 public:
     // Constructor
-    EnemyManager(Player const& player);
+    EnemyManager(const Player* player);
+
+    // Desctructor
+    ~EnemyManager();
+
+    void tick(float const& delta);
+
+    vector<Enemy*>
+        benchedEnemies; // Pool containing a lot of enemies, so the memory doesn't need to be allocated every time.
 
 private:
     // Variables
-    Player const& player; // Reference to the player from which we can the player's position
-    int activeEnemies{};
-    int maximumAllowedEnemies{};
-    float countDown{};
-    int numberOfEnemiesToSpawn{};
-    float timeBetweenSpawn{};
+    const Player* player; // Reference to the playerManager from which we can the player's position
 
-    vector<Vector2i> const spawnPositions{{0, HEIGHT / 2}, {WIDTH, HEIGHT / 2}, {WIDTH / 2, 0}, {WIDTH / 2, HEIGHT}};
+    // Variables related to the countdown
+    int activeEnemies{};          // How many enemies are cuyrrently active in the field
+    int maximumAllowedEnemies{};  // How many enemies SHOULD be active in the field
+    float countDown{};            // Count-down timer
+    int numberOfEnemiesToSpawn{}; // How many enemies should be spawned at a time
+    float timeBetweenSpawn{};     // Which time should the count-down be reset to.
+
+    vector<Vector2f> const spawnPositions{{0, 0}, {0, HEIGHT / 2}, {WIDTH, HEIGHT / 2}, {WIDTH / 2, 0},
+        {WIDTH / 2, HEIGHT}, {0, HEIGHT}, {WIDTH, 0},
+        {WIDTH, HEIGHT}}; // All possible locations that enemies can be spawned at.
 
     // Functions:
-    Vector2f UpdatePlayerPos(); // Update the point towards which all enemies move at intervals
-    void SpawnNewEnemy();       // Retrieve enemy from allBenchedEnemies
-    void BenchEnemy(Enemy& deadEnemy);
-    Vector2i RandomSpawnPoint();
-    void tick(float delta);
+    Vector2f UpdatePlayerPos();        // Update the point towards which all enemies move at intervals
+    void SpawnNewEnemy();              // Retrieve enemy from allBenchedEnemies
+    void BenchEnemy(Enemy* deadEnemy); // Put an enemy back in the inactive stack
+    Vector2f RandomSpawnPoint();       // Decide where the enemy should be spawned at.
 };

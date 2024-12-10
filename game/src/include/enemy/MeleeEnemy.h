@@ -6,8 +6,9 @@
 class MeleeEnemy : public Enemy
 {
 public:
-    MeleeEnemy() = default;
-    MeleeEnemy(Vector2i pos);
+    MeleeEnemy();
 
     void on_collision(Entity& other) override;
+    void tick(float const& delta, Vector2f const& playerPos) override;
+    void move(float const& delta, Vector2f const& playerPos);
 };

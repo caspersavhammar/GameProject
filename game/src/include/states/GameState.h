@@ -1,4 +1,5 @@
 #pragma once
+#include "managers/EnemyManager.h"
 #include "player/Player.h"
 #include "states/State.h"
 #include "world/LevelManager.h"
@@ -21,4 +22,5 @@ private:
     LevelManager level;
     World world;
     Player player;
+    EnemyManager enemyManager;
 };

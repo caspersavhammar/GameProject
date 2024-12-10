@@ -1,6 +1,7 @@
 #include "states/GameState.h"
 
-GameState::GameState(RenderWindow* window, string const& level) : State(window, States::GamePlay), level{level}
+GameState::GameState(RenderWindow* window, string const& level) :
+    State(window, States::GamePlay), level{level}, player{}, enemyManager{&player}
 {
     world = levelManager.loadLvl(level);
     begin();
@@ -15,6 +16,7 @@ States GameState::tick(float delta)
     }
 
     player.tick(delta);
+    enemyManager.tick(delta);
     return state;
 }
 
@@ -25,6 +27,14 @@ void GameState::draw() const
     for (auto const& tile : world.getWorld())
     {
         window->draw(tile.second);
+    }
+
+    for (auto const& enemy : enemyManager.benchedEnemies)
+    {
+        if (enemy->activeInTheField)
+        {
+            window->draw(*enemy);
+        }
     }
 
     window->draw(player);

@@ -1,8 +1,8 @@
 #include "states/GameState.h"
 
-GameState::GameState(RenderWindow* window) : State(window, States::GamePlay), level{}
+GameState::GameState(RenderWindow* window, string const& level) : State(window, States::GamePlay), level{level}
 {
-    world = level.loadLvl("1.level");
+    world = levelManager.loadLvl(level);
     begin();
 }
 
@@ -57,9 +57,9 @@ void GameState::begin()
     hpText.setString("HP");
     hpText.setPosition(PADDING, HEIGHT - PADDING - BAR_HEIGHT);
 
-    xpText.setFont(textFont);
-    ammoText.setFont(textFont);
-    weaponText.setFont(textFont);
+    initText(xpText);
+    initText(ammoText);
+    initText(weaponText);
 
     xpBarBackground.setSize(Vector2f{WIDTH - PADDING * 2, BAR_HEIGHT});
     xpBarBackground.setPosition(PADDING, PADDING);

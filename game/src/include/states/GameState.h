@@ -6,7 +6,7 @@
 class GameState : public State
 {
 public:
-    GameState(RenderWindow* window);
+    GameState(RenderWindow* window, string const& level);
     ~GameState() override = default;
 
     States tick(float delta) override;
@@ -18,7 +18,8 @@ private:
     void end() override;
     void initText(Text& text);
 
-    LevelManager level;
+    string const level;
+    LevelManager levelManager;
     World world;
     Player player;
 

@@ -16,7 +16,6 @@ public:
 private:
     void begin() override;
     void end() override;
-    void initText(Text& text);
 
     string const level;
     LevelManager levelManager;
@@ -26,20 +25,23 @@ private:
     // GUI
     Font textFont;
 
-    unsigned const int PADDING{40};
-    unsigned const int BAR_WIDTH{320};
-    unsigned const int BAR_HEIGHT{32};
+    struct ProgressBar
+    {
+        RectangleShape background;
+        RectangleShape bar;
+        Text text;
+    };
 
-    RectangleShape hpBar;
-    RectangleShape hpBarBackground;
-
-    RectangleShape xpBar;
-    RectangleShape xpBarBackground;
+    ProgressBar xpBar;
+    ProgressBar hpBar;
 
     CircleShape reloadIndicator;
 
-    Text hpText;
-    Text xpText;
     Text ammoText;
     Text weaponText;
+
+    void initBar(ProgressBar& bar, Vector2f const& pos, Vector2f const& size, Color const& color);
+    void setBarText(ProgressBar& bar, string const& text);
+    void updateBar(ProgressBar& bar, string const& prefix, int current, int max);
+    void drawBar(ProgressBar const& bar) const;
 };

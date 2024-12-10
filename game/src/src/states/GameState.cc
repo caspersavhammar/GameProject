@@ -20,22 +20,19 @@ void GameState::draw() const
 {
     window->clear();
 
-    for (auto& tile : world.getWorld())
+    for (auto const& tile : world.getWorld())
     {
         window->draw(tile.second);
     }
 
     window->draw(player);
 
-    window->draw(hpBarBackground);
-    window->draw(hpBar);
-    window->draw(xpBarBackground);
-    window->draw(xpBar);
+    drawBar(xpBar);
+    drawBar(hpBar);
 
-    window->draw(hpText);
-    window->draw(xpText);
     window->draw(ammoText);
     window->draw(weaponText);
+    // window->draw(reloadIndicator);
 
     window->display();
 }
@@ -53,35 +50,56 @@ void GameState::begin()
     if (!textFont.loadFromFile("assets/pixel.ttf"))
         throw OpenFileException("assets/pixel.ttf");
 
-    initText(hpText);
-    hpText.setString("HP");
-    hpText.setPosition(PADDING, HEIGHT - PADDING - BAR_HEIGHT);
+    unsigned int const height{48};
 
-    initText(xpText);
-    initText(ammoText);
-    initText(weaponText);
+    initBar(xpBar, Vector2f{PADDING, PADDING}, Vector2f{WIDTH - 2 * PADDING, height}, Color(56, 131, 207));
+    updateBar(xpBar, "XP", 100, 1000);
 
-    xpBarBackground.setSize(Vector2f{WIDTH - PADDING * 2, BAR_HEIGHT});
-    xpBarBackground.setPosition(PADDING, PADDING);
-    xpBarBackground.setFillColor(Color(0, 0, 255, 75));
-    xpBar.setSize(Vector2f{1234, BAR_HEIGHT});
-    xpBar.setPosition(PADDING, PADDING);
-    xpBar.setFillColor(Color::Blue);
-
-    hpBarBackground.setSize(Vector2f{BAR_WIDTH, BAR_HEIGHT});
-    hpBarBackground.setPosition(PADDING, HEIGHT - PADDING - BAR_HEIGHT);
-    hpBarBackground.setFillColor(Color(255, 0, 0, 75));
-    hpBar.setSize(Vector2f{BAR_WIDTH, BAR_HEIGHT});
-    hpBar.setPosition(PADDING, HEIGHT - PADDING - BAR_HEIGHT);
-    hpBar.setFillColor(Color::Red);
+    initBar(hpBar, Vector2f{PADDING, HEIGHT - PADDING - height}, Vector2f{300, height}, Color(207, 71, 56));
+    updateBar(hpBar, "HP", 50, 100);
 }
 
 void GameState::end() {}
 
-void GameState::initText(Text& text)
+void GameState::initBar(ProgressBar& bar, Vector2f const& pos, Vector2f const& size, Color const& color)
 {
-    text.setFont(textFont);
-    text.setCharacterSize(BAR_HEIGHT);
-    sf::Rect box{text.getLocalBounds()};
-    text.setOrigin(box.width / 2, box.height / 2);
+    bar.background.setSize(size);
+    bar.background.setPosition(pos);
+    bar.background.setFillColor(Color(color.r, color.g, color.b, 100));
+
+    bar.bar.setSize(size);
+    bar.bar.setPosition(pos);
+    bar.bar.setFillColor(color);
+
+    bar.text.setFont(textFont);
+    bar.text.setCharacterSize(size.y);
+}
+
+void GameState::setBarText(ProgressBar& bar, string const& text)
+{
+    bar.text.setString(text);
+
+    sf::FloatRect bounds = bar.text.getLocalBounds();
+    Vector2f pos = bar.background.getPosition();
+    Vector2f size = bar.background.getSize();
+
+    bar.text.setOrigin(bounds.width / 2, bounds.height / 2);
+    bar.text.setPosition(pos.x + (size.x / 2), pos.y + (size.y / 2) - bounds.top);
+}
+
+void GameState::updateBar(ProgressBar& bar, string const& prefix, int current, int max)
+{
+    float percentage{std::clamp(static_cast<float>(current) / max, 0.f, 100.f)};
+    Vector2f size = bar.background.getSize();
+    bar.bar.setSize(Vector2f{size.x * percentage, size.y});
+
+    string text{prefix + " " + std::to_string(current) + "/" + std::to_string(max)};
+    setBarText(bar, text);
+}
+
+void GameState::drawBar(ProgressBar const& bar) const
+{
+    window->draw(bar.background);
+    window->draw(bar.bar);
+    window->draw(bar.text);
 }

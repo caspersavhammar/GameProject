@@ -49,10 +49,12 @@ void MainMenuState::draw() const
     window->clear();
     window->draw(background);
     window->draw(title);
-    for (auto menuItem : menu)
+
+    for (auto const& menuItem : menu)
     {
         window->draw(menuItem.first);
     }
+
     window->display();
 }
 

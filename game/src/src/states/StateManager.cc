@@ -50,7 +50,7 @@ void StateManager::handeStateChange(States const result)
         popState();
         break;
     case GamePlay:
-        pushState(new GameState(window, "2.level"));
+        pushState(new GameState(window, "1.level"));
         break;
     case Pause:
         pushState(new PauseState(window));

@@ -9,15 +9,14 @@ GameState::GameState(RenderWindow* window, string const& level) :
 
 States GameState::tick(float delta)
 {
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
-        return States::Exit;
-
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::U))
-        return States::Upgrade;
+    if (paused)
+    {
+        paused = false;
+        return States::Pause;
+    }
 
     player.tick(delta);
     enemyManager.tick(delta);
-
     return state;
 }
 
@@ -55,6 +54,11 @@ void GameState::handleInput(const InputEvent& event)
     if (event.type == InputEvent::Move)
     {
         player.setDirection(event.direction);
+    }
+
+    if (event.type == InputEvent::Pause || event.type == InputEvent::Escape)
+    {
+        paused = true;
     }
 }
 

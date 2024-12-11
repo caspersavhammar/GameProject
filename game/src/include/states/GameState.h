@@ -25,6 +25,8 @@ private:
     Player player;
     EnemyManager enemyManager;
 
+    bool paused{};
+
     // GUI
     Font textFont;
 

@@ -16,4 +16,19 @@ protected:
     void end() override;
 
 private:
+    bool resume{};
+
+    Font titleFont;
+    Font textFont;
+
+    Texture bgTexture;
+    Sprite background;
+
+    Text title{"Paused", titleFont};
+    vector<pair<Text, States>> menu;
+
+    int selectedItem{};
+    bool itemSelected{};
+    bool mouseClick{};
+    Vector2f mousePos{};
 };

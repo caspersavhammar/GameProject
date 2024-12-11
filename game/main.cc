@@ -16,12 +16,12 @@
  */
 
 /** @file main.cc
- *  @brief Main entry point for the game.
+ *  @brief Main entry point for the game. Creates a new Game object.
  */
 
 /**
  *  @brief The entry point of the application.
- *  @return Status code indicating program execution result
+ *  @return Status code indicating program execution result.
  *  @details Initializes and runs the game with specified display mode.
  */
 int main()

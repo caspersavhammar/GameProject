@@ -1,23 +1,23 @@
 #pragma once
 
-#include "entities/Entity.h"
-#include <SFML/Graphics/Rect.hpp>
-#include <SFML/System/Vector2.hpp>
+#include "entities/Collider.h"
 
-class Attack : public Entity
+class Attack : public Collider
 {
 public:
     ~Attack();
-    // Attack(Vector2i startPos, Vector2i targetPos, Rect<float> size, float ttl, int damage, Entity* owner) :
-    //     ttl{ttl}, targetPos{targetPos}, damage{damage}, owner{owner}, shape{size} {};
-    Attack(Vector2f startPos, Vector2f targetPos, sf::Shape* shape, float ttl, int damage, Entity* owner);
+    Attack(Vector2f startPos, Vector2f targetPos, float ttl, float speed, int damage, Entity* owner);
+    virtual void tick(float delta) override;
 
-    void on_collision(Entity& other) override;
+    void on_collision(Collider const& other) override;
 
 protected:
-    float ttl;
-    Vector2i targetPos;
-    int damage;
+    void destroy();
+
+    Vector2f direction{};
+    float speed{};
+    float ttl{};
+    Vector2f targetPos{};
+    int damage{};
     Entity* owner;
-    sf::Shape* shape;
 };

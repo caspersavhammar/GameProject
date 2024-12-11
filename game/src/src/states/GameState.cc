@@ -16,6 +16,8 @@ States GameState::tick(float delta)
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::U))
         return States::Upgrade;
 
+    CollisionManager::getInstance().update(delta);
+
     player.tick(delta);
 
     return state;

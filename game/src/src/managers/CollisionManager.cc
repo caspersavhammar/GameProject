@@ -15,20 +15,34 @@ CollisionManager& CollisionManager::getInstance()
     return *instance;
 }
 
-vector<Entity*>& CollisionManager::getEntities()
+vector<Collider*>& CollisionManager::getEntities()
 {
-    return instance->colliders;
+    return colliders;
 }
 
-void CollisionManager::update()
+void CollisionManager::updateLogic(float delta)
 {
-    vector<Entity*> tmp{instance->colliders};
+    for (Collider* collider : instance->colliders)
+    {
+        collider->tick(delta);
+    }
+}
 
-    for (Entity* collider : instance->colliders)
+void CollisionManager::update(float delta)
+{
+    updateLogic(delta);
+    checkCollisions();
+}
+
+void CollisionManager::checkCollisions()
+{
+    vector<Collider*> tmp{instance->colliders};
+
+    for (Collider* collider : instance->colliders)
     {
         tmp.erase(tmp.begin());
 
-        for (Entity* collidas : tmp)
+        for (Collider* collidas : tmp)
         {
             if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
             {
@@ -37,32 +51,30 @@ void CollisionManager::update()
                 collidas->on_collision(*collider);
             };
         }
-        cout << endl;
     };
 
-    cout << "graveyard size pre: " << instance->graveyard.size() << "\n";
-    cout << "instance->colliders size pre: " << colliders.size() << "\n";
-    for (Entity* e : instance->graveyard)
+    cleanColliders();
+}
+
+void CollisionManager::cleanColliders()
+{
+    for (Collider* e : graveyard)
     {
         instance->colliders.erase(std::remove(instance->colliders.begin(), instance->colliders.end(), e));
+        delete e;
     }
 
     instance->graveyard.erase(instance->graveyard.begin(), instance->graveyard.end());
-    cout << "instance->colliders size post: " << colliders.size() << "\n";
 }
 
-bool CollisionManager::checkCollision(Entity* first, Entity* second)
+void CollisionManager::removeCollider(Collider* entity)
 {
-    return true;
+    {
+        instance->graveyard.push_back(entity);
+        cout << graveyard.size();
+    }
 }
-
-void CollisionManager::removeEntity(Entity* entity)
-{
-    instance->graveyard.push_back(entity);
-    cout << graveyard.size();
-}
-
-void CollisionManager::addCollider(Entity* collider)
+void CollisionManager::addCollider(Collider* collider)
 {
     instance->colliders.push_back(collider);
 }

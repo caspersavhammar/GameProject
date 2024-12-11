@@ -12,6 +12,11 @@ void MeleeEnemy::on_collision(Entity& other) {}
 
 void MeleeEnemy::tick(float const& delta, Vector2f const& playerPos)
 {
+    Vector2f point1(playerPos);
+    Vector2f point2(getPosition());
+
+    sf::Vertex line[] = {sf::Vertex(point1, sf::Color::Red), sf::Vertex(point2, sf::Color::Blue)};
+
     move(delta, playerPos);
 }
 
@@ -26,7 +31,7 @@ void MeleeEnemy::move(float const& delta, Vector2f const& playerPos)
                              (playerPos.y - getPosition().y) * (playerPos.y - getPosition().y));
 
         // Normalize the target vector
-        if ((direction.x != 0 || direction.y != 0) && distance > 50.f)
+        if ((direction.x != 0 || direction.y != 0))
         {
             float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
             direction /= length;

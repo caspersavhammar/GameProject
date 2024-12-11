@@ -77,11 +77,14 @@ void EnemyManager::tick(float const& delta)
 
     countDown -= delta;
 
+    Vector2f playerPosAndDir(player->getPosition().x + (player->getDirection().x * 10),
+        player->getPosition().y + player->getDirection().y * 10);
+
     for (Enemy* enemy : cachedEnemies)
     {
         if (enemy->activeInTheField)
         {
-            enemy->tick(delta, player->getPosition());
+            enemy->tick(delta, playerPosAndDir);
         }
     }
 }

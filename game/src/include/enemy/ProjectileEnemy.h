@@ -11,7 +11,11 @@ public:
     void move(float const& delta, Vector2f const& playerPos);
 
 private:
-    sf::Clock clock{};
     void loadProjectile();
     void throwProjectile();
+    sf::Clock projectileCountdowntimer{};
+    float requiredDistance;
+    bool playerWithinDistance;
+
+    // Weapon weapon;
 };

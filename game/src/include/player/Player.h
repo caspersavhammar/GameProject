@@ -13,6 +13,7 @@ public:
     void on_collision(Entity& other);
     void setDirection(Vector2f const& direction);
     void attack(bool rightHand, Vector2f targetPos);
+    void tick(float delta);
 
     void upgradeSpeed();
     void upgradeMaxHP();

@@ -10,7 +10,8 @@ ProjectileEnemy::ProjectileEnemy() : Enemy()
 
 void ProjectileEnemy::on_collision(Entity& other) {}
 
-void ProjectileEnemy::tick(float const& delta, Vector2f const& playerPos) {}
+void ProjectileEnemy::tick(float const& delta, Vector2f const& playerPos) {
+}
 
 void ProjectileEnemy::move(float const& delta, Vector2f const& playerPos) {}
 

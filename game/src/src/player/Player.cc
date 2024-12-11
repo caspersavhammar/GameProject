@@ -1,4 +1,5 @@
 #include "player/Player.h"
+#include "Bow.h"
 #include "managers/CollisionManager.h"
 #include "weapons/Sword.h"
 
@@ -15,7 +16,7 @@ Player::Player() : Entity()
 
     currentRightHandWeapon = new Sword(cm, this);
 
-    currentLeftHandWeapon = new Sword{cm, this};
+    currentLeftHandWeapon = new Bow{cm, this};
 }
 
 Player::~Player() {}

@@ -45,6 +45,9 @@ public:
      */
     virtual void handleInput(const InputEvent& event) = 0;
 
+    /** @brief Resize window by changing the view size. */
+    virtual void handleResize();
+
     /** @brief Get current state type.
      *  @returns States enum of current state.
      */

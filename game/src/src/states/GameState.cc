@@ -1,7 +1,7 @@
 #include "states/GameState.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
-    State(window, States::GamePlay), level{level}, player{}, enemyManager{&player}
+    State(window, States::GamePlay), level{level}, player{&world}, enemyManager{&player}
 {
     world = levelManager.loadLvl(level);
     begin();
@@ -17,6 +17,9 @@ States GameState::tick(float delta)
 
     player.tick(delta);
     enemyManager.tick(delta);
+
+    panToFollowPlayer();
+
     return state;
 }
 
@@ -38,6 +41,8 @@ void GameState::draw() const
     }
 
     window->draw(player);
+
+    window->setView(guiView);
 
     drawBar(xpBar);
     drawBar(hpBar);
@@ -69,6 +74,13 @@ void GameState::begin()
 
     unsigned int const height{48};
 
+    gameView.setSize(WIDTH, HEIGHT);
+    gameView.setCenter(player.getPosition());
+
+    guiView.setSize(WIDTH, HEIGHT);
+    guiView.setCenter(WIDTH / 2, HEIGHT / 2);
+    guiView.setViewport(FloatRect(0, 0, 1, 1));
+
     initBar(xpBar, Vector2f{PADDING, PADDING}, Vector2f{WIDTH - 2 * PADDING, height}, Color(56, 131, 207));
     updateBar(xpBar, "XP", 100, 1000);
 
@@ -96,7 +108,7 @@ void GameState::setBarText(ProgressBar& bar, string const& text)
 {
     bar.text.setString(text);
 
-    sf::FloatRect bounds = bar.text.getLocalBounds();
+    FloatRect bounds = bar.text.getLocalBounds();
     Vector2f pos = bar.background.getPosition();
     Vector2f size = bar.background.getSize();
 
@@ -119,4 +131,29 @@ void GameState::drawBar(ProgressBar const& bar) const
     window->draw(bar.background);
     window->draw(bar.bar);
     window->draw(bar.text);
+}
+
+void GameState::panToFollowPlayer()
+{
+    float viewHeight{static_cast<float>(HEIGHT)};
+    float viewWidth{viewHeight * RATIO};
+
+    Vector2f worldSize{world.getWorldSize()};
+
+    float cameraX = std::clamp(player.getPosition().x, viewWidth / 2, worldSize.x - viewWidth / 2);
+    float cameraY = std::clamp(player.getPosition().y, viewHeight / 2, worldSize.y - viewHeight / 2);
+
+    gameView.setSize(viewWidth, viewHeight);
+    gameView.setCenter({cameraX, cameraY});
+    window->setView(gameView);
+}
+
+void GameState::handleResize()
+{
+    State::handleResize();
+
+    gameView.setCenter(WIDTH / 2, HEIGHT / 2);
+    guiView.setCenter(WIDTH / 2, HEIGHT / 2);
+    gameView.setViewport(window->getView().getViewport());
+    guiView.setViewport(window->getView().getViewport());
 }

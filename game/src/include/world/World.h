@@ -35,6 +35,11 @@ public:
      */
     int getWidth();
 
+    /** @brief Get the world size as a Vector2f.
+     *  @returns The size as a float vector with width and height.
+     */
+    Vector2f getWorldSize();
+
 private:
     int height;
     int width;

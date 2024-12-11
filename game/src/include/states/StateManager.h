@@ -47,9 +47,6 @@ public:
     /** @brief Poll for new window event such as closed or resize. */
     void handleEvents() const;
 
-    /** @brief Resize window by changing the view size. */
-    void handleResize() const;
-
     /** @brief Sent new inputs from InputManager.h to the current state.
      *  @param inputManager InputManager responsible for capturing and creating events.
      */

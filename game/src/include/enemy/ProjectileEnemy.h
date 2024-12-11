@@ -11,7 +11,7 @@ public:
     void move(float const& delta, Vector2f const& playerPos);
 
 private:
-    sf::Clock clock{};
+    Clock clock{};
     void loadProjectile();
     void throwProjectile();
 };

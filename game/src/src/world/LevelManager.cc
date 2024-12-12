@@ -29,10 +29,10 @@ World LevelManager::loadLvl(string const& lvlName)
 
             switch (c)
             {
-            case 'g':
+            case '.':
                 level.emplace_back(coord, Grass{xPos, yPos});
                 break;
-            case 'w':
+            case '#':
                 level.emplace_back(coord, Wall{xPos, yPos});
                 break;
             }

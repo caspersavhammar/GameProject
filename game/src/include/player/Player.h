@@ -1,5 +1,7 @@
 #pragma once
 #include "Common.h"
+
+#include "entities/Animation.h"
 #include "entities/Collider.h"
 #include "entities/Entity.h"
 #include "managers/TextureManager.h"
@@ -64,7 +66,13 @@ private:
      */
     void move(float delta);
 
+    /** @brief Animates player. */
+    void animate(float delta);
+
     World* world;
+
+    Animation animation;
+
     Vector2f direction{0.0f, 0.0f};
     float speed{500.0f};
     float maxSpeed{800.0f};

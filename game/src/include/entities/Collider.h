@@ -12,6 +12,4 @@ public:
     // maybe we should make an update singleton or
     // pass an update vector all the way?
     virtual void tick(float delta) = 0;
-
-protected:
 };

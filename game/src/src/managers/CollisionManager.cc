@@ -71,7 +71,6 @@ void CollisionManager::removeCollider(Collider* entity)
 {
     {
         instance->graveyard.push_back(entity);
-        cout << graveyard.size();
     }
 }
 void CollisionManager::addCollider(Collider* collider)

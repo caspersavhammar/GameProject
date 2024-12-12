@@ -2,7 +2,8 @@
 #include "InputEvents.h"
 #include "managers/CollisionManager.h"
 
-GameState::GameState(RenderWindow* window, string const& level) : State(window, States::GamePlay), level{level}
+GameState::GameState(RenderWindow* window, string const& level) :
+    State(window, States::GamePlay), level{level}, player{}, enemyManager{&player}
 {
     world = levelManager.loadLvl(level);
     begin();
@@ -10,18 +11,18 @@ GameState::GameState(RenderWindow* window, string const& level) : State(window, 
 
 States GameState::tick(float delta)
 {
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
-        return States::Exit;
-
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::U))
-        return States::Upgrade;
+    if (paused)
+    {
+        paused = false;
+        return States::Pause;
+    }
 
     CollisionManager::getInstance().update(delta);
 
     CollisionManager::getInstance().update(delta);
 
     player.tick(delta);
-
+    enemyManager.tick(delta);
     return state;
 }
 
@@ -33,14 +34,16 @@ void GameState::draw() const
     {
         window->draw(tile.second);
     }
-
     for (Entity* e : CollisionManager::getInstance().getEntities())
     {
         window->draw(*e);
     }
-    for (Entity* e : CollisionManager::getInstance().getEntities())
+    for (auto const& enemy : enemyManager.cachedEnemies)
     {
-        window->draw(*e);
+        if (enemy->activeInTheField)
+        {
+            window->draw(*enemy);
+        }
     }
 
     window->draw(player);
@@ -69,15 +72,10 @@ void GameState::handleInput(const InputEvent& event)
     if (event.type == InputEvent::Shoot)
     {
         player.attack(false, event.mousePos);
-        // paused = true;
-        if (event.type == InputEvent::Attack)
-        {
-            player.attack(true, event.mousePos);
-        }
-        if (event.type == InputEvent::Shoot)
-        {
-            player.attack(false, event.mousePos);
-        }
+    }
+    if (event.type == InputEvent::Pause || event.type == InputEvent::Escape)
+    {
+        paused = true;
     }
 }
 

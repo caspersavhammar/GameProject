@@ -13,6 +13,8 @@ add_executable (game
 ${ccfiles}
 )
 
+add_compile_options(-Wextra -Wpedantic -Wall)
+
 
 set_target_properties( game
     PROPERTIES

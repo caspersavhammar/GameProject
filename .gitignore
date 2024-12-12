@@ -1,13 +1,8 @@
-# Editors
+.cache
 .vscode
-
-# Binaries
 *.o
 *.out
-
-temp/
-
 build/
-
 compile_commands.json
-.cache
+temp/
+docs/html

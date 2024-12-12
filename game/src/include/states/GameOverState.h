@@ -1,19 +1,40 @@
 #pragma once
 #include "states/State.h"
 
+/** @file GameOverState.h
+ *  @brief State shown when player dies, allowing restart or exit.
+ */
+
+/** @brief Game Over screen.  */
 class GameOverState : public State
 {
 public:
+    /** @brief Constructor.
+     *  @param window Pointer to main render window.
+     */
     GameOverState(RenderWindow* window);
+
+    /** @brief Destructor. */
     ~GameOverState() override = default;
 
+    /** @brief Update game over screen logic.
+     *  @param delta Time since last update in seconds.
+     *  @returns Enum indicating if state should change.
+     */
     States tick(float delta) override;
+
+    /** @brief Render game over screen. */
     void draw() const override;
+
+    /** @brief Handle input events for game over options.
+     *  @param event Input event to process.
+     */
     void handleInput(const InputEvent& event) override;
 
-protected:
-    void begin() override;
-    void end() override;
-
 private:
+    /** @brief Initialize game over screen resources. */
+    void begin() override;
+
+    /** @brief Cleanup game over screen resources. */
+    void end() override;
 };

@@ -1,13 +1,16 @@
 #pragma once
 
 #include "Excepetions.h"
-
 #include <SFML/Graphics.hpp>
 #include <cmath>
 #include <iostream>
 #include <stack>
 #include <string>
 #include <vector>
+
+/** @file Common.h
+ *  @brief Common includes, using declarations, and global constants used throughout the game.
+ */
 
 using sf::CircleShape;
 using sf::Clock;
@@ -42,3 +45,5 @@ inline float const RATIO{static_cast<float>(WIDTH) / HEIGHT};
 
 inline string const TITLE{"Game"};
 inline double const FPS{60.0};
+
+inline bool DEBUG{false};

@@ -1,0 +1,49 @@
+#include "../include/enemy/MeleeEnemy.h"
+#include <cmath>
+
+#include "weapons/Attack.h"
+MeleeEnemy::MeleeEnemy() : Enemy()
+{
+    setTexture(TextureManager::getInstance().getTexture("assets/meleeEnemy.png"));
+    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
+    setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
+}
+
+void MeleeEnemy::on_collision(Collider const& other) {}
+
+void MeleeEnemy::tick(float delta) {}
+
+void MeleeEnemy::tick(float const& delta, Vector2f const& playerPos)
+{
+    move(delta, playerPos);
+}
+
+void MeleeEnemy::move(float const& delta, Vector2f const& playerPos)
+{
+    // Update the playerPos at predetermined intervals, rather than every frame
+    if (countDown <= 0)
+    {
+        direction = playerPos - getPosition();
+
+        distance = std::sqrt((playerPos.x - getPosition().x) * (playerPos.x - getPosition().x) +
+                             (playerPos.y - getPosition().y) * (playerPos.y - getPosition().y));
+
+        // Normalize the target vector
+        if ((direction.x != 0 || direction.y != 0) && distance > 50.f)
+        {
+            float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
+            direction /= length;
+        }
+
+        // Reset the timer
+        countDown = updateFrequency;
+    }
+
+    // Move the object towards the target at a constant speed
+    if (distance > 50.f)
+    {
+        setPosition(getPosition() + (direction * speed * delta));
+    }
+
+    countDown -= delta;
+}

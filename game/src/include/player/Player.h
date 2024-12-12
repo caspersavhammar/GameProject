@@ -57,6 +57,9 @@ private:
      */
     void move(float delta);
 
+    /** @brief Animates player. */
+    void animate(float delta);
+
     Animation animation;
     Vector2f direction{0.0f, 0.0f};
     float speed{500.0f};

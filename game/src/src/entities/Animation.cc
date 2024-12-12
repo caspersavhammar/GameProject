@@ -4,7 +4,6 @@ Animation::Animation(Texture texture, Vector2i imageCount, int imagesPerColumn, 
 
     imageCount{imageCount}, columnDivider{imageCount.x / imagesPerColumn}, switchTime{switchTime}
 {
-    // columnDivider = imageCount.x / imagesPerColumn;
     imgIndex.width = texture.getSize().x / static_cast<float>(imageCount.x);
     imgIndex.height = texture.getSize().y / static_cast<float>(imageCount.y);
 }

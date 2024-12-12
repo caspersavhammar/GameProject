@@ -1,7 +1,7 @@
-#include "../include/enemy/MeleeEnemy.h"
+#include "enemy/MeleeEnemy.h"
+#include "weapons/Attack.h"
 #include <cmath>
 
-#include "weapons/Attack.h"
 MeleeEnemy::MeleeEnemy() : Enemy()
 {
     setTexture(TextureManager::getInstance().getTexture("assets/meleeEnemy.png"));

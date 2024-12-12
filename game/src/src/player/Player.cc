@@ -1,11 +1,15 @@
 #include "player/Player.h"
 
-Player::Player() : Entity() 
+Player::Player() :
+    Entity(),
+    animation{TextureManager::getInstance().getTexture("assets/sprites/Player.png"), sf::Vector2i{24, 7}, 0.2f}
 {
     maxHP = 100;
     currentHP = 100;
-    setTexture(TextureManager::getInstance().getTexture("assets/player.png"));
+    setTexture(TextureManager::getInstance().getTexture("assets/sprites/Player.png"));
+    setTextureRect(animation.imgIndex);
     setPosition(Vector2f{WIDTH / 2, HEIGHT / 2});
+    // setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
 }
@@ -14,6 +18,21 @@ Player::~Player() {}
 
 void Player::tick(float delta)
 {
+    // Movement animation
+    // Up
+    if (direction == Vector2f{0, -1})
+        animation.update(2, 1, delta);
+    // Down
+    if (direction == Vector2f{0, 1})
+        animation.update(2, 3, delta);
+    // Right
+    if (direction == Vector2f{1, 0})
+        animation.update(2, 0, delta);
+    // Left
+    if (direction == Vector2f{-1, 0})
+        animation.update(2, 2, delta);
+
+    setTextureRect(animation.imgIndex);
     move(delta);
     direction = Vector2f{};
 }

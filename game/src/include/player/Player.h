@@ -78,9 +78,9 @@ private:
     float maxSpeed{800.0f};
 
     // Dash
-    bool dashing;
-    float dashTime;
-    float dashDuration;
+    bool dashing{};
+    float dashTime{};
+    float dashDuration{0.6f};
     Vector2f dashStart;
     Vector2f dashTarget;
 

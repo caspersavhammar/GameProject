@@ -1,10 +1,8 @@
 #include "weapons/Attack.h"
 #include "managers/CollisionManager.h"
 
-void Attack::on_collision(Collider const& other) {}
-
 Attack::Attack(Vector2f startPos, Vector2f targetPos, float ttl, float speed, int damage, Entity* owner) :
-    ttl{ttl}, targetPos{targetPos}, damage{damage}, owner{owner}, speed{speed}
+    ttl{ttl}, damage{damage}, speed{speed}, targetPos{targetPos}, owner{owner}
 {
     direction = targetPos - startPos;
     float length{std::sqrt(direction.x * direction.x + direction.y * direction.y)};

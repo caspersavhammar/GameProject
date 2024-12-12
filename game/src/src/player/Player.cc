@@ -6,8 +6,9 @@
 #include "weapons/Sword.h"
 
 Player::Player(World* world) :
-    Collider(), world{world}, dashing{false}, dashDuration{0.6},
+    Collider(), world{world},
     animation{TextureManager::getInstance().getTexture("assets/sprites/Player.png"), sf::Vector2i{24, 7}, 6, 0.2f}
+
 {
     maxHP = 100;
     currentHP = 100;

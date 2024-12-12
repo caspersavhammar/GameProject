@@ -1,33 +1,79 @@
 #include "managers/CollisionManager.h"
+#include "entities/Entity.h"
+#include <algorithm>
+#include <ostream>
 
-void CollisionManager::update()
+CollisionManager* CollisionManager::instance;
+
+CollisionManager& CollisionManager::getInstance()
 {
-    vector<Entity*> tmp{colliders};
+    if (!instance)
+    {
+        instance = new CollisionManager();
+    }
 
-    for (Entity* collider : colliders)
+    return *instance;
+}
+
+vector<Collider*>& CollisionManager::getEntities()
+{
+    return colliders;
+}
+
+void CollisionManager::updateLogic(float delta)
+{
+    for (Collider* collider : instance->colliders)
+    {
+        collider->tick(delta);
+    }
+}
+
+void CollisionManager::update(float delta)
+{
+    updateLogic(delta);
+    checkCollisions();
+}
+
+void CollisionManager::checkCollisions()
+{
+    vector<Collider*> tmp{instance->colliders};
+
+    for (Collider* collider : instance->colliders)
     {
         tmp.erase(tmp.begin());
 
-        for (Entity* collidas : tmp)
+        for (Collider* collidas : tmp)
         {
-            cout << collidas->getHP() << endl;
-
             if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
             {
                 collider->on_collision(*collidas);
+
                 collidas->on_collision(*collider);
             };
         }
-        cout << endl;
     };
+
+    cleanColliders();
 }
 
-bool CollisionManager::checkCollision(Entity* first, Entity* second)
+void CollisionManager::cleanColliders()
 {
-    return true;
+    for (Collider* e : graveyard)
+    {
+        instance->colliders.erase(std::remove(instance->colliders.begin(), instance->colliders.end(), e));
+        delete e;
+    }
+
+    instance->graveyard.erase(instance->graveyard.begin(), instance->graveyard.end());
 }
 
-void CollisionManager::addCollider(Entity* collider)
+void CollisionManager::removeCollider(Collider* entity)
 {
-    colliders.push_back(collider);
+    {
+        instance->graveyard.push_back(entity);
+    }
+}
+void CollisionManager::addCollider(Collider* collider)
+{
+    instance->colliders.push_back(collider);
 }

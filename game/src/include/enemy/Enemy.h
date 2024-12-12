@@ -1,8 +1,8 @@
 #pragma once
-#include "entities/Entity.h"
+#include "entities/Collider.h"
 #include "managers/TextureManager.h"
 
-class Enemy : public Entity
+class Enemy : public Collider
 {
 public:
     // Constructor
@@ -10,6 +10,7 @@ public:
     virtual ~Enemy() = default;
 
     virtual void tick(float const& delta, Vector2f const& playerPos) = 0;
+    virtual void move(float const& delta, Vector2f const& playerPos) = 0;
     bool activeInTheField;
 
 protected:

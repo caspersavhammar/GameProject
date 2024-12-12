@@ -2,6 +2,10 @@
 
 #include "Common.h"
 
+/** @file InputEvents.h
+ *  @brief Struct used by InputManager and StateManager for passing user inputs.
+ */
+
 struct InputEvent
 {
     enum Type
@@ -17,6 +21,7 @@ struct InputEvent
         RClick,
         Pause,
         Enter,
+        Dash,
         Escape,
 
     } type;

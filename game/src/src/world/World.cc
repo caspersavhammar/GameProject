@@ -3,12 +3,6 @@
 World::World(int const height, int const width, vector<pair<Vector2i, Sprite>>& tiles) :
     height{height}, width{width}, tiles{tiles} {};
 
-// void World::update()
-// {
-//     // iterara genom map:en world och updatera varje element beroende på vilken klass de har (dymanic_cast)
-//     return;
-// }
-
 vector<pair<Vector2i, Sprite>> World::getWorld() const
 {
     return tiles;
@@ -16,10 +10,15 @@ vector<pair<Vector2i, Sprite>> World::getWorld() const
 
 int World::getHeight()
 {
-    return height;
+    return height * TILE;
 }
 
 int World::getWidth()
 {
-    return width;
+    return width * TILE;
+}
+
+Vector2f World::getWorldSize()
+{
+    return {static_cast<float>(width * TILE), static_cast<float>(height * TILE)};
 }

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Excepetions.h"
-
 #include <SFML/Graphics.hpp>
 #include <cmath>
 #include <iostream>
@@ -9,9 +8,14 @@
 #include <string>
 #include <vector>
 
+/** @file Common.h
+ *  @brief Common includes, using declarations, and global constants used throughout the game.
+ */
+
 using sf::CircleShape;
 using sf::Clock;
 using sf::Color;
+using sf::FloatRect;
 using sf::Font;
 using sf::IntRect;
 using sf::Rect;
@@ -23,6 +27,7 @@ using sf::Texture;
 using sf::Time;
 using sf::Vector2f;
 using sf::Vector2i;
+using sf::View;
 
 using std::cout;
 using std::endl;

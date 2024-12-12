@@ -1,17 +1,26 @@
 #pragma once
 
 #include "Common.h"
-#include "entities/Entity.h"
+#include "entities/Collider.h"
 
 class CollisionManager
 {
 public:
-    void update();
-    void addCollider(Entity*);
-    void removeEntity(Entity*);
-    void printColliders();
+    static CollisionManager& getInstance();
+    void update(float delta);
+    void addCollider(Collider*);
+    void removeCollider(Collider*);
+    vector<Collider*>& getEntities();
 
 private:
-    bool checkCollision(Entity* first, Entity* second);
-    vector<Entity*> colliders;
+    CollisionManager() = default;
+
+    static CollisionManager* instance;
+
+    void updateLogic(float delta);
+    void cleanColliders();
+    void checkCollisions();
+
+    vector<Collider*> colliders;
+    vector<Collider*> graveyard;
 };

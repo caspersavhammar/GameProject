@@ -1,4 +1,5 @@
 #include "../include/managers/EnemyManager.h"
+#include "managers/CollisionManager.h"
 #include <cstdlib>
 #include <ctime>
 
@@ -25,11 +26,13 @@ EnemyManager::~EnemyManager()
 
 void EnemyManager::SpawnNewEnemy()
 {
+    CollisionManager cm{CollisionManager::getInstance()};
     // TODO: Currently only creates one type of enemy.
     for (Enemy* i : cachedEnemies)
     {
         if ((i->activeInTheField) == false)
         {
+            cm.addCollider(i);
             i->activeInTheField = true;
             i->setPosition(RandomSpawnPoint());
             return;

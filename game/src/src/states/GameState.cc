@@ -1,5 +1,6 @@
 #include "states/GameState.h"
 #include "InputEvents.h"
+#include "Vector2_normalize.h"
 #include "managers/CollisionManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
@@ -87,8 +88,10 @@ void GameState::handleInput(const InputEvent& event)
 
     if (event.type == InputEvent::Dash)
     {
-        // player.dash(normalize(Vector2f{player.getPosition().x + (player.getDirection().x * 250),
-        // player.getPosition().y + (player.getDirection().y * 250)}));
+        Vector2f direction{normalize(player.getDirection())};
+
+        player.dash(
+            Vector2f{player.getPosition().x + (direction.x * 250), player.getPosition().y + (direction.y * 250)});
     }
 }
 

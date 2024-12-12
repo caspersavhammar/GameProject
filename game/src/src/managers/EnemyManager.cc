@@ -50,7 +50,7 @@ void EnemyManager::BenchEnemy(Enemy* deadEnemy)
     deadEnemy->activeInTheField = false;
 }
 
-void EnemyManager::tick(float const& delta)
+void EnemyManager::tick(float delta)
 {
     // When countdown reaches zero and there are still enemies to spawn
     if (countDown <= 0 && activeEnemies <= maximumAllowedEnemies)

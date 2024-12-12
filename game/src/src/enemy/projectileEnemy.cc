@@ -10,12 +10,12 @@ ProjectileEnemy::ProjectileEnemy() : Enemy()
 
 void ProjectileEnemy::on_collision(Collider const& other) {}
 
-void ProjectileEnemy::tick(float const& delta, Vector2f const& playerPos)
+void ProjectileEnemy::tick(float delta, Vector2f const& playerPos)
 {
     move(delta, playerPos);
 }
 
-void ProjectileEnemy::move(float const& delta, Vector2f const& playerPos)
+void ProjectileEnemy::move(float delta, Vector2f const& playerPos)
 {
     if (countDown <= 0)
     {

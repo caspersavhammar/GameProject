@@ -49,8 +49,9 @@ public:
      */
     Vector2f getDirection() const { return direction; };
 
-    /**/
-    void dash(Vector2f target);
+    /** @brief Dashes the player a short distance forward, requires that the player is moving
+     */
+    void dash();
 
 private:
     /** @brief Check if player can move to new position.

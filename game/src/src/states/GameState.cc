@@ -86,10 +86,7 @@ void GameState::handleInput(const InputEvent& event)
 
     if (event.type == InputEvent::Dash)
     {
-        Vector2f direction{normalize(player.getDirection())};
-
-        player.dash(
-            Vector2f{player.getPosition().x + (direction.x * 250), player.getPosition().y + (direction.y * 250)});
+        player.dash();
     }
 }
 

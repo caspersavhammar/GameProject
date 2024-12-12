@@ -11,9 +11,7 @@ MeleeEnemy::MeleeEnemy() : Enemy()
 
 void MeleeEnemy::on_collision(Collider const& other) {}
 
-void MeleeEnemy::tick(float delta) {}
-
-void MeleeEnemy::tick(float const& delta, Vector2f const& playerPos)
+void MeleeEnemy::tick(float delta, Vector2f const& playerPos)
 {
     Vector2f point1(playerPos);
     Vector2f point2(getPosition());
@@ -23,7 +21,7 @@ void MeleeEnemy::tick(float const& delta, Vector2f const& playerPos)
     move(delta, playerPos);
 }
 
-void MeleeEnemy::move(float const& delta, Vector2f const& playerPos)
+void MeleeEnemy::move(float delta, Vector2f const& playerPos)
 {
     // Update the playerPos at predetermined intervals, rather than every frame
     if (countDown <= 0)

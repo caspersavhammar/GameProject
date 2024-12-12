@@ -1,4 +1,5 @@
-#include "../include/enemy/MeleeEnemy.h"
+#include "enemy/MeleeEnemy.h"
+#include "weapons/Attack.h"
 #include <cmath>
 
 MeleeEnemy::MeleeEnemy() : Enemy()
@@ -8,7 +9,9 @@ MeleeEnemy::MeleeEnemy() : Enemy()
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
 }
 
-void MeleeEnemy::on_collision(Entity& other) {}
+void MeleeEnemy::on_collision(Collider const& other) {}
+
+void MeleeEnemy::tick(float delta) {}
 
 void MeleeEnemy::tick(float const& delta, Vector2f const& playerPos)
 {

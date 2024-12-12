@@ -1,5 +1,6 @@
 #pragma once
 #include "Common.h"
+class Collider;
 
 /** @file Entity.h
  *  @brief Base class for all game entities with position and health attributes.
@@ -30,12 +31,7 @@ public:
      */
     int getMaxHP() const { return maxHP; }
 
-    /** @brief Handle collision with another entity.
-     *  @param other Entity this entity collided with.
-     */
-    virtual void on_collision(Entity& other) = 0;
-
 protected:
-    int maxHP;
-    int currentHP;
+    int maxHP{};
+    int currentHP{};
 };

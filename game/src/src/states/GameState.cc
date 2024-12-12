@@ -1,4 +1,6 @@
 #include "states/GameState.h"
+#include "InputEvents.h"
+#include "managers/CollisionManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
     State(window, States::GamePlay), level{level}, player{&world}, enemyManager{&player}
@@ -14,6 +16,10 @@ States GameState::tick(float delta)
         paused = false;
         return States::Pause;
     }
+
+    CollisionManager::getInstance().update(delta);
+
+    CollisionManager::getInstance().update(delta);
 
     player.tick(delta);
     enemyManager.tick(delta);
@@ -31,7 +37,10 @@ void GameState::draw() const
     {
         window->draw(tile.second);
     }
-
+    for (Entity* e : CollisionManager::getInstance().getEntities())
+    {
+        window->draw(*e);
+    }
     for (auto const& enemy : enemyManager.cachedEnemies)
     {
         if (enemy->activeInTheField)
@@ -61,6 +70,14 @@ void GameState::handleInput(const InputEvent& event)
         player.setDirection(event.direction);
     }
 
+    if (event.type == InputEvent::Attack)
+    {
+        player.attack(true, event.mousePos);
+    }
+    if (event.type == InputEvent::Shoot)
+    {
+        player.attack(false, event.mousePos);
+    }
     if (event.type == InputEvent::Pause || event.type == InputEvent::Escape)
     {
         paused = true;

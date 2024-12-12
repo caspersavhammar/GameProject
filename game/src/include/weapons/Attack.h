@@ -1,18 +1,23 @@
 #pragma once
 
-#include "Common.h"
-#include "Entity.h"
+#include "entities/Collider.h"
 
-class attack
+class Attack : public Collider
 {
 public:
-    attack(float ttl, Vector2i pos, Vector2i targetPos, int damage, Collider* owner, Rect<float> size) :
-        ttl{ttl}, targetPos{targetPos}, damage{damage}, owner{owner}, shape{size} {};
+    ~Attack();
+    Attack(Vector2f startPos, Vector2f targetPos, float ttl, float speed, int damage, Entity* owner);
+    virtual void tick(float delta) override;
 
-private:
-    float ttl;
-    Vector2i targetPos;
-    int damage;
-    Collider* owner;
-    Rect<float> shape;
+    void on_collision(Collider const& other) override;
+
+protected:
+    void destroy();
+
+    Vector2f direction{};
+    float speed{};
+    float ttl{};
+    Vector2f targetPos{};
+    int damage{};
+    Entity* owner;
 };

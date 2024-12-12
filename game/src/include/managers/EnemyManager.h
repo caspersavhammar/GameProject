@@ -1,8 +1,8 @@
 #pragma once
-#include "../enemy/Enemy.h"
-#include "../enemy/MeleeEnemy.h"
-#include "../player/Player.h"
 #include "Common.h"
+#include "enemy/Enemy.h"
+#include "enemy/MeleeEnemy.h"
+#include "player/Player.h"
 
 class EnemyManager
 {

@@ -1,6 +1,6 @@
 #pragma once
-#include "Collider.h"
 #include "Common.h"
+#include "entities/Collider.h"
 #include "weapons/Weapon.h"
 
 class Player : public Collider

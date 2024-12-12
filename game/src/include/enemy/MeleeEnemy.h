@@ -1,6 +1,6 @@
 #pragma once
-#include "Attack.h"
 #include "enemy/Enemy.h"
+#include "weapons/Attack.h"
 
 class MeleeEnemy : public Enemy
 {

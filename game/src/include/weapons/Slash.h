@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Attack.h"
-#include "Collider.h"
+#include "entities/Collider.h"
+#include "weapons/Attack.h"
 
 class Slash : public Attack
 {

@@ -1,8 +1,8 @@
 #include "weapons/Bow.h"
-#include "Arrow.h"
-#include "Weapon.h"
 #include "managers/CollisionManager.h"
 #include "player/Player.h"
+#include "weapons/Arrow.h"
+#include "weapons/Weapon.h"
 
 Bow::Bow(CollisionManager& cm, Player* player) : Weapon(cm, player, 10) {}
 

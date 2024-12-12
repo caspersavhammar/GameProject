@@ -1,7 +1,7 @@
 #include "player/Player.h"
-#include "Bow.h"
 #include "managers/CollisionManager.h"
 #include "managers/TextureManager.h"
+#include "weapons/Bow.h"
 #include "weapons/Sword.h"
 
 Player::Player() : Collider()

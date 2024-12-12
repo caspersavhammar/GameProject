@@ -90,6 +90,7 @@ void InputManager::handleKeyboardInput()
     checkKey(Keyboard::P, InputEvent::Pause);
     checkKey(Keyboard::Enter, InputEvent::Enter);
     checkKey(Keyboard::Escape, InputEvent::Escape);
+    checkKey(Keyboard::LShift, InputEvent::Dash);
 }
 
 void InputManager::handleMouseInput(RenderWindow* window)

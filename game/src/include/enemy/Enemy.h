@@ -10,8 +10,7 @@ public:
     virtual ~Enemy() = default;
 
     virtual void tick(float const& delta, Vector2f const& playerPos) = 0;
-
-    void tick(float delta) = 0;
+    virtual void move(float const& delta, Vector2f const& playerPos) = 0;
     bool activeInTheField;
 
 protected:

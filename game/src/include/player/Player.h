@@ -44,6 +44,9 @@ public:
      */
     Vector2f getDirection() const { return direction; };
 
+    /**/
+    void dash(Vector2f target);
+
 private:
     /** @brief Check if player can move to new position.
      *  @param newPos Position to check.
@@ -59,4 +62,11 @@ private:
     Vector2f direction{0.0f, 0.0f};
     float speed{500.0f};
     float maxSpeed{800.0f};
+
+    // Dash
+    bool dashing;
+    float dashTime;
+    float dashDuration;
+    Vector2f dashStart;
+    Vector2f dashTarget;
 };

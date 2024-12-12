@@ -21,6 +21,7 @@ struct InputEvent
         RClick,
         Pause,
         Enter,
+        Dash,
         Escape,
 
     } type;

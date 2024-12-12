@@ -1,4 +1,5 @@
 #include "states/GameState.h"
+#include "Vector2_normalize.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
     State(window, States::GamePlay), level{level}, player{}, enemyManager{&player}
@@ -59,6 +60,12 @@ void GameState::handleInput(const InputEvent& event)
     if (event.type == InputEvent::Pause || event.type == InputEvent::Escape)
     {
         paused = true;
+    }
+
+    if (event.type == InputEvent::Dash)
+    {
+        player.dash(normalize(Vector2f{player.getPosition().x + (player.getDirection().x * 250),
+            player.getPosition().y + (player.getDirection().y * 250)}));
     }
 }
 

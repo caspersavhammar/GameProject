@@ -1,6 +1,7 @@
 #include "player/Player.h"
+#include "ease.h"
 
-Player::Player() : Entity() 
+Player::Player() : Entity(), dashing{false}, dashDuration{0.6}
 {
     maxHP = 100;
     currentHP = 100;
@@ -14,8 +15,29 @@ Player::~Player() {}
 
 void Player::tick(float delta)
 {
-    move(delta);
-    direction = Vector2f{};
+    if (dashing)
+    {
+        dashTime += delta;
+
+        if (dashTime >= (dashDuration * 0.5))
+        {
+            dashTime = dashDuration;
+            dashing = false;
+        }
+
+        float easedX = easeOutExpo(dashTime, dashStart.x, dashTarget.x, dashDuration);
+        float easedY = easeOutExpo(dashTime, dashStart.y, dashTarget.y, dashDuration);
+        Vector2f easedPosition{easedX, easedY};
+
+        if (canMove(easedPosition))
+            setPosition(easedPosition);
+    }
+    else
+    {
+        move(delta);
+        // Reset direction at the end of every frame so that the player doesn't keep moving in eternity.
+        direction = Vector2f{};
+    }
 }
 
 void Player::on_collision(Entity& other) {}
@@ -46,6 +68,7 @@ void Player::upgradeMaxHP()
 
 bool Player::canMove(Vector2f newPos)
 {
+    // Check whether we are within the screen
     return newPos.x > 0 && newPos.x < WIDTH && newPos.y > 0 && newPos.y < HEIGHT;
 }
 
@@ -68,4 +91,21 @@ void Player::move(float delta)
 
     if (canMove(newPos))
         setPosition(newPos);
+}
+
+// Triggered by GameState when dash-btn is pressed
+void Player::dash(Vector2f target)
+{
+    if (!dashing)
+    {
+        if (direction.x == 0 && direction.y == 0)
+        {
+            return;
+        }
+
+        dashing = true;
+        dashTime = 0.f;
+        dashStart = getPosition();
+        dashTarget = target;
+    }
 }

@@ -1,14 +1,24 @@
 #include "player/Player.h"
 #include "ease.h"
+#include "managers/CollisionManager.h"
+#include "managers/TextureManager.h"
+#include "weapons/Bow.h"
+#include "weapons/Sword.h"
 
-Player::Player() : Entity(), dashing{false}, dashDuration{0.6}
+Player::Player(World* world) : Collider(), world{world}, dashing{false}, dashDuration{0.6}
 {
     maxHP = 100;
     currentHP = 100;
     setTexture(TextureManager::getInstance().getTexture("assets/player.png"));
-    setPosition(Vector2f{WIDTH / 2, HEIGHT / 2});
+    setPosition(Vector2f{WIDTH / 2.0, HEIGHT / 2.0});
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
+
+    CollisionManager cm = CollisionManager::getInstance();
+
+    currentRightHandWeapon = new Sword(cm, this);
+
+    currentLeftHandWeapon = new Bow{cm, this};
 }
 
 Player::~Player() {}
@@ -40,7 +50,7 @@ void Player::tick(float delta)
     }
 }
 
-void Player::on_collision(Entity& other) {}
+void Player::on_collision(Collider const& other) {}
 
 void Player::setDirection(Vector2f const& newDirection)
 {
@@ -68,8 +78,7 @@ void Player::upgradeMaxHP()
 
 bool Player::canMove(Vector2f newPos)
 {
-    // Check whether we are within the screen
-    return newPos.x > 0 && newPos.x < WIDTH && newPos.y > 0 && newPos.y < HEIGHT;
+    return newPos.x > 0 && newPos.x < world->getWidth() && newPos.y > 0 && newPos.y < world->getHeight();
 }
 
 void Player::move(float delta)
@@ -108,4 +117,14 @@ void Player::dash(Vector2f target)
         dashStart = getPosition();
         dashTarget = target;
     }
+}
+
+void Player::attack(bool rightHand, Vector2f targetPos)
+{
+    if (rightHand)
+    {
+        currentRightHandWeapon->attack(targetPos);
+        return;
+    }
+    currentLeftHandWeapon->attack(targetPos);
 }

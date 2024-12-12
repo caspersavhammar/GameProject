@@ -15,6 +15,8 @@ States LevelState::tick(float delta)
         {
             mouseClick = false;
             selectedLevel = level.second;
+            if (selectedLevel == "back")
+              return States::Exit;
             return States::GamePlay;
         }
     }
@@ -25,7 +27,7 @@ States LevelState::tick(float delta)
     {
         itemSelected = false;
 
-        if (levels.size() - 1 == selectedItem)
+        if (selectedItem == levels.size() - 1)
             return States::Exit;
 
         selectedLevel = levels[selectedItem].second;
@@ -104,7 +106,7 @@ void LevelState::begin()
     {return a.second[0] < b.second[0];});
     
     // Go back knapp
-    levels.push_back({Text("Back", textFont), ""});
+    levels.push_back({Text("Back", textFont), "back"});
 
     int y = 256;
     for (auto& level : levels)

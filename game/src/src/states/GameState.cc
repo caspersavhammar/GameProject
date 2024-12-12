@@ -1,8 +1,9 @@
 #include "states/GameState.h"
-#include "Vector2_normalize.h"
+#include "InputEvents.h"
+#include "managers/CollisionManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
-    State(window, States::GamePlay), level{level}, player{}, enemyManager{&player}
+    State(window, States::GamePlay), level{level}, player{&world}, enemyManager{&player}
 {
     world = levelManager.loadLvl(level);
     begin();
@@ -16,8 +17,15 @@ States GameState::tick(float delta)
         return States::Pause;
     }
 
+    CollisionManager::getInstance().update(delta);
+
+    CollisionManager::getInstance().update(delta);
+
     player.tick(delta);
     enemyManager.tick(delta);
+
+    panToFollowPlayer();
+
     return state;
 }
 
@@ -29,7 +37,10 @@ void GameState::draw() const
     {
         window->draw(tile.second);
     }
-
+    for (Entity* e : CollisionManager::getInstance().getEntities())
+    {
+        window->draw(*e);
+    }
     for (auto const& enemy : enemyManager.cachedEnemies)
     {
         if (enemy->activeInTheField)
@@ -39,6 +50,8 @@ void GameState::draw() const
     }
 
     window->draw(player);
+
+    window->setView(guiView);
 
     drawBar(xpBar);
     drawBar(hpBar);
@@ -57,6 +70,14 @@ void GameState::handleInput(const InputEvent& event)
         player.setDirection(event.direction);
     }
 
+    if (event.type == InputEvent::Attack)
+    {
+        player.attack(true, event.mousePos);
+    }
+    if (event.type == InputEvent::Shoot)
+    {
+        player.attack(false, event.mousePos);
+    }
     if (event.type == InputEvent::Pause || event.type == InputEvent::Escape)
     {
         paused = true;
@@ -64,8 +85,8 @@ void GameState::handleInput(const InputEvent& event)
 
     if (event.type == InputEvent::Dash)
     {
-        player.dash(normalize(Vector2f{player.getPosition().x + (player.getDirection().x * 250),
-            player.getPosition().y + (player.getDirection().y * 250)}));
+        // player.dash(normalize(Vector2f{player.getPosition().x + (player.getDirection().x * 250),
+        // player.getPosition().y + (player.getDirection().y * 250)}));
     }
 }
 
@@ -75,6 +96,15 @@ void GameState::begin()
         throw OpenFileException("assets/pixel.ttf");
 
     unsigned int const height{48};
+
+    gameView.setSize(WIDTH, HEIGHT);
+    gameView.setCenter(player.getPosition());
+
+    guiView.setSize(WIDTH, HEIGHT);
+    guiView.setCenter(WIDTH / 2, HEIGHT / 2);
+    guiView.setViewport(FloatRect(0, 0, 1, 1));
+
+    handleResize();
 
     initBar(xpBar, Vector2f{PADDING, PADDING}, Vector2f{WIDTH - 2 * PADDING, height}, Color(56, 131, 207));
     updateBar(xpBar, "XP", 100, 1000);
@@ -103,7 +133,7 @@ void GameState::setBarText(ProgressBar& bar, string const& text)
 {
     bar.text.setString(text);
 
-    sf::FloatRect bounds = bar.text.getLocalBounds();
+    FloatRect bounds = bar.text.getLocalBounds();
     Vector2f pos = bar.background.getPosition();
     Vector2f size = bar.background.getSize();
 
@@ -126,4 +156,56 @@ void GameState::drawBar(ProgressBar const& bar) const
     window->draw(bar.background);
     window->draw(bar.bar);
     window->draw(bar.text);
+}
+
+void GameState::panToFollowPlayer()
+{
+    // View size
+    float viewHeight{static_cast<float>(HEIGHT)};
+    float viewWidth{viewHeight * RATIO};
+
+    Vector2f worldSize{world.getWorldSize()};
+    Vector2f playerPos{player.getPosition()};
+    Vector2f centerPos{gameView.getCenter()};
+
+    // Distance from edge to trigger pad
+    float const DISTANCE{TILE * 15};
+    // Smoother camera follow movement
+    float const SMOOTHING{0.02};
+
+    // Calculate distances from edge
+    float left = centerPos.x - (viewWidth / 2) + DISTANCE;
+    float right = centerPos.x + (viewWidth / 2) - DISTANCE;
+    float top = centerPos.y - (viewHeight / 2) + DISTANCE;
+    float bottom = centerPos.y + (viewHeight / 2) - DISTANCE;
+
+    // If close to the edge, pan camera with smoothing
+    if (playerPos.x < left)
+        centerPos.x += (playerPos.x - left) * SMOOTHING;
+    if (playerPos.x > right)
+        centerPos.x += (playerPos.x - right) * SMOOTHING;
+    if (playerPos.y < top)
+        centerPos.y += (playerPos.y - top) * SMOOTHING;
+    if (playerPos.y > bottom)
+        centerPos.y += (playerPos.y - bottom) * SMOOTHING;
+
+    // Clamp camera position at the end of the world
+    centerPos.x = std::clamp(centerPos.x, viewWidth / 2, worldSize.x - viewWidth / 2);
+    centerPos.y = std::clamp(centerPos.y, viewHeight / 2, worldSize.y - viewHeight / 2);
+
+    // Set view size, might not be needed
+    gameView.setSize(viewWidth, viewHeight);
+    // Set the new center
+    gameView.setCenter(centerPos);
+    window->setView(gameView);
+}
+
+void GameState::handleResize()
+{
+    State::handleResize();
+
+    gameView.setCenter(WIDTH / 2, HEIGHT / 2);
+    guiView.setCenter(WIDTH / 2, HEIGHT / 2);
+    gameView.setViewport(window->getView().getViewport());
+    guiView.setViewport(window->getView().getViewport());
 }

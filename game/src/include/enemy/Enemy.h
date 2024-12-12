@@ -1,8 +1,8 @@
 #pragma once
-#include "entities/Entity.h"
+#include "entities/Collider.h"
 #include "managers/TextureManager.h"
 
-class Enemy : public Entity
+class Enemy : public Collider
 {
 public:
     // Constructor

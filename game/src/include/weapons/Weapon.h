@@ -1,6 +1,7 @@
 #pragma once
 class Player;
 #include "managers/CollisionManager.h"
+#include <chrono>
 
 class Weapon
 {
@@ -10,8 +11,11 @@ public:
 
 protected:
     virtual void setup() {};
+    bool onCooldown();
     CollisionManager cm;
-    Player* player;
-    float cooldown;
-    float reload;
+    Player* player{nullptr};
+
+    std::chrono::milliseconds lastActivation{};
+    float cooldown{};
+    float countdown{};
 };

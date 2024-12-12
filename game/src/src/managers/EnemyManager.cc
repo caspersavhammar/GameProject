@@ -5,7 +5,8 @@
 
 EnemyManager::EnemyManager(const Player* _player) : player(_player), countDown{2}, numberOfEnemiesToSpawn{1}
 {
-    for (int i = 0; i < 200; ++i)
+    // Pre-allocate for 10 enemies.
+    for (int i = 0; i < 10; ++i)
     {
         cachedEnemies.push_back(new MeleeEnemy());
     }

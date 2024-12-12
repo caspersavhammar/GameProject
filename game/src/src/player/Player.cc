@@ -2,7 +2,7 @@
 
 Player::Player() :
     Entity(),
-    animation{TextureManager::getInstance().getTexture("assets/sprites/Player.png"), sf::Vector2i{24, 7}, 0.2f}
+    animation{TextureManager::getInstance().getTexture("assets/sprites/Player.png"), sf::Vector2i{24, 7}, 6, 0.2f}
 {
     maxHP = 100;
     currentHP = 100;
@@ -10,7 +10,7 @@ Player::Player() :
     setTextureRect(animation.imgIndex);
     setPosition(Vector2f{WIDTH / 2, HEIGHT / 2});
     // setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
-    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
+    setScale(TILE / getLocalBounds().width * 4, TILE / getLocalBounds().height * 4);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
 }
 

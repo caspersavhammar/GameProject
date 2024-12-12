@@ -3,7 +3,7 @@
 class Animation
 {
 public:
-    Animation(Texture texture, Vector2i imageCount, float switchTime);
+    Animation(Texture texture, Vector2i imageCount, int imagesPerColumn, float switchTime);
 
     void update(int row, int column, float deltaTime);
 
@@ -11,8 +11,9 @@ public:
 
 private:
     Vector2i imageCount;
-    Vector2i currentImage;
+    Vector2i currentImage{0, 0};
+    int columnDivider;
 
     float totalTime{0.0f};
-    float switchTime{0.0f};
+    float switchTime;
 };

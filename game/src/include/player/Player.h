@@ -1,20 +1,28 @@
 #pragma once
+#include "Collider.h"
 #include "Common.h"
-#include "entities/Entity.h"
-#include "managers/TextureManager.h"
 #include "weapons/Weapon.h"
 
-class Player : public Entity
+class Player : public Collider
 {
 public:
     Player();
     ~Player();
 
-    void on_collision(Entity& other);
-    void setDirection(Vector2f const& direction);
-    void attack(bool rightHand, Vector2f targetPos);
     void tick(float delta);
 
+    /** @brief Handle collision with other entities.
+     *  @param other Entity the player collided with.
+     */
+    void on_collision(Collider const& other);
+
+    /** @brief Set player movement direction.
+     *  @param direction New movement direction vector.
+     */
+    void setDirection(Vector2f const& direction);
+    void attack(bool rightHand, Vector2f targetPos);
+
+    /** @brief Increase player movement speed. */
     void upgradeSpeed();
     void upgradeMaxHP();
 

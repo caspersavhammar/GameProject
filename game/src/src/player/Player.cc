@@ -1,9 +1,10 @@
 #include "player/Player.h"
 #include "Bow.h"
 #include "managers/CollisionManager.h"
+#include "managers/TextureManager.h"
 #include "weapons/Sword.h"
 
-Player::Player() : Entity()
+Player::Player() : Collider()
 {
     maxHP = 100;
     currentHP = 100;
@@ -27,7 +28,7 @@ void Player::tick(float delta)
     direction = Vector2f{};
 }
 
-void Player::on_collision(Entity& other) {}
+void Player::on_collision(Collider const& other) {}
 
 void Player::setDirection(Vector2f const& newDirection)
 {

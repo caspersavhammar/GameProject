@@ -14,3 +14,8 @@ Slash::Slash(Vector2f startPos, Vector2f targetPos, Entity* owner) :
 
     setScale(0.1, 0.1);
 }
+
+void Slash::on_collision(Collider& other)
+{
+    Attack::on_collision(other);
+}

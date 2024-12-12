@@ -18,6 +18,8 @@ States GameState::tick(float delta)
 
     CollisionManager::getInstance().update(delta);
 
+    CollisionManager::getInstance().update(delta);
+
     player.tick(delta);
 
     return state;
@@ -32,6 +34,10 @@ void GameState::draw() const
         window->draw(tile.second);
     }
 
+    for (Entity* e : CollisionManager::getInstance().getEntities())
+    {
+        window->draw(*e);
+    }
     for (Entity* e : CollisionManager::getInstance().getEntities())
     {
         window->draw(*e);
@@ -63,6 +69,15 @@ void GameState::handleInput(const InputEvent& event)
     if (event.type == InputEvent::Shoot)
     {
         player.attack(false, event.mousePos);
+        // paused = true;
+        if (event.type == InputEvent::Attack)
+        {
+            player.attack(true, event.mousePos);
+        }
+        if (event.type == InputEvent::Shoot)
+        {
+            player.attack(false, event.mousePos);
+        }
     }
 }
 

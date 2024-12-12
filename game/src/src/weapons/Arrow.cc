@@ -14,3 +14,8 @@ Arrow::Arrow(Vector2f startPos, Vector2f targetPos, Entity* owner, float speed) 
 
     setScale(0.1, 0.1);
 }
+
+void Arrow::on_collision(Entity& other)
+{
+    return;
+}

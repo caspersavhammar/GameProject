@@ -1,6 +1,5 @@
 #pragma once
 #include "weapons/Attack.h"
-#include <SFML/System/Vector2.hpp>
 
 class Projectile : public Attack
 {

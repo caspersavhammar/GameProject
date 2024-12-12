@@ -27,20 +27,7 @@ target_include_directories(game PUBLIC
 
 src
 src/src
-src/src/entities
-src/src/weapons
-src/src/enemy
-src/src/states
-src/src/player
-src/src/world
-src/src/input
 src/include
-src/include/entities
-src/include/weapons
-src/include/enemy
-src/include/states
-src/include/player
-game/src/include/world
 )
 
 target_link_libraries (game

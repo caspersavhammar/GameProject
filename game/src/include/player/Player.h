@@ -1,7 +1,10 @@
 #pragma once
 #include "Common.h"
 #include "entities/Collider.h"
+#include "entities/Entity.h"
+#include "managers/TextureManager.h"
 #include "weapons/Weapon.h"
+#include "world/World.h"
 
 class Player : public Collider
 /** @file Player.h
@@ -11,8 +14,10 @@ class Player : public Collider
 /** @brief Main player character class. */
 {
 public:
-    /** @brief Constructor initializing player attributes and sprite. */
-    Player();
+    /** @brief Constructor initializing player attributes and sprite.
+     * @param world A World* to be used for border detection.
+     */
+    Player(World* world);
 
     /** @brief Destructor. */
     ~Player();
@@ -56,6 +61,7 @@ private:
      */
     void move(float delta);
 
+    World* world;
     Vector2f direction{0.0f, 0.0f};
     float speed{500.0f};
     float maxSpeed{800.0f};

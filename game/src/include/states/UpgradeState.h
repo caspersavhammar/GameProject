@@ -46,7 +46,6 @@ private:
     Sprite background;
     Text title{"Upgrades", titleFont};
     vector<Text> upgrades;
-    sf::RectangleShape bg;
     int selectedItem{};
     bool itemSelected{};
     bool mouseClick{};

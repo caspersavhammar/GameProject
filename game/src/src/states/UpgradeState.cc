@@ -42,7 +42,7 @@ States UpgradeState::tick(float delta)
     return state;
 }
 
-void UpgradeState::handleInput(const InputEvent& event) 
+void UpgradeState::handleInput(const InputEvent& event)
 {
     if (event.type == InputEvent::Left && selectedItem > 0)
         --selectedItem;
@@ -55,26 +55,23 @@ void UpgradeState::handleInput(const InputEvent& event)
         mousePos = event.mousePos;
         mouseClick = true;
     }
-
 }
 void UpgradeState::draw() const
 {
     window->clear();
-    
+
     window->draw(background);
     window->draw(title);
     for (auto upgrade : upgrades)
     {
         window->draw(upgrade);
     }
-    
+
     window->display();
 }
 
-void UpgradeState::begin() 
+void UpgradeState::begin()
 {
-    bg.setSize(Vector2f(WIDTH, HEIGHT));
-    bg.setFillColor(Color::White);
     if (!titleFont.loadFromFile("assets/title.ttf"))
         throw OpenFileException("assets/title.ttf");
 
@@ -100,15 +97,13 @@ void UpgradeState::begin()
     upgrades.push_back(Text("HP", textFont));
 
     int x = WIDTH / (upgrades.size() + 1);
-    for (auto& upgrade: upgrades)
+    for (auto& upgrade : upgrades)
     {
         upgrade.setFillColor(Color::White);
         upgrade.setPosition(x, HEIGHT / 2);
         upgrade.setCharacterSize(80);
         x += WIDTH / (upgrades.size() + 1);
     }
-
 }
-
 
 void UpgradeState::end() {}

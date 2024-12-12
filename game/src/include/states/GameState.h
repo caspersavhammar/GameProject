@@ -35,6 +35,9 @@ public:
      */
     void handleInput(const InputEvent& event) override;
 
+    /** @brief Resize window by changing the view size. */
+    void handleResize() override;
+
     /** @brief Get pointer to player object.
      *  @returns Pointer to current player instance.
      */
@@ -46,6 +49,9 @@ private:
 
     /** @brief Cleanup game resources. */
     void end() override;
+
+    View gameView;
+    View guiView;
 
     string const level;
     LevelManager levelManager;
@@ -99,4 +105,7 @@ private:
      *  @param bar Progress bar to draw.
      */
     void drawBar(ProgressBar const& bar) const;
+
+    /** @brief Move the gameView to follow player on the map. */
+    void panToFollowPlayer();
 };

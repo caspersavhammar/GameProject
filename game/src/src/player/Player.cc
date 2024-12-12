@@ -4,7 +4,7 @@
 #include "weapons/Bow.h"
 #include "weapons/Sword.h"
 
-Player::Player() : Collider()
+Player::Player(World* world) : Collider(), world{world}
 {
     maxHP = 100;
     currentHP = 100;
@@ -56,7 +56,7 @@ void Player::upgradeMaxHP()
 
 bool Player::canMove(Vector2f newPos)
 {
-    return newPos.x > 0 && newPos.x < WIDTH && newPos.y > 0 && newPos.y < HEIGHT;
+    return newPos.x > 0 && newPos.x < world->getWidth() && newPos.y > 0 && newPos.y < world->getHeight();
 }
 
 void Player::move(float delta)

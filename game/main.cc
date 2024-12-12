@@ -24,8 +24,22 @@
  *  @return Status code indicating program execution result.
  *  @details Initializes and runs the game with specified display mode.
  */
-int main()
+int main(int argc, char* argv[])
 {
+    DisplayMode mode{DisplayMode::Max};
+
+    if (argc > 1)
+    {
+        string arg{argv[1]};
+
+        if (arg == "--fullscreen" || arg == "-F")
+            mode = DisplayMode::Full;
+        else if (arg == "--max" || arg == "-M")
+            mode = DisplayMode::Max;
+        else if (arg == "--small" || arg == "-S")
+            mode = DisplayMode::Small;
+    }
+
     Game game{};
-    return game.run(DisplayMode::Small);
+    return game.run(mode);
 }

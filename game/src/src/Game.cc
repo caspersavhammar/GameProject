@@ -25,7 +25,7 @@ int Game::run(DisplayMode mode) const
     }
 
     // Create a view with correct aspect ration in the middle of the screen
-    sf::View view;
+    View view;
     view.setSize(WIDTH, HEIGHT);
     view.setCenter(WIDTH / 2, HEIGHT / 2);
     window->setView(view);

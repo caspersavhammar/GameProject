@@ -81,6 +81,8 @@ void GameState::begin()
     guiView.setCenter(WIDTH / 2, HEIGHT / 2);
     guiView.setViewport(FloatRect(0, 0, 1, 1));
 
+    handleResize();
+
     initBar(xpBar, Vector2f{PADDING, PADDING}, Vector2f{WIDTH - 2 * PADDING, height}, Color(56, 131, 207));
     updateBar(xpBar, "XP", 100, 1000);
 
@@ -135,16 +137,43 @@ void GameState::drawBar(ProgressBar const& bar) const
 
 void GameState::panToFollowPlayer()
 {
+    // View size
     float viewHeight{static_cast<float>(HEIGHT)};
     float viewWidth{viewHeight * RATIO};
 
     Vector2f worldSize{world.getWorldSize()};
+    Vector2f playerPos{player.getPosition()};
+    Vector2f centerPos{gameView.getCenter()};
 
-    float cameraX = std::clamp(player.getPosition().x, viewWidth / 2, worldSize.x - viewWidth / 2);
-    float cameraY = std::clamp(player.getPosition().y, viewHeight / 2, worldSize.y - viewHeight / 2);
+    // Distance from edge to trigger pad
+    float const DISTANCE{TILE * 15};
+    // Smoother camera follow movement
+    float const SMOOTHING{0.02};
 
+    // Calculate distances from edge
+    float left = centerPos.x - (viewWidth / 2) + DISTANCE;
+    float right = centerPos.x + (viewWidth / 2) - DISTANCE;
+    float top = centerPos.y - (viewHeight / 2) + DISTANCE;
+    float bottom = centerPos.y + (viewHeight / 2) - DISTANCE;
+
+    // If close to the edge, pan camera with smoothing
+    if (playerPos.x < left)
+        centerPos.x += (playerPos.x - left) * SMOOTHING;
+    if (playerPos.x > right)
+        centerPos.x += (playerPos.x - right) * SMOOTHING;
+    if (playerPos.y < top)
+        centerPos.y += (playerPos.y - top) * SMOOTHING;
+    if (playerPos.y > bottom)
+        centerPos.y += (playerPos.y - bottom) * SMOOTHING;
+
+    // Clamp camera position at the end of the world
+    centerPos.x = std::clamp(centerPos.x, viewWidth / 2, worldSize.x - viewWidth / 2);
+    centerPos.y = std::clamp(centerPos.y, viewHeight / 2, worldSize.y - viewHeight / 2);
+
+    // Set view size, might not be needed
     gameView.setSize(viewWidth, viewHeight);
-    gameView.setCenter({cameraX, cameraY});
+    // Set the new center
+    gameView.setCenter(centerPos);
     window->setView(gameView);
 }
 

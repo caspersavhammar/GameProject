@@ -79,6 +79,9 @@ private:
     Text ammoText;
     Text weaponText;
 
+    Text fpsCounter;
+    float fpsUpdateTimer{};
+
     /** @brief Initialize a progress bar with given properties.
      *  @param bar Progress bar to initialize.
      *  @param pos Position of the bar.

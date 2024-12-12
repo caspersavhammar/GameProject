@@ -20,12 +20,17 @@ States GameState::tick(float delta)
 
     CollisionManager::getInstance().update(delta);
 
-    CollisionManager::getInstance().update(delta);
-
     player.tick(delta);
     enemyManager.tick(delta);
 
     panToFollowPlayer();
+
+    fpsUpdateTimer += delta;
+    if (fpsUpdateTimer > 0.1f)
+    {
+        fpsCounter.setString("FPS: " + std::to_string(static_cast<int>(1.0f / delta)));
+        fpsUpdateTimer = 0;
+    }
 
     return state;
 }
@@ -60,6 +65,7 @@ void GameState::draw() const
     window->draw(ammoText);
     window->draw(weaponText);
     // window->draw(reloadIndicator);
+    window->draw(fpsCounter);
 
     window->display();
 }
@@ -116,6 +122,13 @@ void GameState::begin()
 
     initBar(hpBar, Vector2f{PADDING, HEIGHT - PADDING - height}, Vector2f{300, height}, Color(207, 71, 56));
     updateBar(hpBar, "HP", 50, 100);
+
+    fpsCounter.setFont(textFont);
+    fpsCounter.setCharacterSize(48);
+    fpsCounter.setFillColor(Color::Yellow);
+    fpsCounter.setPosition(PADDING, TILE * 3);
+
+    window->setVerticalSyncEnabled(true);
 }
 
 void GameState::end() {}
@@ -174,9 +187,9 @@ void GameState::panToFollowPlayer()
     Vector2f centerPos{gameView.getCenter()};
 
     // Distance from edge to trigger pad
-    float const DISTANCE{TILE * 15};
+    float const DISTANCE{TILE * 10};
     // Smoother camera follow movement
-    float const SMOOTHING{0.02};
+    float const SMOOTHING{0.05};
 
     // Calculate distances from edge
     float left = centerPos.x - (viewWidth / 2) + DISTANCE;

@@ -1,7 +1,4 @@
 #include "weapons/Slash.h"
-#include "enemy/MeleeEnemy.h"
-#include "managers/TextureManager.h"
-#include "weapons/Attack.h"
 
 Slash::Slash(Vector2f startPos, Vector2f targetPos, Entity* owner) :
     Attack(startPos, targetPos, float{0.05}, float{200}, 15, owner)

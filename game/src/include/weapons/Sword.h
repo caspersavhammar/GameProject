@@ -1,5 +1,8 @@
 #pragma once
 
+#include "managers/CollisionManager.h"
+#include "player/Player.h"
+#include "weapons/Slash.h"
 #include "weapons/Weapon.h"
 
 class Sword : public Weapon

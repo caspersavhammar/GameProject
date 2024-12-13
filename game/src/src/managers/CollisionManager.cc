@@ -1,7 +1,4 @@
 #include "managers/CollisionManager.h"
-#include "entities/Entity.h"
-#include <algorithm>
-#include <ostream>
 
 CollisionManager* CollisionManager::instance;
 

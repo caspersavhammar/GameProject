@@ -2,6 +2,7 @@
 
 #include "Common.h"
 #include "entities/Collider.h"
+#include "entities/Entity.h"
 
 class CollisionManager
 {

@@ -4,12 +4,9 @@
 #include "Functions.h"
 #include "entities/Animation.h"
 #include "entities/Collider.h"
-#include "entities/Entity.h"
 #include "managers/CollisionManager.h"
-#include "managers/TextureManager.h"
 #include "weapons/Bow.h"
 #include "weapons/Sword.h"
-#include "weapons/Weapon.h"
 #include "world/World.h"
 
 class Player : public Collider

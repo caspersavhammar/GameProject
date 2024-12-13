@@ -1,7 +1,4 @@
-#include "../include/managers/EnemyManager.h"
-#include "managers/CollisionManager.h"
-#include <cstdlib>
-#include <ctime>
+#include "managers/EnemyManager.h"
 
 EnemyManager::EnemyManager(const Player* _player) : player(_player), countDown{2}, numberOfEnemiesToSpawn{1}
 {

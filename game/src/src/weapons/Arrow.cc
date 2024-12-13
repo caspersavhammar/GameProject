@@ -1,6 +1,4 @@
 #include "weapons/Arrow.h"
-#include "managers/TextureManager.h"
-#include "weapons/Projectile.h"
 
 Arrow::Arrow(Vector2f startPos, Vector2f targetPos, Entity* owner, float speed) :
     Projectile(startPos, targetPos, float{5}, float{400}, 15, owner)

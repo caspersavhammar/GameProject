@@ -1,6 +1,5 @@
 #pragma once
 #include "entities/Collider.h"
-#include "managers/TextureManager.h"
 #include "player/Player.h"
 
 class Enemy : public Collider

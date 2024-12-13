@@ -1,6 +1,8 @@
 #pragma once
 
-#include "Projectile.h"
+#include "managers/TextureManager.h"
+#include "weapons/Projectile.h"
+
 class Arrow : public Projectile
 {
 public:

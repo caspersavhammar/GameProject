@@ -2,7 +2,7 @@
 
 UpgradeState::UpgradeState(RenderWindow* window, Player* player) : State(window, States::Upgrade), player{player}
 {
-    begin();
+    initUI();
 }
 
 States UpgradeState::tick(float delta)
@@ -70,7 +70,7 @@ void UpgradeState::draw() const
     window->display();
 }
 
-void UpgradeState::begin()
+void UpgradeState::initUI()
 {
     if (!titleFont.loadFromFile("assets/title.ttf"))
         throw OpenFileException("assets/title.ttf");
@@ -105,5 +105,3 @@ void UpgradeState::begin()
         x += WIDTH / (upgrades.size() + 1);
     }
 }
-
-void UpgradeState::end() {}

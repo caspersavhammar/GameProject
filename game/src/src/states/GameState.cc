@@ -7,7 +7,7 @@ GameState::GameState(RenderWindow* window, string const& level) :
     State(window, States::GamePlay), level{level}, player{&world}, enemyManager{&player}
 {
     world = levelManager.loadLvl(level);
-    begin();
+    initUI();
 }
 
 States GameState::tick(float delta)
@@ -98,7 +98,7 @@ void GameState::handleInput(const InputEvent& event)
     }
 }
 
-void GameState::begin()
+void GameState::initUI()
 {
     if (!textFont.loadFromFile("assets/pixel.ttf"))
         throw OpenFileException("assets/pixel.ttf");
@@ -127,8 +127,6 @@ void GameState::begin()
 
     window->setVerticalSyncEnabled(true);
 }
-
-void GameState::end() {}
 
 void GameState::initBar(ProgressBar& bar, Vector2f const& pos, Vector2f const& size, Color const& color)
 {

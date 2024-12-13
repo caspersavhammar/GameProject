@@ -45,10 +45,7 @@ public:
 
 private:
     /** @brief Initialize game resources, world and GUI elements. */
-    void begin() override;
-
-    /** @brief Cleanup game resources. */
-    void end() override;
+    void initUI() override;
 
     View gameView;
     View guiView;

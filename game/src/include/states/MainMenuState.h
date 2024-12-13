@@ -1,5 +1,6 @@
 #pragma once
 #include "states/State.h"
+#include "ui/Menu.h"
 
 /** @file MainMenuState.h
  *  @brief Initial game state showing main menu with play and exit options.
@@ -33,22 +34,7 @@ public:
 
 private:
     /** @brief Initialize main menu resources and UI elements. */
-    void begin() override;
+    void initUI() override;
 
-    /** @brief Cleanup main menu resources. */
-    void end() override;
-
-    Font titleFont;
-    Font textFont;
-
-    Texture bgTexture;
-    Sprite background;
-
-    Text title{TITLE, titleFont};
-    vector<pair<Text, States>> menu;
-
-    int selectedItem{};
-    bool itemSelected{};
-    bool mouseClick{};
-    Vector2f mousePos{};
+    Menu<States> menu;
 };

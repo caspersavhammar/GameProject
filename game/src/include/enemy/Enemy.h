@@ -2,6 +2,7 @@
 #include "entities/Collider.h"
 #include "managers/TextureManager.h"
 #include "player/Player.h"
+#include "weapons/Attack.h"
 
 class Enemy : public Collider
 {
@@ -14,10 +15,15 @@ public:
     }
     virtual ~Enemy() = default;
 
-    void tick(float delta) override {};
+    virtual void tick(float delta) override {};
+
+    // Functions
     virtual void tick(float delta, Vector2f const& playerPos) = 0;
     virtual void move(float delta, Vector2f const& playerPos) = 0;
+    virtual void on_collision(Collider const& other) = 0;
     virtual void onAttacked(int const damage) = 0;
+
+    // Variables
     bool activeInTheField;
 
 protected:
@@ -30,7 +36,7 @@ protected:
     float updateFrequency;
     float countDown;
 
-    // Taking damage:
+    // Variables used for taking damage:
     bool immortal; // After taking damage, the enemy is immortal for a short while.
     float immortalDuration;
     Vector2f bounceStart;

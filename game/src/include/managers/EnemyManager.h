@@ -2,6 +2,7 @@
 #include "Common.h"
 #include "enemy/Enemy.h"
 #include "enemy/MeleeEnemy.h"
+#include "managers/CollisionManager.h"
 #include "player/Player.h"
 
 class EnemyManager
@@ -10,7 +11,7 @@ public:
     // Constructor
     EnemyManager(const Player* player);
 
-    // Desctructor
+    // Destructor
     ~EnemyManager();
 
     void tick(float delta);

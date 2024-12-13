@@ -47,6 +47,7 @@ void Player::tick(float delta)
         setTextureRect(animation.imgIndex);
 
         move(delta);
+
         // Reset direction at the end of every frame so that the player doesn't keep moving in eternity.
         direction = Vector2f{};
     }
@@ -56,6 +57,7 @@ void Player::on_collision(Collider const& other) {}
 
 void Player::setDirection(Vector2f const& newDirection)
 {
+    mostRecentDirection = newDirection;
     direction = newDirection;
 }
 

@@ -6,14 +6,14 @@ Slash::Slash(Vector2f startPos, Vector2f targetPos, Entity* owner) :
     setPosition(startPos);
     setTexture(TextureManager::getInstance().getTexture("assets/garf.png"));
 
-    // rotate(std::atan2(direction.y, direction.x) * (180 / 3.14159265358979) + 90);
+    rotate(std::atan2(direction.y, direction.x) * (180 / 3.14159265358979) + 90);
     move(direction * float{50});
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
 
     setScale(0.1, 0.1);
 }
 
-void tick(float delta) {}
+void Slash::tick(float delta) {}
 
 void Slash::on_collision(Collider const& other)
 {

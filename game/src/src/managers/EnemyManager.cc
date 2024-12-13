@@ -9,7 +9,7 @@ EnemyManager::EnemyManager(const Player* _player) : player(_player), countDown{2
     // Pre-allocate for 10 enemies.
     for (int i = 0; i < 10; ++i)
     {
-        // cachedEnemies.push_back(new MeleeEnemy());
+        cachedEnemies.push_back(new MeleeEnemy());
     }
 
     // Seed the random generator

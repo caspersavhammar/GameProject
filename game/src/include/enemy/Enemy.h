@@ -13,14 +13,15 @@ public:
         immortalTime{immortalDuration}
     {
     }
+
     virtual ~Enemy() = default;
 
-    virtual void tick(float delta) override {};
+    // Not used right now
+    void tick(float delta) override {};
 
     // Functions
     virtual void tick(float delta, Vector2f const& playerPos) = 0;
     virtual void move(float delta, Vector2f const& playerPos) = 0;
-    virtual void on_collision(Collider const& other) = 0;
     virtual void onAttacked(int const damage) = 0;
 
     // Variables

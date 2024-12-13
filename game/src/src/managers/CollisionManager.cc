@@ -1,7 +1,7 @@
 #include "managers/CollisionManager.h"
+#include "enemy/Enemy.h"
 #include "entities/Entity.h"
 #include <algorithm>
-#include <ostream>
 
 CollisionManager* CollisionManager::instance;
 
@@ -61,6 +61,11 @@ void CollisionManager::cleanColliders()
     for (Collider* e : graveyard)
     {
         instance->colliders.erase(std::remove(instance->colliders.begin(), instance->colliders.end(), e));
+
+        // Handle enemies that do not want to be deleted
+        if (dynamic_cast<Enemy*>(e) != nullptr)
+            continue;
+
         delete e;
     }
 

@@ -9,7 +9,6 @@ public:
 
     void on_collision(Collider const& other) override;
     void on_collision(Attack const& other);
-    void tick(float const& delta, Vector2f const& playerPos) override;
-    void tick(float delta) override;
-    void move(float const& delta, Vector2f const& playerPos);
+    void tick(float delta, Vector2f const& playerPos) override;
+    void move(float delta, Vector2f const& playerPos) override;
 };

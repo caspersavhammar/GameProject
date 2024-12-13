@@ -11,14 +11,17 @@ MeleeEnemy::MeleeEnemy() : Enemy()
 
 void MeleeEnemy::on_collision(Collider const& other) {}
 
-void MeleeEnemy::tick(float delta) {}
-
-void MeleeEnemy::tick(float const& delta, Vector2f const& playerPos)
+void MeleeEnemy::tick(float delta, Vector2f const& playerPos)
 {
+    // Vector2f point1(playerPos);
+    // Vector2f point2(getPosition());
+
+    // sf::Vertex line[] = {sf::Vertex(point1, sf::Color::Red), sf::Vertex(point2, sf::Color::Blue)};
+
     move(delta, playerPos);
 }
 
-void MeleeEnemy::move(float const& delta, Vector2f const& playerPos)
+void MeleeEnemy::move(float delta, Vector2f const& playerPos)
 {
     // Update the playerPos at predetermined intervals, rather than every frame
     if (countDown <= 0)
@@ -29,7 +32,7 @@ void MeleeEnemy::move(float const& delta, Vector2f const& playerPos)
                              (playerPos.y - getPosition().y) * (playerPos.y - getPosition().y));
 
         // Normalize the target vector
-        if ((direction.x != 0 || direction.y != 0) && distance > 50.f)
+        if ((direction.x != 0 || direction.y != 0))
         {
             float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
             direction /= length;
@@ -40,10 +43,15 @@ void MeleeEnemy::move(float const& delta, Vector2f const& playerPos)
     }
 
     // Move the object towards the target at a constant speed
-    if (distance > 50.f)
+    if (distance > 100.f)
     {
         setPosition(getPosition() + (direction * speed * delta));
     }
 
     countDown -= delta;
+}
+
+void MeleeEnemy::on_collision(Attack const& other)
+{
+    cout << "Enemy is colliding with atk" << endl;
 }

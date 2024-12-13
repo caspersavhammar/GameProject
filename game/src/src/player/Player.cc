@@ -6,8 +6,9 @@
 #include "weapons/Sword.h"
 
 Player::Player(World* world) :
-    Collider(), world{world}, dashing{false}, dashDuration{0.6},
+    Collider(), world{world},
     animation{TextureManager::getInstance().getTexture("assets/sprites/Player.png"), sf::Vector2i{24, 7}, 6, 0.2f}
+
 {
     maxHP = 100;
     currentHP = 100;
@@ -109,19 +110,29 @@ void Player::move(float delta)
 }
 
 // Triggered by GameState when dash-btn is pressed
-void Player::dash(Vector2f target)
+void Player::dash()
 {
-    if (!dashing)
+    if (direction.x == 0 && direction.y == 0)
     {
-        if (direction.x == 0 && direction.y == 0)
+        return;
+    }
+
+    if (dashing == false)
+    {
+        float length = std::sqrt(getDirection().x * getDirection().x + getDirection().y * getDirection().y);
+
+        Vector2f normalized(0, 0);
+
+        if (length != 0)
         {
-            return;
+            normalized.x = getDirection().x / length;
+            normalized.y = getDirection().y / length;
         }
 
         dashing = true;
         dashTime = 0.f;
         dashStart = getPosition();
-        dashTarget = target;
+        dashTarget = Vector2f{getPosition().x + (normalized.x * 250), getPosition().y + (normalized.y * 250)};
     }
 }
 

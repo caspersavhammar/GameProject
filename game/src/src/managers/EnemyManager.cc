@@ -5,7 +5,8 @@
 
 EnemyManager::EnemyManager(const Player* _player) : player(_player), countDown{2}, numberOfEnemiesToSpawn{1}
 {
-    for (int i = 0; i < 200; ++i)
+    // Pre-allocate for 10 enemies.
+    for (int i = 0; i < 10; ++i)
     {
         cachedEnemies.push_back(new MeleeEnemy());
     }
@@ -50,7 +51,7 @@ void EnemyManager::BenchEnemy(Enemy* deadEnemy)
     deadEnemy->activeInTheField = false;
 }
 
-void EnemyManager::tick(float const& delta)
+void EnemyManager::tick(float delta)
 {
     // When countdown reaches zero and there are still enemies to spawn
     if (countDown <= 0 && activeEnemies <= maximumAllowedEnemies)
@@ -80,11 +81,14 @@ void EnemyManager::tick(float const& delta)
 
     countDown -= delta;
 
+    Vector2f playerPosAndDir(player->getPosition().x + (player->getDirection().x * 10),
+        player->getPosition().y + player->getDirection().y * 10);
+
     for (Enemy* enemy : cachedEnemies)
     {
         if (enemy->activeInTheField)
         {
-            enemy->tick(delta, player->getPosition());
+            enemy->tick(delta, playerPosAndDir);
         }
     }
 }

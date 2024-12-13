@@ -3,6 +3,7 @@
 #include "Common.h"
 #include "InputEvents.h"
 #include "states/State.h"
+#include "states/UpgradeState.h"
 
 template <typename T>
 

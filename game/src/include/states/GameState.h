@@ -47,6 +47,9 @@ private:
     /** @brief Initialize game resources, world and GUI elements. */
     void initUI() override;
 
+    // TMP
+    bool update{};
+
     View gameView;
     View guiView;
 

@@ -18,6 +18,12 @@ States GameState::tick(float delta)
         return States::Pause;
     }
 
+    if (update)
+    {
+        update = false;
+        return States::Upgrade;
+    }
+
     CollisionManager::getInstance().update(delta);
 
     player.tick(delta);
@@ -95,6 +101,7 @@ void GameState::handleInput(const InputEvent& event)
     if (event.type == InputEvent::Dash)
     {
         player.dash();
+        update = true;
     }
 }
 

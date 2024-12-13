@@ -1,5 +1,7 @@
 #pragma once
 #include "Common.h"
+
+#include "entities/Animation.h"
 #include "entities/Collider.h"
 #include "entities/Entity.h"
 #include "managers/TextureManager.h"
@@ -49,8 +51,9 @@ public:
      */
     Vector2f getDirection() const { return direction; };
 
-    /**/
-    void dash(Vector2f target);
+    /** @brief Dashes the player a short distance forward, requires that the player is moving
+     */
+    void dash();
 
 private:
     /** @brief Check if player can move to new position.
@@ -64,15 +67,21 @@ private:
      */
     void move(float delta);
 
+    /** @brief Animates player. */
+    void animate(float delta);
+
     World* world;
+
+    Animation animation;
+
     Vector2f direction{0.0f, 0.0f};
     float speed{500.0f};
     float maxSpeed{800.0f};
 
     // Dash
-    bool dashing;
-    float dashTime;
-    float dashDuration;
+    bool dashing{};
+    float dashTime{};
+    float dashDuration{0.6f};
     Vector2f dashStart;
     Vector2f dashTarget;
 

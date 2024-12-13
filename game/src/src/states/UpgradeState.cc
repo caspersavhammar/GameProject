@@ -46,7 +46,7 @@ void UpgradeState::handleInput(const InputEvent& event)
 {
     if (event.type == InputEvent::Left && selectedItem > 0)
         --selectedItem;
-    if (event.type == InputEvent::Right && selectedItem < upgrades.size() - 1)
+    if (event.type == InputEvent::Right && selectedItem < static_cast<int>(upgrades.size()) - 1)
         ++selectedItem;
     if (event.type == InputEvent::Enter)
         itemSelected = true;

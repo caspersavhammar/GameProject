@@ -13,7 +13,7 @@ public:
     // Desctructor
     ~EnemyManager();
 
-    void tick(float const& delta);
+    void tick(float delta);
 
     vector<Enemy*>
         cachedEnemies; // Pool containing a lot of enemies, so the memory doesn't need to be allocated every time.

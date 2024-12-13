@@ -5,13 +5,17 @@
 #include "weapons/Bow.h"
 #include "weapons/Sword.h"
 
-Player::Player(World* world) : Collider(), world{world}, dashing{false}, dashDuration{0.6}
+Player::Player(World* world) :
+    Collider(), world{world},
+    animation{TextureManager::getInstance().getTexture("assets/sprites/Player.png"), sf::Vector2i{24, 7}, 6, 0.2f}
+
 {
     maxHP = 100;
     currentHP = 100;
-    setTexture(TextureManager::getInstance().getTexture("assets/player.png"));
-    setPosition(Vector2f{WIDTH / 2.0, HEIGHT / 2.0});
-    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
+    setTexture(TextureManager::getInstance().getTexture("assets/sprites/Player.png"));
+    setTextureRect(animation.imgIndex);
+    setPosition(Vector2f{WIDTH / 2, HEIGHT / 2});
+    setScale(TILE / getLocalBounds().width * 4, TILE / getLocalBounds().height * 4);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
 
     CollisionManager cm = CollisionManager::getInstance();
@@ -44,6 +48,9 @@ void Player::tick(float delta)
     }
     else
     {
+        animate(delta);
+        setTextureRect(animation.imgIndex);
+
         move(delta);
         // Reset direction at the end of every frame so that the player doesn't keep moving in eternity.
         direction = Vector2f{};
@@ -103,19 +110,29 @@ void Player::move(float delta)
 }
 
 // Triggered by GameState when dash-btn is pressed
-void Player::dash(Vector2f target)
+void Player::dash()
 {
-    if (!dashing)
+    if (direction.x == 0 && direction.y == 0)
     {
-        if (direction.x == 0 && direction.y == 0)
+        return;
+    }
+
+    if (dashing == false)
+    {
+        float length = std::sqrt(getDirection().x * getDirection().x + getDirection().y * getDirection().y);
+
+        Vector2f normalized(0, 0);
+
+        if (length != 0)
         {
-            return;
+            normalized.x = getDirection().x / length;
+            normalized.y = getDirection().y / length;
         }
 
         dashing = true;
         dashTime = 0.f;
         dashStart = getPosition();
-        dashTarget = target;
+        dashTarget = Vector2f{getPosition().x + (normalized.x * 250), getPosition().y + (normalized.y * 250)};
     }
 }
 
@@ -127,4 +144,19 @@ void Player::attack(bool rightHand, Vector2f targetPos)
         return;
     }
     currentLeftHandWeapon->attack(targetPos);
+}
+void Player::animate(float delta)
+{
+    // Up
+    if (direction == Vector2f{0, -1})
+        animation.update(2, 1, delta);
+    // Down
+    if (direction == Vector2f{0, 1})
+        animation.update(2, 3, delta);
+    // Right
+    if (direction == Vector2f{1, 0})
+        animation.update(2, 0, delta);
+    // Left
+    if (direction == Vector2f{-1, 0})
+        animation.update(2, 2, delta);
 }

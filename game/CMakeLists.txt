@@ -6,6 +6,8 @@ project (game
   DESCRIPTION "Totally not vampire survivors"
   LANGUAGES CXX)
 
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 FILE(GLOB_RECURSE ccfiles *.cc)
 
@@ -14,6 +16,13 @@ ${ccfiles}
 )
 
 target_compile_options(game PRIVATE -Wextra -Wpedantic -Wall)
+# APPLE blä
+if(APPLE)
+  set(CMAKE_PREFIX_PATH "/opt/homebrew")
+endif()
+
+find_package(SFML 2.5 COMPONENTS graphics window system REQUIRED)
+
 
 
 set_target_properties( game

@@ -27,7 +27,7 @@ void UpgradeState::handleInput(const InputEvent& event)
 void UpgradeState::initUI()
 {
     menu.setTitle("Main Menu", 128, Vector2f(64, 32));
-    menu.addMenuItem("Upgrade 1", "Upgrade 1");
+    menu.addMenuItem("Upgrade 1", UpgradeType{Upgrade::HP, 5, false});
     menu.addMenuItem("Upgrade 2", "Upgrade 2");
     menu.layoutItems(Vector2f(64, 256), 100, true);
 }

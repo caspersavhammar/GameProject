@@ -1,4 +1,6 @@
 #pragma once
+#include "InputEvents.h"
+#include "managers/CollisionManager.h"
 #include "managers/EnemyManager.h"
 #include "player/Player.h"
 #include "states/State.h"

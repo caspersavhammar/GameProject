@@ -1,4 +1,5 @@
 #include "weapons/Slash.h"
+#include "enemy/MeleeEnemy.h"
 #include "managers/TextureManager.h"
 #include "weapons/Attack.h"
 

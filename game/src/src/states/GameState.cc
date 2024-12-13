@@ -1,7 +1,4 @@
 #include "states/GameState.h"
-#include "InputEvents.h"
-#include "Vector2_normalize.h"
-#include "managers/CollisionManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
     State(window, States::GamePlay), level{level}, player{&world}, enemyManager{&player}

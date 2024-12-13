@@ -11,11 +11,12 @@ public:
 
     virtual void on_collision(Collider const& other) = 0;
 
+    int damage{};
+
 protected:
     void destroy();
 
     float ttl{};
-    int damage{};
     float speed{};
 
     Vector2f targetPos{};

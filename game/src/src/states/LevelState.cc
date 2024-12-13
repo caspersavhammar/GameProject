@@ -16,7 +16,7 @@ States LevelState::tick(float delta)
             mouseClick = false;
             selectedLevel = level.second;
             if (selectedLevel == "back")
-              return States::Exit;
+                return States::Exit;
             return States::GamePlay;
         }
     }
@@ -27,7 +27,7 @@ States LevelState::tick(float delta)
     {
         itemSelected = false;
 
-        if (selectedItem == levels.size() - 1)
+        if (selectedItem == static_cast<int>(levels.size()) - 1)
             return States::Exit;
 
         selectedLevel = levels[selectedItem].second;
@@ -41,7 +41,7 @@ void LevelState::handleInput(const InputEvent& event)
 {
     if (event.type == InputEvent::Up && selectedItem > 0)
         --selectedItem;
-    if (event.type == InputEvent::Down && selectedItem < levels.size() - 1)
+    if (event.type == InputEvent::Down && selectedItem < static_cast<int>(levels.size()) - 1)
         ++selectedItem;
     if (event.type == InputEvent::Enter)
         itemSelected = true;
@@ -51,7 +51,6 @@ void LevelState::handleInput(const InputEvent& event)
         mouseClick = true;
     }
 }
-
 
 void LevelState::draw() const
 {
@@ -92,8 +91,8 @@ void LevelState::begin()
     title.setCharacterSize(128);
     title.setPosition(64, 32);
 
-    // Läser in filer från levels/ och 
-    for (const auto & entry : std::filesystem::directory_iterator("levels/"))
+    // Läser in filer från levels/ och
+    for (const auto& entry : std::filesystem::directory_iterator("levels/"))
     {
         string level{"Level "};
         level += entry.path().filename().string()[0];
@@ -101,10 +100,11 @@ void LevelState::begin()
     }
 
     // sorterar dem i rätt ordning
-    std::sort(levels.begin(), levels.end(), 
-    [](pair<Text, string> const a, pair<Text, string> const b)
-    {return a.second[0] < b.second[0];});
-    
+    std::sort(levels.begin(), levels.end(), [](pair<Text, string> const a, pair<Text, string> const b)
+    {
+        return a.second[0] < b.second[0];
+    });
+
     // Go back knapp
     levels.push_back({Text("Back", textFont), "back"});
 

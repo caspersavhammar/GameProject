@@ -53,7 +53,7 @@ void PauseState::handleInput(const InputEvent& event)
         resume = true;
     if (event.type == InputEvent::Up && selectedItem > 0)
         --selectedItem;
-    if (event.type == InputEvent::Down && selectedItem < menu.size() - 1)
+    if (event.type == InputEvent::Down && selectedItem < static_cast<int>(menu.size()) - 1)
         ++selectedItem;
     if (event.type == InputEvent::Enter)
         itemSelected = true;

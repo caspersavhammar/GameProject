@@ -29,6 +29,8 @@ States GameState::tick(float delta)
         fpsUpdateTimer = 0;
     }
 
+    window->setView(gameView);
+
     return state;
 }
 
@@ -69,8 +71,6 @@ void GameState::draw() const
 
 void GameState::handleInput(const InputEvent& event)
 {
-    Vector2f worldPos{window->mapPixelToCoords(Vector2i(event.mousePos.x, event.mousePos.y), gameView)};
-
     if (event.type == InputEvent::Move)
     {
         player.setDirection(event.direction);
@@ -78,11 +78,11 @@ void GameState::handleInput(const InputEvent& event)
 
     if (event.type == InputEvent::Attack)
     {
-        player.attack(true, worldPos);
+        player.attack(true, event.mousePos);
     }
     if (event.type == InputEvent::Shoot)
     {
-        player.attack(false, worldPos);
+        player.attack(false, event.mousePos);
     }
     if (event.type == InputEvent::Pause || event.type == InputEvent::Escape)
     {
@@ -207,7 +207,6 @@ void GameState::panToFollowPlayer()
     gameView.setSize(viewWidth, viewHeight);
     // Set the new center
     gameView.setCenter(centerPos);
-    window->setView(gameView);
 }
 
 void GameState::handleResize()

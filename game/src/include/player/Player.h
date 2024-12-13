@@ -8,6 +8,7 @@
 #include "weapons/Bow.h"
 #include "weapons/Sword.h"
 #include "world/World.h"
+#include <SFML/System/Clock.hpp>
 
 class Player : public Collider
 /** @file Player.h
@@ -70,6 +71,10 @@ private:
 
     /** @brief Animates player. */
     void animate(float delta);
+
+    bool canTakeDamage();
+    void takeDamage(int amount);
+    sf::Clock damageClock;
 
     World* world;
 

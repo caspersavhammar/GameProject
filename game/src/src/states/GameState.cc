@@ -71,6 +71,13 @@ void GameState::draw() const
 
 void GameState::handleInput(const InputEvent& event)
 {
+    Vector2f viewCenter = gameView.getCenter();
+    Vector2f viewSize = gameView.getSize();
+
+    Vector2f mousePos;
+    mousePos.x = viewCenter.x - (viewSize.x / 2) + event.mousePos.x;
+    mousePos.y = viewCenter.y - (viewSize.y / 2) + event.mousePos.y;
+
     if (event.type == InputEvent::Move)
     {
         player.setDirection(event.direction);
@@ -78,11 +85,14 @@ void GameState::handleInput(const InputEvent& event)
 
     if (event.type == InputEvent::Attack)
     {
-        player.attack(true, event.mousePos);
+        player.attack(true, mousePos);
     }
     if (event.type == InputEvent::Shoot)
     {
-        player.attack(false, event.mousePos);
+        player.attack(false, mousePos);
+        // cout << "Game v: " << gameView.getCenter().x << ", " << gameView.getCenter().y << endl;
+        // cout << "Player: " << player.getPosition().x << ", " << player.getPosition().y << endl;
+        // cout << "Mouse:  " << mousePos.x << "," << mousePos.y << endl;
     }
     if (event.type == InputEvent::Pause || event.type == InputEvent::Escape)
     {

@@ -1,5 +1,6 @@
 #pragma once
 #include "states/State.h"
+#include "ui/Menu.h"
 
 /** @file PauseState.h
  *  @brief State shown when game is paused, providing menu options to resume or exit.
@@ -35,19 +36,5 @@ private:
     /** @brief Initialize pause menu resources and UI elements. */
     void initUI() override;
 
-    bool resume{};
-
-    Font titleFont;
-    Font textFont;
-
-    Texture bgTexture;
-    Sprite background;
-
-    Text title{"Paused", titleFont};
-    vector<pair<Text, States>> menu;
-
-    int selectedItem{};
-    bool itemSelected{};
-    bool mouseClick{};
-    Vector2f mousePos{};
+    Menu<States> menu;
 };

@@ -1,5 +1,6 @@
 #pragma once
 #include "states/State.h"
+#include "ui/Menu.h"
 #include <algorithm>
 #include <filesystem>
 
@@ -42,15 +43,6 @@ private:
     /** @brief Initialize level selection resources and UI elements. */
     void initUI() override;
 
-    Font titleFont;
-    Font textFont;
-    Texture bgTexture;
-    Sprite background;
-    Text title{"Select Level", titleFont};
-    vector<pair<Text, string>> levels;
+    Menu<string> menu;
     static string selectedLevel;
-    int selectedItem{};
-    bool itemSelected{};
-    bool mouseClick{};
-    Vector2f mousePos{};
 };

@@ -1,5 +1,6 @@
 #pragma once
 #include "states/State.h"
+#include "ui/Menu.h"
 
 /** @file GameOverState.h
  *  @brief State shown when player dies, allowing restart or exit.
@@ -34,4 +35,6 @@ public:
 private:
     /** @brief Initialize game over screen resources. */
     void initUI() override;
+
+    Menu<States> menu;
 };

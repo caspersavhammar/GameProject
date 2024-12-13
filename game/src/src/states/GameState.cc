@@ -133,8 +133,6 @@ void GameState::initUI()
     fpsCounter.setCharacterSize(48);
     fpsCounter.setFillColor(Color::Yellow);
     fpsCounter.setPosition(PADDING, TILE * 3);
-
-    window->setVerticalSyncEnabled(true);
 }
 
 void GameState::initBar(ProgressBar& bar, Vector2f const& pos, Vector2f const& size, Color const& color)

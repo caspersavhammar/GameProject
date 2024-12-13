@@ -33,10 +33,7 @@ public:
 
 private:
     /** @brief Initialize pause menu resources and UI elements. */
-    void begin() override;
-
-    /** @brief Cleanup pause menu resources. */
-    void end() override;
+    void initUI() override;
 
     bool resume{};
 

@@ -33,8 +33,5 @@ public:
 
 private:
     /** @brief Initialize game over screen resources. */
-    void begin() override;
-
-    /** @brief Cleanup game over screen resources. */
-    void end() override;
+    void initUI() override;
 };

@@ -2,7 +2,7 @@
 
 LevelState::LevelState(RenderWindow* window) : State(window, States::Level)
 {
-    begin();
+    initUI();
 }
 
 States LevelState::tick(float delta)
@@ -69,7 +69,7 @@ string LevelState::getSelectedLevel()
     return selectedLevel;
 }
 
-void LevelState::begin()
+void LevelState::initUI()
 {
     if (!titleFont.loadFromFile("assets/title.ttf"))
         throw OpenFileException("assets/title.ttf");
@@ -117,7 +117,5 @@ void LevelState::begin()
         y += 100;
     }
 }
-
-void LevelState::end() {}
 
 string LevelState::selectedLevel{};

@@ -58,8 +58,5 @@ protected:
     States const state;
 
     /** @brief Initialize state resources. Called when state becomes active. */
-    virtual void begin() = 0;
-
-    /** @brief Cleanup state resources. Called when state is removed. */
-    virtual void end() = 0;
+    virtual void initUI() = 0;
 };

@@ -2,7 +2,7 @@
 
 GameOverState::GameOverState(RenderWindow* window) : State(window, States::GameOver)
 {
-    begin();
+    initUI();
 }
 
 States GameOverState::tick(float delta)
@@ -18,6 +18,4 @@ void GameOverState::draw() const
 
 void GameOverState::handleInput(const InputEvent& event) {}
 
-void GameOverState::begin() {}
-
-void GameOverState::end() {}
+void GameOverState::initUI() {}

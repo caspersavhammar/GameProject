@@ -2,7 +2,7 @@
 
 MainMenuState::MainMenuState(RenderWindow* window) : State(window, States::MainMenu)
 {
-    begin();
+    initUI();
 }
 
 States MainMenuState::tick(float delta)
@@ -58,7 +58,7 @@ void MainMenuState::draw() const
     window->display();
 }
 
-void MainMenuState::begin()
+void MainMenuState::initUI()
 {
     if (!titleFont.loadFromFile("assets/title.ttf"))
         throw OpenFileException("assets/title.ttf");
@@ -92,5 +92,3 @@ void MainMenuState::begin()
         y += 100;
     }
 }
-
-void MainMenuState::end() {}

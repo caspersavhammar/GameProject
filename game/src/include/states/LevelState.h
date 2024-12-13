@@ -40,10 +40,7 @@ public:
 
 private:
     /** @brief Initialize level selection resources and UI elements. */
-    void begin() override;
-
-    /** @brief Cleanup level selection resources. */
-    void end() override;
+    void initUI() override;
 
     Font titleFont;
     Font textFont;

@@ -2,7 +2,7 @@
 
 PauseState::PauseState(RenderWindow* window) : State(window, States::Pause)
 {
-    begin();
+    initUI();
 }
 
 States PauseState::tick(float delta)
@@ -64,7 +64,7 @@ void PauseState::handleInput(const InputEvent& event)
     }
 }
 
-void PauseState::begin()
+void PauseState::initUI()
 {
     if (!titleFont.loadFromFile("assets/title.ttf"))
         throw OpenFileException("assets/title.ttf");
@@ -98,5 +98,3 @@ void PauseState::begin()
         y += 100;
     }
 }
-
-void PauseState::end() {}

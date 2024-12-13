@@ -33,10 +33,7 @@ public:
 
 private:
     /** @brief Initialize main menu resources and UI elements. */
-    void begin() override;
-
-    /** @brief Cleanup main menu resources. */
-    void end() override;
+    void initUI() override;
 
     Font titleFont;
     Font textFont;

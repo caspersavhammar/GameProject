@@ -4,7 +4,7 @@
 #include "managers/EnemyManager.h"
 #include "player/Player.h"
 #include "states/State.h"
-#include "world/LevelManager.h"
+#include "world/World.h"
 
 /** @file GameState.h
  *  @brief Main gameplay state handling player, enemies, world and GUI elements.
@@ -52,8 +52,6 @@ private:
     View gameView;
     View guiView;
 
-    string const level;
-    LevelManager levelManager;
     World world;
     Player player;
     EnemyManager enemyManager;

@@ -26,3 +26,33 @@ Texture const& TextureManager::getTexture(string const& path)
 
     return textures[path];
 }
+
+Texture const& TextureManager::getTexturePos(string const& path, int row, int col, int width, int height)
+{
+    string key{path + "_" + std::to_string(row) + "_" + std::to_string(col)};
+
+    // Already calculated
+    if (textures.find(key) != textures.end())
+        return textures[key];
+
+    // Base texture not loaded
+    if (textures.find(path) == textures.end())
+        loadTexture(path);
+
+    // Crop and store in cache
+    IntRect region(col * width, row * height, width, height);
+    Texture& baseTexture = textures[path];
+    textures[key].loadFromImage(baseTexture.copyToImage(), region);
+
+    return textures[key];
+}
+
+pair<int, int> TextureManager::randomTilePos(int defaultChanse, vector<pair<int, int>> const& coords)
+{
+    int roll{rand() % 100};
+    if (roll < defaultChanse)
+        return coords[0];
+
+    int index{(rand() % (coords.size() - 1)) + 1};
+    return coords[index];
+}

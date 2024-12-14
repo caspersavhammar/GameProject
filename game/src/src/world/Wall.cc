@@ -1,10 +1,11 @@
 #include "world/Wall.h"
 
-Texture Wall::texture;
-
 Wall::Wall(float const x, float const y) : Sprite()
 {
-    setTexture(TextureManager::getInstance().getTexture("assets/wall.png"));
+    vector<pair<int, int>> coords{{7, 0}, {7, 1}, {7, 2}, {7, 3}};
+    auto [row, col] = TextureManager::randomTilePos(25, coords);
+
+    setTexture(TextureManager::getInstance().getTexturePos("assets/tiles.png", row, col));
     setPosition(x, y);
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
 }

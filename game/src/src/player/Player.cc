@@ -14,7 +14,7 @@ Player::Player(World* world) :
     setTexture(TextureManager::getInstance().getTexture("assets/sprites/Player.png"));
     setTextureRect(animation.imgIndex);
     setPosition(Vector2f{WIDTH / 2, HEIGHT / 2});
-    setScale(TILE / getLocalBounds().width * 4, TILE / getLocalBounds().height * 4);
+    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height * 1.5);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
     CollisionManager cm = CollisionManager::getInstance();
 

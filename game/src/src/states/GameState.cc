@@ -2,9 +2,8 @@
 #include "managers/CollisionManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
-    State(window, States::GamePlay), level{level}, player{&world}, enemyManager{&player}
+    State(window, States::GamePlay), world{level}, player{&world}, enemyManager{&player}
 {
-    world = levelManager.loadLvl(level);
     CollisionManager::getInstance().addCollider(&player);
     initUI();
 }

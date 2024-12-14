@@ -56,6 +56,9 @@ public:
      */
     void dash();
 
+    int getHP() const { return currentHP; };
+    int getMaxHP() const { return maxHP; };
+
 private:
     /** @brief Check if player can move to new position.
      *  @param newPos Position to check.

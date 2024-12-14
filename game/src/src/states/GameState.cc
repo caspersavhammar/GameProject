@@ -16,19 +16,8 @@ States GameState::tick(float delta)
         return States::Pause;
     }
 
-    CollisionManager::getInstance().update(delta);
-
-    player.tick(delta);
-    enemyManager.tick(delta);
-
-    panToFollowPlayer();
-
-    fpsUpdateTimer += delta;
-    if (fpsUpdateTimer > 0.1f)
-    {
-        fpsCounter.setString("FPS: " + std::to_string(static_cast<int>(1.0f / delta)));
-        fpsUpdateTimer = 0;
-    }
+    updateGame(delta);
+    updateUI(delta);
 
     window->setView(gameView);
 
@@ -39,33 +28,10 @@ void GameState::draw() const
 {
     window->clear();
 
-    for (auto const& tile : world.getWorld())
-    {
-        window->draw(tile.second);
-    }
-    for (Entity* e : CollisionManager::getInstance().getEntities())
-    {
-        window->draw(*e);
-    }
-    for (auto const& enemy : enemyManager.cachedEnemies)
-    {
-        if (enemy->activeInTheField)
-        {
-            window->draw(*enemy);
-        }
-    }
-
+    drawWorld();
+    drawEntities();
     window->draw(player);
-
-    window->setView(guiView);
-
-    drawBar(xpBar);
-    drawBar(hpBar);
-
-    window->draw(ammoText);
-    window->draw(weaponText);
-    // window->draw(reloadIndicator);
-    window->draw(fpsCounter);
+    drawUI();
 
     window->display();
 }
@@ -79,31 +45,39 @@ void GameState::handleInput(const InputEvent& event)
     mousePos.x = viewCenter.x - (viewSize.x / 2) + event.mousePos.x;
     mousePos.y = viewCenter.y - (viewSize.y / 2) + event.mousePos.y;
 
-    if (event.type == InputEvent::Move)
+    switch (event.type)
     {
+    case InputEvent::Move:
         player.setDirection(event.direction);
-    }
+        break;
 
-    if (event.type == InputEvent::Attack)
-    {
+    case InputEvent::Attack:
         player.attack(true, mousePos);
-    }
-    if (event.type == InputEvent::Shoot)
-    {
-        player.attack(false, mousePos);
-        // cout << "Game v: " << gameView.getCenter().x << ", " << gameView.getCenter().y << endl;
-        // cout << "Player: " << player.getPosition().x << ", " << player.getPosition().y << endl;
-        // cout << "Mouse:  " << mousePos.x << "," << mousePos.y << endl;
-    }
-    if (event.type == InputEvent::Pause || event.type == InputEvent::Escape)
-    {
-        paused = true;
-    }
+        break;
 
-    if (event.type == InputEvent::Dash)
-    {
+    case InputEvent::Shoot:
+        player.attack(false, mousePos);
+        break;
+
+    case InputEvent::Pause:
+    case InputEvent::Escape:
+        paused = true;
+        break;
+
+    case InputEvent::Dash:
         player.dash();
+        break;
     }
+}
+
+void GameState::handleResize()
+{
+    State::handleResize();
+
+    gameView.setCenter(WIDTH / 2, HEIGHT / 2);
+    guiView.setCenter(WIDTH / 2, HEIGHT / 2);
+    gameView.setViewport(window->getView().getViewport());
+    guiView.setViewport(window->getView().getViewport());
 }
 
 void GameState::initUI()
@@ -113,20 +87,11 @@ void GameState::initUI()
 
     unsigned int const height{48};
 
-    gameView.setSize(WIDTH, HEIGHT);
-    gameView.setCenter(player.getPosition());
-
-    guiView.setSize(WIDTH, HEIGHT);
-    guiView.setCenter(WIDTH / 2, HEIGHT / 2);
-    guiView.setViewport(FloatRect(0, 0, 1, 1));
-
+    initViews();
     handleResize();
 
-    initBar(xpBar, Vector2f{PADDING, PADDING}, Vector2f{WIDTH - 2 * PADDING, height}, Color(56, 131, 207));
-    updateBar(xpBar, "XP", 100, 1000);
-
-    initBar(hpBar, Vector2f{PADDING, HEIGHT - PADDING - height}, Vector2f{300, height}, Color(207, 71, 56));
-    updateBar(hpBar, "HP", 50, 100);
+    xpBar.init(Vector2f{PADDING, PADDING}, Vector2f{WIDTH - 2 * PADDING, height}, Color(56, 131, 207), textFont);
+    hpBar.init(Vector2f{PADDING, HEIGHT - PADDING - height}, Vector2f{300, height}, Color(207, 71, 56), textFont);
 
     fpsCounter.setFont(textFont);
     fpsCounter.setCharacterSize(48);
@@ -134,47 +99,74 @@ void GameState::initUI()
     fpsCounter.setPosition(PADDING, TILE * 3);
 }
 
-void GameState::initBar(ProgressBar& bar, Vector2f const& pos, Vector2f const& size, Color const& color)
+void GameState::initViews()
 {
-    bar.background.setSize(size);
-    bar.background.setPosition(pos);
-    bar.background.setFillColor(Color(color.r, color.g, color.b, 100));
+    gameView.setSize(WIDTH, HEIGHT);
+    gameView.setCenter(player.getPosition());
 
-    bar.bar.setSize(size);
-    bar.bar.setPosition(pos);
-    bar.bar.setFillColor(color);
-
-    bar.text.setFont(textFont);
-    bar.text.setCharacterSize(size.y);
+    guiView.setSize(WIDTH, HEIGHT);
+    guiView.setCenter(WIDTH / 2, HEIGHT / 2);
+    guiView.setViewport(FloatRect(0, 0, 1, 1));
 }
 
-void GameState::setBarText(ProgressBar& bar, string const& text)
+void GameState::updateGame(float delta)
 {
-    bar.text.setString(text);
+    CollisionManager::getInstance().update(delta);
 
-    FloatRect bounds = bar.text.getLocalBounds();
-    Vector2f pos = bar.background.getPosition();
-    Vector2f size = bar.background.getSize();
+    player.tick(delta);
+    enemyManager.tick(delta);
 
-    bar.text.setOrigin(bounds.width / 2, bounds.height / 2);
-    bar.text.setPosition(pos.x + (size.x / 2), pos.y + (size.y / 2) - bounds.top);
+    panToFollowPlayer();
 }
 
-void GameState::updateBar(ProgressBar& bar, string const& prefix, int current, int max)
+void GameState::updateUI(float delta)
 {
-    float percentage{std::clamp(static_cast<float>(current) / max, 0.f, 100.f)};
-    Vector2f size = bar.background.getSize();
-    bar.bar.setSize(Vector2f{size.x * percentage, size.y});
+    fpsUpdateTimer += delta;
 
-    string text{prefix + " " + std::to_string(current) + "/" + std::to_string(max)};
-    setBarText(bar, text);
+    if (fpsUpdateTimer > 0.1f)
+    {
+        fpsCounter.setString("FPS: " + std::to_string(static_cast<int>(1.0f / delta)));
+        fpsUpdateTimer = 0;
+    }
+
+    hpBar.update("HP", player.getHP(), player.getMaxHP());
+    xpBar.update("XP", 50, 500);
 }
 
-void GameState::drawBar(ProgressBar const& bar) const
+void GameState::drawWorld() const
 {
-    window->draw(bar.background);
-    window->draw(bar.bar);
-    window->draw(bar.text);
+    for (auto const& tile : world.getWorld())
+    {
+        window->draw(tile.second);
+    }
+}
+
+void GameState::drawEntities() const
+{
+    for (Entity* e : CollisionManager::getInstance().getEntities())
+    {
+        window->draw(*e);
+    }
+
+    for (auto const& enemy : enemyManager.cachedEnemies)
+    {
+        if (enemy->activeInTheField)
+        {
+            window->draw(*enemy);
+        }
+    }
+}
+
+void GameState::drawUI() const
+{
+    window->setView(guiView);
+
+    xpBar.draw(window);
+    hpBar.draw(window);
+
+    window->draw(ammoText);
+    window->draw(weaponText);
+    window->draw(fpsCounter);
 }
 
 void GameState::panToFollowPlayer()
@@ -216,14 +208,4 @@ void GameState::panToFollowPlayer()
     gameView.setSize(viewWidth, viewHeight);
     // Set the new center
     gameView.setCenter(centerPos);
-}
-
-void GameState::handleResize()
-{
-    State::handleResize();
-
-    gameView.setCenter(WIDTH / 2, HEIGHT / 2);
-    guiView.setCenter(WIDTH / 2, HEIGHT / 2);
-    gameView.setViewport(window->getView().getViewport());
-    guiView.setViewport(window->getView().getViewport());
 }

@@ -59,7 +59,7 @@ private:
     void drawUI() const;
 
     /** @brief Move the gameView to follow player on the map. */
-    void panToFollowPlayer();
+    void panToFollowPlayer(bool instant = false);
 
     View gameView;
     View guiView;

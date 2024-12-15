@@ -30,6 +30,11 @@ vector<pair<Vector2i, Sprite>> World::getWorld() const
     return world;
 }
 
+Vector2f World::getSpawnPoint() const
+{
+    return spawnPoint;
+}
+
 void World::load()
 {
     std::ifstream file{"levels/" + name};
@@ -69,6 +74,8 @@ void World::parse()
 
             switch (data[y][x])
             {
+            case '@':
+                spawnPoint = Vector2f(xPos, yPos);
             case '.':
                 world.emplace_back(coord, Grass{xPos, yPos});
                 break;

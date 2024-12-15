@@ -20,6 +20,7 @@ public:
     int getHeight() const;
     int getWidth() const;
     Vector2f getWorldSize() const;
+    Vector2f getSpawnPoint() const;
 
     vector<pair<Vector2i, Sprite>> getWorld() const;
 
@@ -27,6 +28,7 @@ private:
     string name;
     int height{};
     int width{};
+    Vector2f spawnPoint{WIDTH / 2, HEIGHT / 2};
 
     vector<vector<char>> data;
     vector<pair<Vector2i, Sprite>> world{};

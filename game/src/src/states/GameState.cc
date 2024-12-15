@@ -6,6 +6,7 @@ GameState::GameState(RenderWindow* window, string const& level) :
 {
     CollisionManager::getInstance().addCollider(&player);
     initUI();
+    panToFollowPlayer(true);
 }
 
 States GameState::tick(float delta)
@@ -169,7 +170,7 @@ void GameState::drawUI() const
     window->draw(fpsCounter);
 }
 
-void GameState::panToFollowPlayer()
+void GameState::panToFollowPlayer(bool instant)
 {
     // View size
     float viewHeight{static_cast<float>(HEIGHT)};
@@ -182,7 +183,10 @@ void GameState::panToFollowPlayer()
     // Distance from edge to trigger pad
     float const DISTANCE{TILE * 10};
     // Smoother camera follow movement
-    float const SMOOTHING{0.05};
+    float SMOOTHING{0.05};
+
+    if (instant)
+        SMOOTHING = 1;
 
     // Calculate distances from edge
     float left = centerPos.x - (viewWidth / 2) + DISTANCE;

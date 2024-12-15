@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Grass.h"
+#include "Hedge.h"
 #include "Tree.h"
 #include "Wall.h"
 #include <fstream>
@@ -33,5 +34,7 @@ private:
     void load();
     void parse();
     void addTree(int x, int y, char type);
+    void addHedge(int x, int y);
+    int calcHedgeType(bool n, bool ne, bool e, bool se, bool s, bool sw, bool w, bool nw);
     bool tileExists(Vector2i const& coord) const;
 };

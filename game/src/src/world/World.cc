@@ -79,9 +79,73 @@ void World::parse()
             case 's':
                 addTree(x, y, data[y][x]);
                 break;
+            case '/':
+                addHedge(x, y);
+                break;
             }
         }
     }
+}
+
+void World::addHedge(int x, int y)
+{
+    bool n{(y > 0 && data[y - 1][x] == '/')};
+    bool ne{(y > 0 && x < width - 1 && data[y - 1][x + 1] == '/')};
+    bool e{(x < width - 1 && data[y][x + 1] == '/')};
+    bool se{(y < height - 1 && x < width - 1 && data[y + 1][x + 1] == '/')};
+    bool s{(y < height - 1 && data[y + 1][x] == '/')};
+    bool sw{(y < height - 1 && x > 0 && data[y + 1][x - 1] == '/')};
+    bool w{(x > 0 && data[y][x - 1] == '/')};
+    bool nw{(y > 0 && x > 0 && data[y - 1][x - 1] == '/')};
+
+    Vector2i coord{x, y};
+    float xPos{static_cast<float>(x * TILE)};
+    float yPos{static_cast<float>(y * TILE)};
+
+    world.emplace_back(coord, Hedge{xPos, yPos, calcHedgeType(n, ne, e, se, s, sw, w, nw)});
+}
+
+int World::calcHedgeType(bool n, bool ne, bool e, bool se, bool s, bool sw, bool w, bool nw)
+{
+    // Outer corners
+    if (!n && !w && e && s)
+        return 0; // top left outer
+    if (!n && !e && w && s)
+        return 2; // top right outer
+    if (!s && !w && e && n)
+        return 8; // bottom left outer
+    if (!s && !e && w && n)
+        return 10; // bottom right outer
+
+    // Straight edges
+    if (!n && w && e && s)
+        return 1; // top side
+    if (!s && w && e && n)
+        return 9; // bottom side
+    if (n && !w && e && s)
+        return 3; // left side
+    if (n && w && !e && s)
+        return 5; // right side
+
+    // Inner corners
+    if (n && w && e && s && !se)
+        return 6; // top left inner
+    if (n && w && e && s && !sw)
+        return 7; // top right inner
+    if (n && w && e && s && !ne)
+        return 14; // bottom left inner
+    if (n && w && e && s && !nw)
+        return 15; // bottom right inner
+
+    // Middle variants
+    if (n && w && e && s)
+    {
+        // Random middle variant
+        int randomMiddle{rand() % 4};
+        return randomMiddle == 0 ? 4 : randomMiddle + 10;
+    }
+
+    return 4; // Default middle
 }
 
 void World::addTree(int x, int y, char type)

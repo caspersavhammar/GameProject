@@ -22,7 +22,11 @@ Player::Player(World* world) :
     currentLeftHandWeapon = new Bow{cm, this};
 }
 
-Player::~Player() {}
+Player::~Player()
+{
+    delete currentRightHandWeapon;
+    delete currentLeftHandWeapon;
+}
 
 void Player::die()
 {

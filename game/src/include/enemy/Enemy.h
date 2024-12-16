@@ -24,20 +24,20 @@ public:
     virtual void onAttacked(int const damage) = 0;
 
     // Variables
-    bool activeInTheField;
+    bool activeInTheField{};
 
 protected:
     virtual void bounceBack(float delta) = 0;
 
     float speed;
-    float distance;
+    float distance{};
     Vector2f destination;
     Vector2f direction;
     float updateFrequency;
     float countDown;
 
     // Variables used for taking damage:
-    bool immortal; // After taking damage, the enemy is immortal for a short while.
+    bool immortal{}; // After taking damage, the enemy is immortal for a short while.
     float immortalDuration;
     Vector2f bounceStart;
     float immortalTime; // A countdown so that the enemy is only hurt once by every attack.

@@ -11,5 +11,4 @@ void Sword::attack(Vector2f targetPos)
     CollisionManager cm{CollisionManager::getInstance()};
     Slash* slash = new Slash(player->getPosition(), targetPos, player);
     cm.addCollider(slash);
-    cout << "Sword.cc, new slash() created!" << endl;
 }

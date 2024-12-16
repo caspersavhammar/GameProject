@@ -19,7 +19,6 @@ Player::Player(World* world) :
     CollisionManager cm = CollisionManager::getInstance();
 
     currentRightHandWeapon = new Sword(cm, this);
-
     currentLeftHandWeapon = new Bow{cm, this};
 }
 
@@ -143,12 +142,12 @@ void Player::attack(bool rightHand, Vector2f targetPos)
     // When the player uses melee
     if (rightHand)
     {
-        currentRightHandWeapon->attack(targetPos);
+        currentRightHandWeapon->attack(targetPos, mostRecentDirection);
         return;
     }
 
     // When the player shoots
-    currentLeftHandWeapon->attack(targetPos);
+    currentLeftHandWeapon->attack(targetPos, mostRecentDirection);
 }
 void Player::animate(float delta)
 {

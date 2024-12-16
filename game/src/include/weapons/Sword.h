@@ -9,7 +9,7 @@ class Sword : public Weapon
 {
 public:
     Sword(CollisionManager& cm, Player* player);
-    void attack(Vector2f targetPos) override;
+    void attack(Vector2f const targetPos, Vector2f const direction) override;
 
 private:
     void setup() override;

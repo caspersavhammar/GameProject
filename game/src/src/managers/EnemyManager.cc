@@ -48,13 +48,14 @@ Vector2f EnemyManager::RandomSpawnPoint()
 
 void EnemyManager::BenchEnemy(Enemy* deadEnemy)
 {
-    deadEnemy->activeInTheField = false;
+    // deadEnemy->activeInTheField = false;
+    cout << "Enemy Died, removing from the field" << endl;
 }
 
 void EnemyManager::tick(float delta)
 {
     // When countdown reaches zero and there are still enemies to spawn
-    if (countDown <= 0 && activeEnemies <= maximumAllowedEnemies)
+    if (countDown <= 0 && activeEnemies.size() <= maximumAllowedEnemies)
     {
         countDown = timeBetweenSpawn;
 
@@ -75,7 +76,14 @@ void EnemyManager::tick(float delta)
         for (int i{}; i < numberOfEnemiesToSpawn; ++i)
         {
             SpawnNewEnemy();
-            ++activeEnemies;
+        }
+
+        for (Enemy* i : activeEnemies)
+        {
+            if (i->activeInTheField)
+            {
+                BenchEnemy(i);
+            }
         }
     }
 

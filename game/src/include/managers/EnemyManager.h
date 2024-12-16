@@ -21,10 +21,10 @@ public:
 
 private:
     // Variables
-    const Player* player; // Reference to the playerManager from which we can the player's position
+    const Player* player;           // Reference to the playerManager from which we can the player's position
+    vector<Enemy*> activeEnemies{}; // All Enemies that are active in the field
 
     // Variables related to the countdown
-    int activeEnemies{};          // How many enemies are currently active in the field
     int maximumAllowedEnemies{};  // How many enemies CAN be active in the field
     float countDown{};            // Count-down timer
     int numberOfEnemiesToSpawn{}; // How many enemies should be spawned at a time

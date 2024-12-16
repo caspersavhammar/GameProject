@@ -8,7 +8,8 @@ class Weapon
 {
 public:
     Weapon(CollisionManager& cm, Player* player, float cooldown);
-    virtual void attack(Vector2f targetPos) = 0;
+    // virtual void attack(Vector2f targetPos) = 0;
+    virtual void attack(Vector2f const targetPos, Vector2f const rotation) = 0;
 
 protected:
     virtual void setup() {};

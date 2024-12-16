@@ -11,12 +11,18 @@ MeleeEnemy::MeleeEnemy() : Enemy()
 
 void MeleeEnemy::onAttacked(int const damage)
 {
-    currentHP -= damage;
-    // cout << "Enemy attacked! Current HP = " << currentHP << endl;
+    if (immortal)
+    {
+        return;
+    }
 
+    currentHP -= damage;
+
+    // Enemy death
     if (currentHP <= 0)
     {
         activeInTheField = false;
+        currentHP = maxHP;
         return;
     }
 

@@ -43,6 +43,7 @@ void StateManager::handeStateChange(States const result)
 {
     if (result == states.top()->getState())
         return;
+
     GameState* gameState{};
     switch (result)
     {

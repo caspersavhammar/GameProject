@@ -135,11 +135,14 @@ void Player::dash()
 
 void Player::attack(bool rightHand, Vector2f targetPos)
 {
+    // When the player uses melee
     if (rightHand)
     {
         currentRightHandWeapon->attack(targetPos);
         return;
     }
+
+    // When the player shoots
     currentLeftHandWeapon->attack(targetPos);
 }
 void Player::animate(float delta)

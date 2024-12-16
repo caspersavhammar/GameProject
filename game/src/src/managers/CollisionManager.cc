@@ -1,7 +1,4 @@
 #include "managers/CollisionManager.h"
-#include "entities/Entity.h"
-#include <algorithm>
-#include <ostream>
 
 CollisionManager* CollisionManager::instance;
 
@@ -73,6 +70,7 @@ void CollisionManager::removeCollider(Collider* entity)
         instance->graveyard.push_back(entity);
     }
 }
+
 void CollisionManager::addCollider(Collider* collider)
 {
     instance->colliders.push_back(collider);

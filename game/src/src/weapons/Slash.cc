@@ -1,7 +1,12 @@
 #include "weapons/Slash.h"
 
 Slash::Slash(Vector2f startPos, Vector2f targetPos, Entity* owner) :
-    Attack(startPos, targetPos, float{0.05}, float{200}, 15, owner)
+    Attack(startPos, // startPos
+        targetPos,   // targetPos
+        0.05f,       // ttl
+        200.f,       // speed
+        15,          // damage
+        owner)       // owner
 {
     setPosition(startPos);
     setTexture(TextureManager::getInstance().getTexture("assets/garf.png"));
@@ -13,7 +18,7 @@ Slash::Slash(Vector2f startPos, Vector2f targetPos, Entity* owner) :
     setScale(0.1, 0.1);
 }
 
-void Slash::tick(float delta) {}
+// void Slash::tick(float delta) {}
 
 void Slash::on_collision(Collider const& other)
 {

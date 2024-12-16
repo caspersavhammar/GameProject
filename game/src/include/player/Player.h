@@ -78,7 +78,7 @@ private:
 
     Animation animation;
 
-    Vector2f direction{0.0f, 0.0f};
+    Vector2f direction{0.f, 0.f};
     Vector2f mostRecentDirection{0.f, 0.f}; // Separate Vector2f for getting the most recent movement-drection, because
                                             // direction is set to 0.f 0.f att the end of every frame.
     float speed{500.0f};

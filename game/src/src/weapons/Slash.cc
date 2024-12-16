@@ -1,6 +1,7 @@
 #include "weapons/Slash.h"
+#include "Common.h"
 
-Slash::Slash(Vector2f startPos, Vector2f targetPos, Entity* owner) :
+Slash::Slash(Vector2f const startPos, Vector2f const targetPos, Vector2f const _rotation, Entity* const owner) :
     Attack(startPos, // startPos
         targetPos,   // targetPos
         0.05f,       // ttl
@@ -11,7 +12,7 @@ Slash::Slash(Vector2f startPos, Vector2f targetPos, Entity* owner) :
     setPosition(startPos);
     setTexture(TextureManager::getInstance().getTexture("assets/garf.png"));
 
-    rotate(std::atan2(direction.y, direction.x) * (180 / 3.14159265358979) + 90);
+    sf::Transformable::setRotation(std::atan2(_rotation.y, _rotation.x) * (180.0f / 3.14159265f) + 90);
     move(direction * float{50});
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
 

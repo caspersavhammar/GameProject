@@ -9,5 +9,5 @@ class Bow : public Weapon
 {
 public:
     Bow(CollisionManager& cm, Player* player);
-    void attack(Vector2f targetPos) override;
+    void attack(Vector2f const targetPos, Vector2f const direction) override;
 };

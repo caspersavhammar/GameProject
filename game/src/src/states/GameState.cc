@@ -2,7 +2,7 @@
 #include "managers/CollisionManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
-    State(window, States::GamePlay), world{level}, player{&world}, enemyManager{&player}
+    State(window, States::GamePlay), world{level}, player{&world}, enemyManager{&player, &gameView}
 {
     CollisionManager::getInstance().addCollider(&player);
     initUI();
@@ -21,6 +21,9 @@ States GameState::tick(float delta)
         paused = false;
         return States::Pause;
     }
+
+    if (player.getIsDead())
+        return States::GameOver;
 
     updateGame(delta);
     updateUI(delta);
@@ -154,7 +157,7 @@ void GameState::drawEntities() const
         window->draw(*e);
     }
 
-    for (auto const& enemy : enemyManager.cachedEnemies)
+    for (auto const& enemy : enemyManager.getActiveEnemies())
     {
         if (enemy->activeInTheField)
         {

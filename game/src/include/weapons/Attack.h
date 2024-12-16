@@ -6,10 +6,11 @@
 class Attack : public Collider
 {
 public:
-    ~Attack();
+    // Constructors
+    virtual ~Attack();
     Attack(Vector2f startPos, Vector2f targetPos, float ttl, float speed, int damage, Entity* owner);
-    virtual void tick(float delta) override;
 
+    virtual void tick(float delta) override;
     virtual void on_collision(Collider const& other) = 0;
 
     int damage{};

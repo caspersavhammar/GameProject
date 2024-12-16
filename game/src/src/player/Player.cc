@@ -54,6 +54,7 @@ void Player::tick(float delta)
         setTextureRect(animation.imgIndex);
 
         move(delta);
+
         // Reset direction at the end of every frame so that the player doesn't keep moving in eternity.
         direction = Vector2f{};
     }
@@ -61,6 +62,7 @@ void Player::tick(float delta)
 
 void Player::setDirection(Vector2f const& newDirection)
 {
+    mostRecentDirection = newDirection;
     direction = newDirection;
 }
 
@@ -138,11 +140,14 @@ void Player::dash()
 
 void Player::attack(bool rightHand, Vector2f targetPos)
 {
+    // When the player uses melee
     if (rightHand)
     {
         currentRightHandWeapon->attack(targetPos);
         return;
     }
+
+    // When the player shoots
     currentLeftHandWeapon->attack(targetPos);
 }
 void Player::animate(float delta)

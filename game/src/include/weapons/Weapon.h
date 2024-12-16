@@ -1,4 +1,5 @@
 #pragma once
+
 class Player;
 #include "managers/CollisionManager.h"
 #include <chrono>

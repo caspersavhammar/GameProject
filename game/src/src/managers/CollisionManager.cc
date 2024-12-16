@@ -70,6 +70,7 @@ void CollisionManager::removeCollider(Collider* entity)
         instance->graveyard.push_back(entity);
     }
 }
+
 void CollisionManager::addCollider(Collider* collider)
 {
     instance->colliders.push_back(collider);

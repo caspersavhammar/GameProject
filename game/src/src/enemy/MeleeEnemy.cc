@@ -5,8 +5,22 @@ MeleeEnemy::MeleeEnemy() : Enemy()
     setTexture(TextureManager::getInstance().getTexture("assets/meleeEnemy.png"));
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
-    maxHP = 20;
+    maxHP = 80;
     currentHP = 20;
+}
+
+void MeleeEnemy::onAttacked(int const damage)
+{
+    currentHP -= damage;
+    // cout << "Enemy attacked! Current HP = " << currentHP << endl;
+
+    if (currentHP <= 0)
+    {
+        activeInTheField = false;
+        return;
+    }
+
+    immortal = true;
 }
 
 void MeleeEnemy::on_collision(Collider const& other)
@@ -17,39 +31,6 @@ void MeleeEnemy::on_collision(Collider const& other)
     {
         onAttacked(attack->damage);
     }
-}
-
-void MeleeEnemy::onAttacked(int const damage)
-{
-    currentHP -= damage;
-    // cout << "Enemy attacked! Current HP = " << currentHP << endl;
-}
-
-void MeleeEnemy::bounceBack(float const delta)
-{
-    if (direction.x == 0 && direction.y == 0)
-    {
-        return;
-    }
-
-    float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
-
-    Vector2f normalized(0, 0);
-
-    if (length != 0)
-    {
-        normalized.x = direction.x / length;
-        normalized.y = direction.y / length;
-    }
-
-    // Reverse// Reverse the direction by negating the normalized vector
-    normalized.x = -normalized.x;
-    normalized.y = -normalized.y;
-
-    immortal = true;
-    immortalTime = 0.f;
-    bounceStart = getPosition();
-    destination = Vector2f{getPosition().x + (normalized.x * 150), getPosition().y + (normalized.y * 150)};
 }
 
 void MeleeEnemy::tick(float delta, Vector2f const& playerPos)
@@ -102,4 +83,31 @@ void MeleeEnemy::move(float delta, Vector2f const& playerPos)
     }
 
     countDown -= delta;
+}
+
+void MeleeEnemy::bounceBack(float const delta)
+{
+    if (direction.x == 0 && direction.y == 0)
+    {
+        return;
+    }
+
+    float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
+
+    Vector2f normalized(0, 0);
+
+    if (length != 0)
+    {
+        normalized.x = direction.x / length;
+        normalized.y = direction.y / length;
+    }
+
+    // Reverse// Reverse the direction by negating the normalized vector
+    normalized.x = -normalized.x;
+    normalized.y = -normalized.y;
+
+    immortal = true;
+    immortalTime = 0.f;
+    bounceStart = getPosition();
+    destination = Vector2f{getPosition().x + (normalized.x * 150), getPosition().y + (normalized.y * 150)};
 }

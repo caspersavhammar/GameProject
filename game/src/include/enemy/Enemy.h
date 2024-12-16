@@ -1,6 +1,7 @@
 #pragma once
 #include "entities/Collider.h"
 #include "player/Player.h"
+#include "weapons/Attack.h"
 
 class Enemy : public Collider
 {
@@ -11,12 +12,18 @@ public:
         immortalTime{immortalDuration}
     {
     }
+
     virtual ~Enemy() = default;
 
+    // Not used right now
     void tick(float delta) override {};
+
+    // Functions
     virtual void tick(float delta, Vector2f const& playerPos) = 0;
     virtual void move(float delta, Vector2f const& playerPos) = 0;
     virtual void onAttacked(int const damage) = 0;
+
+    // Variables
     bool activeInTheField;
 
 protected:
@@ -29,7 +36,7 @@ protected:
     float updateFrequency;
     float countDown;
 
-    // Taking damage:
+    // Variables used for taking damage:
     bool immortal; // After taking damage, the enemy is immortal for a short while.
     float immortalDuration;
     Vector2f bounceStart;

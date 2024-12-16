@@ -1,9 +1,9 @@
 #include "weapons/Attack.h"
 
-Attack::Attack(Vector2f startPos, Vector2f targetPos, float ttl, float speed, int damage, Entity* owner) :
-    ttl{ttl}, damage{damage}, speed{speed}, targetPos{targetPos}, owner{owner}
+Attack::Attack(Vector2f _startPos, Vector2f _targetPos, float _ttl, float _speed, int _damage, Entity* _owner) :
+    ttl{_ttl}, damage{_damage}, speed{_speed}, targetPos{_targetPos}, owner{_owner}
 {
-    direction = targetPos - startPos;
+    direction = targetPos - _startPos;
     float length{std::sqrt(direction.x * direction.x + direction.y * direction.y)};
 
     if (length != 0)

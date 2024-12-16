@@ -24,8 +24,8 @@ int Game::run(DisplayMode mode) const
         return 1;
     }
 
-    // Enable vsync
-    window->setVerticalSyncEnabled(true);
+    // Disable vsync
+    window->setVerticalSyncEnabled(false);
 
     // Create a view with correct aspect ration in the middle of the screen
     View view;

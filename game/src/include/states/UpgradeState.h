@@ -35,10 +35,7 @@ public:
 
 private:
     /** @brief Initialize upgrade menu resources and UI elements. */
-    void begin() override;
-
-    /** @brief Cleanup upgrade menu resources. */
-    void end() override;
+    void initUI() override;
 
     Font titleFont;
     Font textFont;

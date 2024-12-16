@@ -96,7 +96,7 @@ void InputManager::handleKeyboardInput()
 void InputManager::handleMouseInput(RenderWindow* window)
 {
     Vector2i windowMousePos = Mouse::getPosition(*window);
-    mousePos = window->mapPixelToCoords(windowMousePos);
+    mousePos = window->mapPixelToCoords(windowMousePos, window->getView());
 
     if (Mouse::isButtonPressed(Mouse::Left) && window->hasFocus())
     {

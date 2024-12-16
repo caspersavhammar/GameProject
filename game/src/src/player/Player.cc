@@ -1,9 +1,8 @@
 #include "player/Player.h"
-#include "ease.h"
-#include "managers/CollisionManager.h"
-#include "managers/TextureManager.h"
-#include "weapons/Bow.h"
-#include "weapons/Sword.h"
+#include "enemy/Enemy.h"
+#include "enemy/MeleeEnemy.h"
+#include <SFML/System/Clock.hpp>
+#include <SFML/System/Time.hpp>
 
 Player::Player(World* world) :
     Collider(), world{world},
@@ -14,10 +13,9 @@ Player::Player(World* world) :
     currentHP = 100;
     setTexture(TextureManager::getInstance().getTexture("assets/sprites/Player.png"));
     setTextureRect(animation.imgIndex);
-    setPosition(Vector2f{WIDTH / 2, HEIGHT / 2});
-    setScale(TILE / getLocalBounds().width * 4, TILE / getLocalBounds().height * 4);
+    setPosition(world->getSpawnPoint());
+    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height * 1.5);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
-
     CollisionManager cm = CollisionManager::getInstance();
 
     currentRightHandWeapon = new Sword(cm, this);
@@ -29,6 +27,10 @@ Player::~Player() {}
 
 void Player::tick(float delta)
 {
+    if (currentHP <= 0)
+    {
+        // die();
+    }
     if (dashing)
     {
         dashTime += delta;
@@ -52,15 +54,15 @@ void Player::tick(float delta)
         setTextureRect(animation.imgIndex);
 
         move(delta);
+
         // Reset direction at the end of every frame so that the player doesn't keep moving in eternity.
         direction = Vector2f{};
     }
 }
 
-void Player::on_collision(Collider const& other) {}
-
 void Player::setDirection(Vector2f const& newDirection)
 {
+    mostRecentDirection = newDirection;
     direction = newDirection;
 }
 
@@ -138,11 +140,14 @@ void Player::dash()
 
 void Player::attack(bool rightHand, Vector2f targetPos)
 {
+    // When the player uses melee
     if (rightHand)
     {
         currentRightHandWeapon->attack(targetPos);
         return;
     }
+
+    // When the player shoots
     currentLeftHandWeapon->attack(targetPos);
 }
 void Player::animate(float delta)
@@ -159,4 +164,28 @@ void Player::animate(float delta)
     // Left
     if (direction == Vector2f{-1, 0})
         animation.update(2, 2, delta);
+}
+
+void Player::on_collision(Collider const& other)
+{
+    if (dynamic_cast<const MeleeEnemy*>(&other) != nullptr)
+    {
+        if (canTakeDamage())
+            takeDamage(10);
+    }
+}
+
+bool Player::canTakeDamage()
+{
+    if (damageClock.getElapsedTime() > sf::milliseconds(1000))
+    {
+        damageClock.restart();
+        return true;
+    }
+    return false;
+}
+
+void Player::takeDamage(int amount)
+{
+    currentHP -= amount;
 }

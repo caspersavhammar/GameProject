@@ -1,7 +1,7 @@
 #pragma once
 #include <cmath>
 
-float easeOutExpo(float t, float start, float end, float duration)
+inline float easeOutExpo(float t, float start, float end, float duration)
 {
     if (t >= duration)
         return end;

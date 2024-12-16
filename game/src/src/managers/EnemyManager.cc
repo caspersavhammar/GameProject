@@ -1,9 +1,9 @@
-#include "../include/managers/EnemyManager.h"
-#include "managers/CollisionManager.h"
-#include <cstdlib>
-#include <ctime>
+#include "managers/EnemyManager.h"
 
-EnemyManager::EnemyManager(const Player* _player) : player(_player), countDown{2}, numberOfEnemiesToSpawn{1}
+EnemyManager::EnemyManager(const Player* _player) :
+    player(_player),          // player-referenser
+    countDown{2},             // How long between every enemy spawn
+    numberOfEnemiesToSpawn{1} // How many enemies do we spawn at the same time?
 {
     // Pre-allocate for 10 enemies.
     for (int i = 0; i < 10; ++i)

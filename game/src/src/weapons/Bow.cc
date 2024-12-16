@@ -1,9 +1,4 @@
 #include "weapons/Bow.h"
-#include "managers/CollisionManager.h"
-#include "player/Player.h"
-#include "weapons/Arrow.h"
-#include "weapons/Weapon.h"
-#include <chrono>
 
 Bow::Bow(CollisionManager& cm, Player* player) : Weapon(cm, player, 0.5) {}
 

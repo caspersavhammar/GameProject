@@ -16,7 +16,4 @@ public:
      *  @param y Y-coordinate for wall tile position.
      */
     Wall(float const x, float const y);
-
-private:
-    static Texture texture;
 };

@@ -1,11 +1,12 @@
 #pragma once
 #include "Common.h"
 
+#include "Functions.h"
 #include "entities/Animation.h"
 #include "entities/Collider.h"
-#include "entities/Entity.h"
-#include "managers/TextureManager.h"
-#include "weapons/Weapon.h"
+#include "managers/CollisionManager.h"
+#include "weapons/Bow.h"
+#include "weapons/Sword.h"
 #include "world/World.h"
 
 class Player : public Collider
@@ -49,11 +50,14 @@ public:
     /** @brief Get current movement direction.
      *  @returns Current direction vector.
      */
-    Vector2f getDirection() const { return direction; };
+    Vector2f getDirection() const { return mostRecentDirection; };
 
     /** @brief Dashes the player a short distance forward, requires that the player is moving
      */
     void dash();
+
+    int getHP() const { return currentHP; };
+    int getMaxHP() const { return maxHP; };
 
 private:
     /** @brief Check if player can move to new position.
@@ -70,11 +74,17 @@ private:
     /** @brief Animates player. */
     void animate(float delta);
 
+    bool canTakeDamage();
+    void takeDamage(int amount);
+    Clock damageClock;
+
     World* world;
 
     Animation animation;
 
-    Vector2f direction{0.0f, 0.0f};
+    Vector2f direction{0.f, 0.f};
+    Vector2f mostRecentDirection{0.f, 0.f}; // Separate Vector2f for getting the most recent movement-drection, because
+                                            // direction is set to 0.f 0.f att the end of every frame.
     float speed{500.0f};
     float maxSpeed{800.0f};
 

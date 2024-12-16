@@ -1,7 +1,6 @@
 #include "managers/CollisionManager.h"
 #include "enemy/Enemy.h"
 #include "entities/Entity.h"
-#include <algorithm>
 
 CollisionManager* CollisionManager::instance;
 
@@ -83,6 +82,7 @@ void CollisionManager::emptyColliders()
         removeCollider(e);
     cleanColliders();
 }
+
 void CollisionManager::addCollider(Collider* collider)
 {
     instance->colliders.push_back(collider);

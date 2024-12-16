@@ -24,12 +24,18 @@ Player::Player(World* world) :
 
 Player::~Player() {}
 
+void Player::die()
+{
+    isDead = true;
+}
+
 void Player::tick(float delta)
 {
     if (currentHP <= 0)
     {
-        // die();
+        die();
     }
+
     if (dashing)
     {
         dashTime += delta;
@@ -63,6 +69,33 @@ void Player::setDirection(Vector2f const& newDirection)
 {
     mostRecentDirection = newDirection;
     direction = newDirection;
+}
+
+// Triggered by GameState when dash-btn is pressed
+void Player::dash()
+{
+    if (direction.x == 0 && direction.y == 0)
+    {
+        return;
+    }
+
+    if (dashing == false)
+    {
+        float length = std::sqrt(getDirection().x * getDirection().x + getDirection().y * getDirection().y);
+
+        Vector2f normalized(0, 0);
+
+        if (length != 0)
+        {
+            normalized.x = getDirection().x / length;
+            normalized.y = getDirection().y / length;
+        }
+
+        dashing = true;
+        dashTime = 0.f;
+        dashStart = getPosition();
+        dashTarget = Vector2f{getPosition().x + (normalized.x * 250), getPosition().y + (normalized.y * 250)};
+    }
 }
 
 void Player::upgradeSpeed()
@@ -108,33 +141,6 @@ void Player::move(float delta)
 
     if (canMove(newPos))
         setPosition(newPos);
-}
-
-// Triggered by GameState when dash-btn is pressed
-void Player::dash()
-{
-    if (direction.x == 0 && direction.y == 0)
-    {
-        return;
-    }
-
-    if (dashing == false)
-    {
-        float length = std::sqrt(getDirection().x * getDirection().x + getDirection().y * getDirection().y);
-
-        Vector2f normalized(0, 0);
-
-        if (length != 0)
-        {
-            normalized.x = getDirection().x / length;
-            normalized.y = getDirection().y / length;
-        }
-
-        dashing = true;
-        dashTime = 0.f;
-        dashStart = getPosition();
-        dashTarget = Vector2f{getPosition().x + (normalized.x * 250), getPosition().y + (normalized.y * 250)};
-    }
 }
 
 void Player::attack(bool rightHand, Vector2f targetPos)

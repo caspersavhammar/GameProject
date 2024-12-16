@@ -9,6 +9,11 @@ GameState::GameState(RenderWindow* window, string const& level) :
     panToFollowPlayer(true);
 }
 
+GameState::~GameState()
+{
+    CollisionManager::getInstance().emptyColliders();
+}
+
 States GameState::tick(float delta)
 {
     if (paused)
@@ -16,6 +21,9 @@ States GameState::tick(float delta)
         paused = false;
         return States::Pause;
     }
+
+    if (player.getIsDead())
+        return States::GameOver;
 
     updateGame(delta);
     updateUI(delta);
@@ -149,7 +157,7 @@ void GameState::drawEntities() const
         window->draw(*e);
     }
 
-    for (auto const& enemy : enemyManager.cachedEnemies)
+    for (auto const& enemy : enemyManager.getActiveEnemies())
     {
         if (enemy->activeInTheField)
         {

@@ -3,7 +3,7 @@
 EnemyManager::EnemyManager(const Player* player, const View* gameView) : player{player}, gameView{gameView}
 {
     // Pre-allocate for 100 enemies.
-    for (int i = 0; i < 100; ++i)
+    for (int i{0}; i < 100; ++i)
     {
         cachedEnemies.push_back(new MeleeEnemy());
     }
@@ -22,23 +22,15 @@ EnemyManager::~EnemyManager()
     }
 }
 
-void EnemyManager::spawnEnemy()
+Vector2f EnemyManager::getMoveTarget() const
 {
-    CollisionManager cm{CollisionManager::getInstance()};
-    // TODO: Currently only creates one type of enemy.
-    for (Enemy* i : cachedEnemies)
-    {
-        if ((i->activeInTheField) == false)
-        {
-            cm.addCollider(i);
-            i->activeInTheField = true;
-            i->setPosition(randomSpawnPoint());
-            return;
-        }
-    }
+    Vector2f pos{player->getPosition()};
+    Vector2f dir{player->getDirection()};
+
+    return {pos.x + dir.x * 10, pos.y + dir.y * 10};
 }
 
-Vector2f EnemyManager::randomSpawnPoint()
+Vector2f EnemyManager::randomSpawnPoint() const
 {
     Vector2f spawnPoint{gameView->getCenter()};
     spawnPoint.x -= static_cast<float>(WIDTH / 2);
@@ -69,14 +61,44 @@ Vector2f EnemyManager::randomSpawnPoint()
     return spawnPoint;
 }
 
-void EnemyManager::benchEnemy(Enemy* deadEnemy)
+void EnemyManager::swapVector(vector<Enemy*>& from, vector<Enemy*>& to, Enemy* enemy)
 {
-    // deadEnemy->activeInTheField = false;
-    cout << "Enemy Died, removing from the field" << endl;
+    to.push_back(enemy);
+    from.erase(std::remove(from.begin(), from.end(), enemy), from.end());
+}
+
+void EnemyManager::spawnEnemy()
+{
+    CollisionManager cm{CollisionManager::getInstance()};
+
+    for (Enemy* i : cachedEnemies)
+    {
+        if (!i->activeInTheField)
+        {
+            swapVector(cachedEnemies, activeEnemies, i);
+            cm.addCollider(i);
+            i->activeInTheField = true;
+            i->setPosition(randomSpawnPoint());
+            return;
+        }
+    }
+}
+
+void EnemyManager::benchEnemy(Enemy* enemy)
+{
+    CollisionManager cm{CollisionManager::getInstance()};
+    cm.removeCollider(enemy);
+    swapVector(activeEnemies, cachedEnemies, enemy);
 }
 
 void EnemyManager::tick(float delta)
 {
+    for (Enemy* i : activeEnemies)
+    {
+        if (!i->activeInTheField)
+            benchEnemy(i);
+    }
+
     // When countdown reaches zero and there are still enemies to spawn
     if (countDown <= 0 && activeEnemies.size() <= maximumAllowedEnemies)
     {
@@ -92,6 +114,7 @@ void EnemyManager::tick(float delta)
             // If timeBetweenSpawns is too short, increase the wait-time and increase the number of enemies that are
             // spawned every time.
             ++numberOfEnemiesToSpawn;
+            // cout << "Inc no. enemy to spawn: " << numberOfEnemiesToSpawn << endl;
             timeBetweenSpawn = numberOfEnemiesToSpawn + 2;
         }
 
@@ -99,27 +122,17 @@ void EnemyManager::tick(float delta)
         for (int i{}; i < numberOfEnemiesToSpawn; ++i)
         {
             spawnEnemy();
-        }
-
-        for (Enemy* i : activeEnemies)
-        {
-            if (i->activeInTheField)
-            {
-                benchEnemy(i);
-            }
+            // cout << "Spawning new enemy, total count: " << activeEnemies.size() << endl;
         }
     }
 
     countDown -= delta;
 
-    Vector2f playerPosAndDir(player->getPosition().x + (player->getDirection().x * 10),
-        player->getPosition().y + player->getDirection().y * 10);
-
-    for (Enemy* enemy : cachedEnemies)
+    for (Enemy* enemy : activeEnemies)
     {
         if (enemy->activeInTheField)
         {
-            enemy->tick(delta, playerPosAndDir);
+            enemy->tick(delta, getMoveTarget());
         }
     }
 }

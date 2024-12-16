@@ -22,7 +22,7 @@ public:
     GameState(RenderWindow* window, string const& level);
 
     /** @brief Destructor. */
-    ~GameState() override = default;
+    ~GameState() override;
 
     /** @brief Update game logic including player, enemies and world.
      *  @param delta Time since last update in seconds.

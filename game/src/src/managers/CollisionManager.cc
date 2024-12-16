@@ -1,4 +1,7 @@
 #include "managers/CollisionManager.h"
+#include "enemy/Enemy.h"
+#include "entities/Entity.h"
+#include "weapons/Attack.h"
 
 CollisionManager* CollisionManager::instance;
 
@@ -58,7 +61,10 @@ void CollisionManager::cleanColliders()
     for (Collider* e : graveyard)
     {
         instance->colliders.erase(std::remove(instance->colliders.begin(), instance->colliders.end(), e));
-        delete e;
+
+        // only delete unnamed attacks
+        if (dynamic_cast<Attack*>(e) != nullptr)
+            delete e;
     }
 
     instance->graveyard.erase(instance->graveyard.begin(), instance->graveyard.end());
@@ -66,9 +72,14 @@ void CollisionManager::cleanColliders()
 
 void CollisionManager::removeCollider(Collider* entity)
 {
-    {
-        instance->graveyard.push_back(entity);
-    }
+    instance->graveyard.push_back(entity);
+}
+
+void CollisionManager::emptyColliders()
+{
+    for (Collider* e : colliders)
+        removeCollider(e);
+    cleanColliders();
 }
 
 void CollisionManager::addCollider(Collider* collider)

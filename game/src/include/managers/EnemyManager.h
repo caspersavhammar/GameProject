@@ -8,22 +8,18 @@
 class EnemyManager
 {
 public:
-    // Constructor
     EnemyManager(const Player* player, const View* gameView);
-
-    // Destructor
     ~EnemyManager();
 
     void tick(float delta);
-
-    vector<Enemy*>
-        cachedEnemies; // Pool containing a lot of enemies, so the memory doesn't need to be allocated every time.
+    vector<Enemy*> getActiveEnemies() const { return activeEnemies; };
 
 private:
     // Variables
-    const Player* player;           // Reference to the playerManager from which we can the player's position
-    vector<Enemy*> activeEnemies{}; // All Enemies that are active in the field
+    const Player* player;
     const View* gameView;
+    vector<Enemy*> activeEnemies{}; // All Enemies that are active in the field
+    vector<Enemy*> cachedEnemies{}; // All Enemies that are inactive and can be activated.
 
     // Variables related to the countdown
     int maximumAllowedEnemies{};  // How many enemies CAN be active in the field
@@ -32,8 +28,9 @@ private:
     float timeBetweenSpawn{};     // Which time should the count-down be reset to.
 
     // Functions
-    Vector2f updatePlayerPos();    // Update the point towards which all enemies move at intervals
+    Vector2f getMoveTarget() const;    // Update the point towards which all enemies move at intervals
+    Vector2f randomSpawnPoint() const; // Decide where the enemy should be spawned at.
+    void swapVector(vector<Enemy*>& from, vector<Enemy*>& to, Enemy* enemy);
     void spawnEnemy();             // Retrieve enemy from allBenchedEnemies
     void benchEnemy(Enemy* enemy); // Put an enemy back in the inactive stack
-    Vector2f randomSpawnPoint();   // Decide where the enemy should be spawned at.
 };

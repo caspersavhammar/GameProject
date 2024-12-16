@@ -1,12 +1,9 @@
 #include "managers/EnemyManager.h"
 
-EnemyManager::EnemyManager(const Player* _player) :
-    player(_player),          // player-referenser
-    countDown{2},             // How long between every enemy spawn
-    numberOfEnemiesToSpawn{1} // How many enemies do we spawn at the same time?
+EnemyManager::EnemyManager(const Player* player, const View* gameView) : player{player}, gameView{gameView}
 {
-    // Pre-allocate for 10 enemies.
-    for (int i = 0; i < 10; ++i)
+    // Pre-allocate for 100 enemies.
+    for (int i = 0; i < 100; ++i)
     {
         cachedEnemies.push_back(new MeleeEnemy());
     }
@@ -25,7 +22,7 @@ EnemyManager::~EnemyManager()
     }
 }
 
-void EnemyManager::SpawnNewEnemy()
+void EnemyManager::spawnEnemy()
 {
     CollisionManager cm{CollisionManager::getInstance()};
     // TODO: Currently only creates one type of enemy.
@@ -35,18 +32,44 @@ void EnemyManager::SpawnNewEnemy()
         {
             cm.addCollider(i);
             i->activeInTheField = true;
-            i->setPosition(RandomSpawnPoint());
+            i->setPosition(randomSpawnPoint());
             return;
         }
     }
 }
 
-Vector2f EnemyManager::RandomSpawnPoint()
+Vector2f EnemyManager::randomSpawnPoint()
 {
-    return spawnPositions[rand() % spawnPositions.size()];
+    Vector2f spawnPoint{gameView->getCenter()};
+    spawnPoint.x -= static_cast<float>(WIDTH / 2);
+    spawnPoint.y -= static_cast<float>(HEIGHT / 2);
+
+    int side{rand() % 4};
+    int w{rand() % WIDTH};
+    int h{rand() % HEIGHT};
+
+    switch (side)
+    {
+    case 0:
+        spawnPoint.x += w;
+        break;
+    case 1:
+        spawnPoint.x += w;
+        spawnPoint.y += HEIGHT;
+        break;
+    case 2:
+        spawnPoint.y += h;
+        break;
+    case 3:
+        spawnPoint.x += WIDTH;
+        spawnPoint.y += h;
+        break;
+    }
+
+    return spawnPoint;
 }
 
-void EnemyManager::BenchEnemy(Enemy* deadEnemy)
+void EnemyManager::benchEnemy(Enemy* deadEnemy)
 {
     deadEnemy->activeInTheField = false;
 }
@@ -74,7 +97,7 @@ void EnemyManager::tick(float delta)
         // Spawn new enemy
         for (int i{}; i < numberOfEnemiesToSpawn; ++i)
         {
-            SpawnNewEnemy();
+            spawnEnemy();
             ++activeEnemies;
         }
     }

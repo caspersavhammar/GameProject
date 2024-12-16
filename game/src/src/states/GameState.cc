@@ -17,16 +17,8 @@ States GameState::tick(float delta)
         return States::Pause;
     }
 
-    if (update)
-    {
-        update = false;
-        return States::Upgrade;
-    }
-
     updateGame(delta);
     updateUI(delta);
-
-    CollisionManager::getInstance().update(delta);
 
     window->setView(gameView);
 
@@ -76,7 +68,6 @@ void GameState::handleInput(const InputEvent& event)
     case InputEvent::Dash:
         player.dash();
         break;
-        update = true;
     }
 }
 

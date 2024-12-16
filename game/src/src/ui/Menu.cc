@@ -106,4 +106,3 @@ template <typename T> void Menu<T>::layoutItems(Vector2f startPos, float spacing
 
 template class Menu<States>;
 template class Menu<string>;
-template class Menu<UpgradeType>;

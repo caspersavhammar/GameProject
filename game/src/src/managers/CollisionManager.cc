@@ -74,9 +74,14 @@ void CollisionManager::cleanColliders()
 
 void CollisionManager::removeCollider(Collider* entity)
 {
-    {
-        instance->graveyard.push_back(entity);
-    }
+    instance->graveyard.push_back(entity);
+}
+
+void CollisionManager::emptyColliders()
+{
+    for (Collider* e : colliders)
+        removeCollider(e);
+    cleanColliders();
 }
 void CollisionManager::addCollider(Collider* collider)
 {

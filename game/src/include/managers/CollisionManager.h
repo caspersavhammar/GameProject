@@ -11,6 +11,7 @@ public:
     void addCollider(Collider*);
     void removeCollider(Collider*);
     vector<Collider*>& getEntities();
+    void emptyColliders();
 
 private:
     CollisionManager() = default;

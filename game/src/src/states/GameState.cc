@@ -157,7 +157,7 @@ void GameState::drawEntities() const
         window->draw(*e);
     }
 
-    for (auto const& enemy : enemyManager.cachedEnemies)
+    for (auto const& enemy : enemyManager.getActiveEnemies())
     {
         if (enemy->activeInTheField)
         {

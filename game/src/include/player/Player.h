@@ -25,6 +25,14 @@ public:
     /** @brief Destructor. */
     ~Player();
 
+    /** @brief Switches to gameOverState. */
+    void die();
+
+    /** @brief Get if player is dead.
+     *  @returns isDead bool.
+     */
+    bool getIsDead() const { return isDead; };
+
     /** @brief Update player state.
      *  @param delta Time since last update in seconds.
      */
@@ -76,6 +84,7 @@ private:
 
     bool canTakeDamage();
     void takeDamage(int amount);
+    bool isDead{};
     Clock damageClock;
 
     World* world;

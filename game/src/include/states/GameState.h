@@ -61,6 +61,9 @@ private:
     /** @brief Move the gameView to follow player on the map. */
     void panToFollowPlayer(bool instant = false);
 
+    // TMP
+    bool update{};
+
     View gameView;
     View guiView;
 

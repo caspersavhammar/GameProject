@@ -142,12 +142,14 @@ void Player::attack(bool rightHand, Vector2f targetPos)
     // When the player uses melee
     if (rightHand)
     {
-        currentRightHandWeapon->attack(targetPos, mostRecentDirection);
+        currentRightHandWeapon->attack(
+            targetPos, std::atan2(mostRecentDirection.y, mostRecentDirection.x) * (180.0f / 3.14159265f) + 90);
         return;
     }
 
     // When the player shoots
-    currentLeftHandWeapon->attack(targetPos, mostRecentDirection);
+    currentLeftHandWeapon->attack(
+        targetPos, std::atan2(mostRecentDirection.y, mostRecentDirection.x) * (180.0f / 3.14159265f) + 90);
 }
 void Player::animate(float delta)
 {

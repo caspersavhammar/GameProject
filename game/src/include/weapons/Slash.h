@@ -7,7 +7,6 @@
 class Slash : public Attack
 {
 public:
-    Slash(Vector2f const startPos, Vector2f const targetPos, Vector2f const rotation, Entity* const player);
-    // void tick(float delta) override;
+    Slash(Vector2f const startPos, Vector2f const targetPos, float const rotation, Entity* const player);
     void on_collision(Collider const& other) override;
 };

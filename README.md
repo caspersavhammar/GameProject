@@ -41,6 +41,13 @@ Assets path are relative to game root directory, meaning `TDP005/game/`. Make su
 
 For cmake run using `./build/bin/game`, for normal Makefile run using `./bin/game.out`.
 
+The game can be run with the following flags:
+```
+--fullscreen
+--max
+--small
+```
+
 ## Controls
 
 - WASD or Arrow Keys: Move player
@@ -49,6 +56,14 @@ For cmake run using `./build/bin/game`, for normal Makefile run using `./bin/gam
 - Space: Attack
 
 Menus can be navigated using Arrow Keys + Enter or mouse.
+
+## Level editor
+
+All levels in the game can be found in the `levels/` folder.
+Currently only 7 levels is supported due to a limit in both Menu GUI and filename parsing.
+
+To add new or to change current levels, this tool is usefull for quicker editing of .level files.
+[https://notimetoplay.itch.io/ascii-mapper](https://notimetoplay.itch.io/ascii-mapper). See [World.cc](game/src/src/world/World.cc) for character map.
 
 ## Project structure
 

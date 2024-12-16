@@ -1,47 +1,42 @@
 #pragma once
 
-#include "Common.h"
+#include "Grass.h"
+#include "Hedge.h"
+#include "Tree.h"
+#include "Wall.h"
+#include <fstream>
+#include <iostream>
 
 /** @file World.h
- *  @brief Manages the game world's tile-based structure and layout.
+ *  @brief Handles loading and parsing of level files into game worlds.
  */
 
-/** @brief World class representing all game tiles. */
+/** @brief Load new levels from disk. */
 class World
 {
 public:
-    /** @brief Default constructor. */
-    World() = default;
+    World(string const& name);
 
-    /** @brief Constructor with world dimensions and tiles.
-     *  @param height Height of world in tiles.
-     *  @param width Width of world in tiles.
-     *  @param tiles Vector of tile positions and sprites.
-     */
-    World(int const height, int const width, vector<pair<Vector2i, Sprite>>& tiles);
+    int getHeight() const;
+    int getWidth() const;
+    Vector2f getWorldSize() const;
+    Vector2f getSpawnPoint() const;
 
-    /** @brief Get all world tiles.
-     *  @returns Vector of tile positions and sprites.
-     */
     vector<pair<Vector2i, Sprite>> getWorld() const;
 
-    /** @brief Get world height.
-     *  @returns Height in tiles.
-     */
-    int getHeight();
-
-    /** @brief Get world width.
-     *  @returns Width in tiles.
-     */
-    int getWidth();
-
-    /** @brief Get the world size as a Vector2f.
-     *  @returns The size as a float vector with width and height.
-     */
-    Vector2f getWorldSize();
-
 private:
-    int height;
-    int width;
-    vector<pair<Vector2i, Sprite>> tiles;
+    string name;
+    int height{};
+    int width{};
+    Vector2f spawnPoint{WIDTH / 2, HEIGHT / 2};
+
+    vector<vector<char>> data;
+    vector<pair<Vector2i, Sprite>> world{};
+
+    void load();
+    void parse();
+    void addTree(int x, int y, char type);
+    void addHedge(int x, int y);
+    int calcHedgeType(bool n, bool ne, bool e, bool se, bool s, bool sw, bool w, bool nw);
+    bool tileExists(Vector2i const& coord) const;
 };

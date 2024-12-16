@@ -26,6 +26,18 @@ public:
      */
     Texture const& getTexture(const std::string& path);
 
+    /** @brief Get part of texture from cache, loading it if needed.
+     *  @param path File path to texture resource.
+     *  @param col The column in sprite texture.
+     *  @param row The row in the sprite texture.
+     *  @param width The width of the textures.
+     *  @param height The height of the textures.
+     *  @returns Const reference to part of cached texture.
+     */
+    Texture const& getTexturePos(string const& path, int row, int col, int width = TILE, int height = TILE);
+
+    static pair<int, int> randomTilePos(int defaultChanse, vector<pair<int, int>> const& coords);
+
 private:
     /** @brief Private constructor for singleton pattern. */
     TextureManager() = default;

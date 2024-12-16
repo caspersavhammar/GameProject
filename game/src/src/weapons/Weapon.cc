@@ -1,6 +1,4 @@
 #include "weapons/Weapon.h"
-#include <chrono>
-#include <ctime>
 
 Weapon::Weapon(CollisionManager& cm, Player* player, float cooldown) :
 

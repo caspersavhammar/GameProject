@@ -1,8 +1,4 @@
-#include "../include/managers/EnemyManager.h"
-
-// Used to generate random
-#include <cstdlib>
-#include <ctime>
+#include "managers/EnemyManager.h"
 
 EnemyManager::EnemyManager(const Player* _player) : player(_player), countDown{2}, numberOfEnemiesToSpawn{1}
 {

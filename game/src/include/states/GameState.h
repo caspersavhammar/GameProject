@@ -4,7 +4,8 @@
 #include "managers/EnemyManager.h"
 #include "player/Player.h"
 #include "states/State.h"
-#include "world/LevelManager.h"
+#include "ui/ProgressBar.h"
+#include "world/World.h"
 
 /** @file GameState.h
  *  @brief Main gameplay state handling player, enemies, world and GUI elements.
@@ -48,12 +49,21 @@ public:
 private:
     /** @brief Initialize game resources, world and GUI elements. */
     void initUI() override;
+    void initViews();
+
+    void updateGame(float delta);
+    void updateUI(float delta);
+
+    void drawWorld() const;
+    void drawEntities() const;
+    void drawUI() const;
+
+    /** @brief Move the gameView to follow player on the map. */
+    void panToFollowPlayer(bool instant = false);
 
     View gameView;
     View guiView;
 
-    string const level;
-    LevelManager levelManager;
     World world;
     Player player;
     EnemyManager enemyManager;
@@ -62,13 +72,6 @@ private:
 
     // GUI
     Font textFont;
-
-    struct ProgressBar
-    {
-        RectangleShape background;
-        RectangleShape bar;
-        Text text;
-    };
 
     ProgressBar xpBar;
     ProgressBar hpBar;
@@ -80,34 +83,4 @@ private:
 
     Text fpsCounter;
     float fpsUpdateTimer{};
-
-    /** @brief Initialize a progress bar with given properties.
-     *  @param bar Progress bar to initialize.
-     *  @param pos Position of the bar.
-     *  @param size Size of the bar.
-     *  @param color Color of the bar.
-     */
-    void initBar(ProgressBar& bar, Vector2f const& pos, Vector2f const& size, Color const& color);
-
-    /** @brief Set text content for progress bar.
-     *  @param bar Progress bar to update.
-     *  @param text New text to display.
-     */
-    void setBarText(ProgressBar& bar, string const& text);
-
-    /** @brief Update progress bar values and display.
-     *  @param bar Progress bar to update.
-     *  @param prefix Text prefix for the bar.
-     *  @param current Current value.
-     *  @param max Maximum value.
-     */
-    void updateBar(ProgressBar& bar, string const& prefix, int current, int max);
-
-    /** @brief Render a progress bar.
-     *  @param bar Progress bar to draw.
-     */
-    void drawBar(ProgressBar const& bar) const;
-
-    /** @brief Move the gameView to follow player on the map. */
-    void panToFollowPlayer();
 };

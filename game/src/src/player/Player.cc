@@ -1,4 +1,8 @@
 #include "player/Player.h"
+#include "enemy/Enemy.h"
+#include "enemy/MeleeEnemy.h"
+#include <SFML/System/Clock.hpp>
+#include <SFML/System/Time.hpp>
 
 Player::Player(World* world) :
     Collider(), world{world},
@@ -9,10 +13,9 @@ Player::Player(World* world) :
     currentHP = 100;
     setTexture(TextureManager::getInstance().getTexture("assets/sprites/Player.png"));
     setTextureRect(animation.imgIndex);
-    setPosition(Vector2f{WIDTH / 2, HEIGHT / 2});
-    setScale(TILE / getLocalBounds().width * 4, TILE / getLocalBounds().height * 4);
+    setPosition(world->getSpawnPoint());
+    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height * 1.5);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
-
     CollisionManager cm = CollisionManager::getInstance();
 
     currentRightHandWeapon = new Sword(cm, this);
@@ -24,6 +27,10 @@ Player::~Player() {}
 
 void Player::tick(float delta)
 {
+    if (currentHP <= 0)
+    {
+        // die();
+    }
     if (dashing)
     {
         dashTime += delta;
@@ -52,8 +59,6 @@ void Player::tick(float delta)
         direction = Vector2f{};
     }
 }
-
-void Player::on_collision(Collider const& other) {}
 
 void Player::setDirection(Vector2f const& newDirection)
 {
@@ -159,4 +164,28 @@ void Player::animate(float delta)
     // Left
     if (direction == Vector2f{-1, 0})
         animation.update(2, 2, delta);
+}
+
+void Player::on_collision(Collider const& other)
+{
+    if (dynamic_cast<const MeleeEnemy*>(&other) != nullptr)
+    {
+        if (canTakeDamage())
+            takeDamage(10);
+    }
+}
+
+bool Player::canTakeDamage()
+{
+    if (damageClock.getElapsedTime() > sf::milliseconds(1000))
+    {
+        damageClock.restart();
+        return true;
+    }
+    return false;
+}
+
+void Player::takeDamage(int amount)
+{
+    currentHP -= amount;
 }

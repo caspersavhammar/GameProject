@@ -4,12 +4,9 @@
 #include "Functions.h"
 #include "entities/Animation.h"
 #include "entities/Collider.h"
-#include "entities/Entity.h"
 #include "managers/CollisionManager.h"
-#include "managers/TextureManager.h"
 #include "weapons/Bow.h"
 #include "weapons/Sword.h"
-#include "weapons/Weapon.h"
 #include "world/World.h"
 
 class Player : public Collider
@@ -59,6 +56,9 @@ public:
      */
     void dash();
 
+    int getHP() const { return currentHP; };
+    int getMaxHP() const { return maxHP; };
+
 private:
     /** @brief Check if player can move to new position.
      *  @param newPos Position to check.
@@ -73,6 +73,10 @@ private:
 
     /** @brief Animates player. */
     void animate(float delta);
+
+    bool canTakeDamage();
+    void takeDamage(int amount);
+    Clock damageClock;
 
     World* world;
 

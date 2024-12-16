@@ -1,5 +1,6 @@
 #pragma once
 
+#include "entities/Collider.h"
 #include "managers/TextureManager.h"
 #include "weapons/Attack.h"
 

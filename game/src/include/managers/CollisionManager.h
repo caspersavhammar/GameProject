@@ -3,8 +3,6 @@
 #include "Common.h"
 #include "entities/Collider.h"
 #include "entities/Entity.h"
-#include <algorithm>
-// #include <ostream>
 
 class CollisionManager
 {

@@ -47,9 +47,17 @@ void LevelState::initUI()
 {
     menu.setTitle("Select level", 128, Vector2f(64, 32));
 
+    vector<string> filenames;
+
     for (const auto& entry : std::filesystem::directory_iterator("levels/"))
     {
-        string filename{entry.path().filename().string()};
+        filenames.push_back(entry.path().filename().string());
+    }
+
+    std::sort(filenames.begin(), filenames.end());
+
+    for (const auto& filename : filenames)
+    {
         string levelNum(1, filename[0]);
         menu.addMenuItem("Level " + levelNum, filename);
     }

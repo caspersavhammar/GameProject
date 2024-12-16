@@ -1,5 +1,6 @@
 #pragma once
 #include "entities/Entity.h"
+#include "managers/TextureManager.h"
 
 class Collider : public Entity
 {

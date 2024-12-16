@@ -53,6 +53,6 @@ pair<int, int> TextureManager::randomTilePos(int defaultChanse, vector<pair<int,
     if (roll < defaultChanse)
         return coords[0];
 
-    int index{(rand() % (coords.size() - 1)) + 1};
+    int index{(rand() % (static_cast<int>(coords.size()) - 1)) + 1};
     return coords[index];
 }

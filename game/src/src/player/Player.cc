@@ -1,6 +1,6 @@
 #include "player/Player.h"
 #include "enemy/Enemy.h"
-#include "enemy/MeleeEnemy.h"
+// #include "enemy/MeleeEnemy.h"
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
 
@@ -148,8 +148,7 @@ void Player::attack(bool rightHand, Vector2f targetPos)
     }
 
     // When the player shoots
-    currentLeftHandWeapon->attack(
-        targetPos, std::atan2(mostRecentDirection.y, mostRecentDirection.x) * (180.0f / 3.14159265f) + 90);
+    currentLeftHandWeapon->attack(targetPos);
 }
 void Player::animate(float delta)
 {
@@ -169,7 +168,7 @@ void Player::animate(float delta)
 
 void Player::on_collision(Collider const& other)
 {
-    if (dynamic_cast<const MeleeEnemy*>(&other) != nullptr)
+    if (dynamic_cast<const Enemy*>(&other) != nullptr)
     {
         if (canTakeDamage())
             takeDamage(10);

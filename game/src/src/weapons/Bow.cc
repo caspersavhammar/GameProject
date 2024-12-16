@@ -2,7 +2,7 @@
 
 Bow::Bow(CollisionManager& cm, Player* player) : Weapon(cm, player, 0.5) {}
 
-void Bow::attack(Vector2f const targetPos, float const rotation)
+void Bow::attack(Vector2f const targetPos)
 {
     if (onCooldown())
         return;
@@ -11,3 +11,5 @@ void Bow::attack(Vector2f const targetPos, float const rotation)
     Arrow* arrow{new Arrow(player->getPosition(), targetPos, player, 200)};
     cm.addCollider(arrow);
 }
+
+void Bow::attack(Vector2f const targetPos, float const rotation) {}

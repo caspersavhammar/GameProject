@@ -19,15 +19,16 @@ public:
     void tick(float delta) override {};
 
     // Functions
-    virtual void tick(float delta, Vector2f const& playerPos) = 0;
-    virtual void move(float delta, Vector2f const& playerPos) = 0;
-    virtual void onAttacked(int const damage) = 0;
+    virtual void tick(float delta, Vector2f const& playerPos);
+    virtual void move(float delta, Vector2f const& playerPos);
+    virtual void on_collision(Collider const& other) override;
+    virtual void onAttacked(int const damage);
 
     // Variables
     bool activeInTheField;
 
 protected:
-    virtual void bounceBack(float delta) = 0;
+    virtual void bounceBack(float delta);
 
     float speed;
     float distance;

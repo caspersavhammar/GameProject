@@ -9,6 +9,11 @@ GameState::GameState(RenderWindow* window, string const& level) :
     panToFollowPlayer(true);
 }
 
+GameState::~GameState()
+{
+    CollisionManager::getInstance().emptyColliders();
+}
+
 States GameState::tick(float delta)
 {
     if (paused)

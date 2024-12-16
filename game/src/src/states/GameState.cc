@@ -22,6 +22,9 @@ States GameState::tick(float delta)
         return States::Pause;
     }
 
+    if (player.getIsDead())
+        return States::GameOver;
+
     updateGame(delta);
     updateUI(delta);
 

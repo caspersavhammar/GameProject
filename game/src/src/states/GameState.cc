@@ -149,7 +149,7 @@ void GameState::drawWorld() const
 
 void GameState::drawEntities() const
 {
-    for (Entity* e : CollisionManager::getInstance().getEntities())
+    for (Entity* e : CollisionManager::getInstance().getAttacks())
     {
         window->draw(*e);
     }

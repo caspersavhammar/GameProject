@@ -1,6 +1,5 @@
 #pragma once
 #include "Common.h"
-class Collider;
 
 /** @file Entity.h
  *  @brief Base class for all game entities with position and health attributes.

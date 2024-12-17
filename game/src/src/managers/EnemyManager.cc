@@ -36,9 +36,15 @@ Vector2f EnemyManager::randomSpawnPoint() const
     spawnPoint.x -= static_cast<float>(WIDTH / 2);
     spawnPoint.y -= static_cast<float>(HEIGHT / 2);
 
-    int side{rand() % 4};
-    int w{rand() % WIDTH};
-    int h{rand() % HEIGHT};
+    // pls fix this. Why is this happening?
+    int side{static_cast<int>(rand() % 4)};
+    int w{static_cast<int>(rand() % WIDTH)};
+    int h{static_cast<int>(rand() % HEIGHT)};
+
+    // I cant compile with this!
+    /*int side{rand() % 4};*/
+    /*int w{rand() % WIDTH};*/
+    /*int h{rand() % HEIGHT};*/
 
     switch (side)
     {

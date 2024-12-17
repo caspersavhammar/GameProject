@@ -1,4 +1,5 @@
 #include "world/World.h"
+#include "managers/CollisionManager.h"
 
 World::World(string const& name) : name{name}
 {
@@ -109,7 +110,9 @@ void World::addHedge(int x, int y)
     float xPos{static_cast<float>(x * TILE)};
     float yPos{static_cast<float>(y * TILE)};
 
-    world.emplace_back(coord, Hedge{xPos, yPos, calcHedgeType(n, ne, e, se, s, sw, w, nw)});
+    Hedge* foo = new Hedge{xPos, yPos, calcHedgeType(n, ne, e, se, s, sw, w, nw)};
+    CollisionManager::getInstance().addCollider(foo);
+    world.emplace_back(coord, *foo);
 }
 
 int World::calcHedgeType(bool n, bool ne, bool e, bool se, bool s, bool sw, bool w, bool nw)

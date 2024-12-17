@@ -3,7 +3,7 @@
 Arrow::Arrow(Vector2f startPos, Vector2f targetPos, Entity* owner, float speed) :
     Projectile(startPos, // startPos
         targetPos,       // targetPos
-        5.f,             // ttl
+        2.5f,            // ttl
         800.f,           // speed
         15,              // damage
         owner)           // owner

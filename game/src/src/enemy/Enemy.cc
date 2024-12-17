@@ -1,7 +1,7 @@
 #include "enemy/Enemy.h"
 
 Enemy::Enemy(const Player* player) :
-    speed{300.f}, updateFrequency{0.5f}, countDown{0}, immortal{false}, immortalDuration{.5f},
+    speed{300.f}, updateFrequency{0.5f}, countDown{0}, immortal{false}, immortalDuration{1.f},
     immortalTime{immortalDuration}
 {
     updateDestination(player->getPosition());
@@ -11,9 +11,14 @@ void Enemy::on_collision(Collider const& other)
 {
     const Attack* attack = dynamic_cast<const Attack*>(&other);
 
-    if (attack && !immortal)
+    if (attack)
     {
-        onAttacked(attack->damage);
+        const Player* player = dynamic_cast<const Player*>(attack->owner);
+
+        if (player && !immortal)
+        {
+            onAttacked(attack->damage);
+        }
     }
 }
 
@@ -46,19 +51,20 @@ void Enemy::onAttacked(int const damage)
     normalized.x = -normalized.x;
     normalized.y = -normalized.y;
 
-    cout << "Enemy hit by projectile when not immortal. Immortal is currently: " << immortal << endl;
+    // cout << "Enemy hit by projectile when not immortal. Immortal is currently: " << immortal << endl;
 
     immortal = true;
     immortalTime = 0.f;
-    bounceStart = getPosition();
     destination = Vector2f{getPosition().x + (normalized.x * 250), getPosition().y + (normalized.y * 250)};
+    // bounceStart = getPosition();
 
-    cout << "Immortal is now: " << immortal << endl;
+    // cout << "Immortal is now: " << immortal << endl;
 }
 
 void Enemy::tick(float delta, Vector2f const& playerPos)
 {
     // Update the targetPos at predetermined intervals, rather than every frame
+    countDown -= delta;
 
     if (immortal)
     {
@@ -71,10 +77,14 @@ void Enemy::tick(float delta, Vector2f const& playerPos)
             updateDestination(playerPos);
 
         if (distanceFromPlayer > distanceFromPlayerToAct)
+        {
             move(delta);
+        }
+        else
+        {
+            playerWithinReach(playerPos);
+        }
     }
-
-    countDown -= delta;
 }
 
 bool Enemy::canMove(Vector2f dest)
@@ -95,8 +105,10 @@ void Enemy::bounceBackTick(float delta)
     {
         immortalTime = immortalDuration;
         immortal = false;
+        return;
     }
 
+    immortalTime += delta;
     float easedX = easeOutExpo(immortalTime, getPosition().x, getPosition().x, immortalDuration);
     float easedY = easeOutExpo(immortalTime, getPosition().y, getPosition().y, immortalDuration);
     Vector2f easedPosition{easedX, easedY};
@@ -125,4 +137,9 @@ void Enemy::updateDestination(Vector2f newPos)
 
     // Reset the timer
     countDown = updateFrequency;
+}
+
+void Enemy::playerWithinReach(Vector2f const& playrPos)
+{
+    return;
 }

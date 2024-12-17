@@ -8,6 +8,8 @@ EnemyManager::EnemyManager(const Player* player, const View* gameView) : player{
         cachedEnemies.push_back(new MeleeEnemy(player));
     }
 
+    cachedEnemies.push_back(new ProjectileEnemy(player));
+
     // Seed the random generator
     srand(time(NULL));
 

@@ -9,11 +9,11 @@ class Enemy : public Collider
 {
 public:
     // Constructor
-    Enemy();
+    // Enemy();
     Enemy(const Player* player);
     virtual ~Enemy() = default;
 
-    /** @brief tick() inherited from Collider. Currently not in use, as Enemy requires a reference to the player.
+    /** @brief tick() inherited from Collider. CURRENTLY NOT IN USE, as Enemy requires a reference to the player.
      ** @param delta
      */
     void tick(float delta) override {};
@@ -50,7 +50,7 @@ protected:
 
     /** @brief What should the enemy do when player is within reach?
      */
-    virtual void playerWithinReach(const Player* player) = 0;
+    virtual void playerWithinReach(Vector2f const& playerPos) = 0;
 
     /* How fast should the enemy be.
      */

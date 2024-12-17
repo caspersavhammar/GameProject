@@ -9,5 +9,5 @@ public:
     MeleeEnemy(const Player* player);
 
 private:
-    void playerWithinReach(const Player* player) override;
+    void playerWithinReach(Vector2f const& playerPos) override;
 };

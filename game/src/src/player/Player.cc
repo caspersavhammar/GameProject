@@ -187,7 +187,7 @@ void Player::animate(float delta)
         animation.update(2, 4, delta);
 }
 
-void Player::on_collision(Collider const& other)
+void Player::onCollision(Collider const& other)
 {
     if (canTakeDamage())
     {

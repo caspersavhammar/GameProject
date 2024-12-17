@@ -7,7 +7,7 @@ Enemy::Enemy(const Player* player) :
     updateDestination(player->getPosition());
 }
 
-void Enemy::on_collision(Collider const& other)
+void Enemy::onCollision(Collider const& other)
 {
     const Attack* attack = dynamic_cast<const Attack*>(&other);
 

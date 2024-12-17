@@ -20,7 +20,7 @@ public:
     virtual void tick(float delta) override { (void)delta; };
 
     // Functions
-    virtual void on_collision(Collider const& other) override;
+    virtual void onCollision(Collider const& other) override;
 
     /** @brief a custom tick that includes a reference to the player */
     void tick(float const delta, Vector2f const& playerPos);

@@ -41,7 +41,7 @@ public:
     /** @brief Handle collision with other entities.
      *  @param other Entity the player collided with.
      */
-    void on_collision(Collider const& other);
+    void onCollision(Collider const& other);
 
     /** @brief Set player movement direction.
      *  @param direction New movement direction vector.

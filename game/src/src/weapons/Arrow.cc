@@ -23,7 +23,7 @@ Arrow::Arrow(Vector2f startPos, Vector2f targetPos, Entity* owner, float speed) 
     setScale(scaleX, scaleY);
 }
 
-void Arrow::on_collision(Collider const& other)
+void Arrow::onCollision(Collider const& other)
 {
     return;
 }

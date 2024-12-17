@@ -16,10 +16,11 @@ public:
     /** @brief tick() inherited from Collider. CURRENTLY NOT IN USE, as Enemy requires a reference to the player.
      ** @param delta
      */
-    void tick(float delta) override {};
+    // Not used right now
+    virtual void tick(float delta) override { (void)delta; };
 
     // Functions
-    void on_collision(Collider const& other) override;
+    virtual void on_collision(Collider const& other) override;
 
     /** @brief a custom tick that includes a reference to the player */
     void tick(float const delta, Vector2f const& playerPos);
@@ -34,7 +35,7 @@ protected:
      */
     bool canMove(Vector2f dest);
 
-    void move(float delta);
+    virtual void move(float delta);
 
     /* @brief Update destination (the player's position) at intervals
      */

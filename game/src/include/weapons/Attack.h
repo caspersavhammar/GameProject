@@ -11,7 +11,6 @@ public:
     Attack(const Vector2f startPos, const Vector2f targetPos, float ttl, float speed, int damage, Entity* owner);
 
     virtual void tick(float delta) override;
-    virtual void on_collision(Collider const& other) = 0;
 
     int damage{};
     Entity* owner;

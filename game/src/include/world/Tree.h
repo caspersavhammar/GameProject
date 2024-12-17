@@ -2,8 +2,9 @@
 
 #include "Common.h"
 #include "managers/TextureManager.h"
+#include "world/Obstacle.h"
 
-class Tree : public Sprite
+class Tree : public Obstacle
 {
 public:
     /** @brief Constructor.

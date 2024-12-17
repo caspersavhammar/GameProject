@@ -26,7 +26,7 @@ void Enemy::onAttacked(int const damage)
 {
     currentHP -= damage;
 
-    // Enemy death, bool is checked by EnemyManager, health is reset.
+    // Enemy death, health is reset.to original value
     if (currentHP <= 0)
     {
         activeInTheField = false;
@@ -109,17 +109,12 @@ void Enemy::bounceBack(float const delta)
     normalized.x = -normalized.x;
     normalized.y = -normalized.y;
 
-    // cout << "Enemy hit by projectile when not immortal. Immortal is currently: " << immortal << endl;
-
     immortal = true;
     immortalTime = 0.f;
     destination = Vector2f{getPosition().x + (normalized.x * 250), getPosition().y + (normalized.y * 250)};
-    // bounceStart = getPosition();
-
-    // cout << "Immortal is now: " << immortal << endl;
 }
 
-void Enemy::tick(float delta, Vector2f const& playerPos)
+void Enemy::tick(float const delta, Vector2f const& playerPos)
 {
     // Update the targetPos at predetermined intervals, rather than every frame
     countDown -= delta;
@@ -145,20 +140,22 @@ void Enemy::tick(float delta, Vector2f const& playerPos)
     }
 }
 
-bool Enemy::canMove(Vector2f dest)
+bool Enemy::canMove(Vector2f const dest)
 {
     return true;
 }
 
-void Enemy::move(float delta)
+void Enemy::move(float const delta)
 {
     if (canMove(getPosition() + (direction * speed * delta)))
         setPosition(getPosition() + (direction * speed * delta));
 }
 
-void Enemy::bounceBackTick(float delta)
+void Enemy::bounceBackTick(float const delta)
 {
     // Check whether the bounce is over
+    cout << immortalTime << endl;
+
     if (immortalTime <= 0)
     {
         immortalTime = immortalDuration;
@@ -174,9 +171,9 @@ void Enemy::bounceBackTick(float delta)
     setPosition(easedPosition);
 }
 
-void Enemy::updateDestination(Vector2f newPos)
+void Enemy::updateDestination(Vector2f const newPos)
 {
-    if (newPos == destination)
+    if (newPos.x == destination.x && newPos.y == destination.y)
     {
         return;
     }
@@ -189,7 +186,7 @@ void Enemy::updateDestination(Vector2f newPos)
     // Normalize the target vector
     if ((direction.x != 0 || direction.y != 0))
     {
-        float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
+        float length = std::sqrt((direction.x * direction.x) + (direction.y * direction.y));
         direction /= length;
     }
 

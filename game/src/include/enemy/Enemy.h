@@ -9,7 +9,6 @@ class Enemy : public Collider
 {
 public:
     // Constructor
-    // Enemy();
     Enemy(const Player* player);
     virtual ~Enemy() = default;
 
@@ -20,7 +19,7 @@ public:
     virtual void tick(float delta) override { (void)delta; };
 
     // Functions
-    virtual void on_collision(Collider const& other) override;
+    virtual void onCollision(Collider const& other) override;
 
     /** @brief a custom tick that includes a reference to the player */
     void tick(float const delta, Vector2f const& playerPos);
@@ -33,13 +32,13 @@ public:
 protected:
     /** @brief Check whether the enemy can move to the intended destination
      */
-    bool canMove(Vector2f dest);
+    bool canMove(Vector2f const dest);
 
-    virtual void move(float delta);
+    void move(float const delta);
 
     /* @brief Update destination (the player's position) at intervals
      */
-    void updateDestination(Vector2f newPos);
+    void updateDestination(Vector2f const newPos);
 
     /** @brief Triggered when the enemy collides with an Attack
      */
@@ -47,7 +46,7 @@ protected:
 
     /** @brief Triggered by tick when the enemy is immortal
      */
-    void bounceBackTick(float delta);
+    void bounceBackTick(float const delta);
 
     /** @brief What should the enemy do when player is within reach?
      */
@@ -59,7 +58,7 @@ protected:
 
     /* @brief How far is the enemy currently standing form the player
      */
-    float distanceFromPlayer{};
+    float distanceFromPlayer;
 
     /* @brief What distance should the enemy stop at
      */

@@ -8,8 +8,8 @@
 class Sword : public Weapon
 {
 public:
-    Sword(CollisionManager& cm, Player* player);
-    void attack(Vector2f const targetPos, float const rotation) override;
+    Sword(CollisionManager const& cm, const Entity* owner);
+    void attack(Vector2f const& targetPos, float const rotation) override;
 
 private:
     void setup() override;

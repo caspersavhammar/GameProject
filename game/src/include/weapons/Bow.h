@@ -8,7 +8,6 @@
 class Bow : public Weapon
 {
 public:
-    Bow(CollisionManager& cm, Entity* owner);
-    void attack(Vector2f const targetPos) override;
-    // void attack(Vector2f const targetPos, float const rotation) override;
+    Bow(CollisionManager const& cm, const Entity* owner);
+    void attack(Vector2f const& targetPos) override;
 };

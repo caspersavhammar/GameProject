@@ -214,13 +214,11 @@ void Player::onCollision(Collider const& other)
     if (dynamic_cast<const Obstacle*>(&other) != nullptr)
     {
         Vector2f deltaPos{getPosition() - other.getPosition()};
-        if (deltaPos.x == 0)
-            blockedDirection.x = 0;
-        if (deltaPos.y == 0)
-            blockedDirection.y = 0;
 
         deltaPos.x < 0 ? blockedDirection.x = -1 : blockedDirection.x = 1;
         deltaPos.y < 0 ? blockedDirection.y = -1 : blockedDirection.y = 1;
+        cout << blockedDirection.x << "  :  ";
+        cout << blockedDirection.y << endl;
     }
 
     if (dynamic_cast<const Enemy*>(&other) != nullptr)

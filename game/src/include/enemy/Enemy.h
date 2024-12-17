@@ -12,17 +12,15 @@ public:
     Enemy(const Player* player);
     virtual ~Enemy() = default;
 
-    /** @brief tick() inherited from Collider. CURRENTLY NOT IN USE, as Enemy requires a reference to the player.
-     ** @param delta
+    /* @brief tick() inherited from Collider. CURRENTLY NOT IN USE, as Enemy requires a reference to the player.
      */
-    // Not used right now
-    virtual void tick(float delta) override { (void)delta; };
-
-    // Functions
-    virtual void onCollision(Collider const& other) override;
+    void tick(float delta) override { (void)delta; };
 
     /** @brief a custom tick that includes a reference to the player */
     void tick(float const delta, Vector2f const& playerPos);
+
+    // Functions
+    virtual void onCollision(Collider const& other) override;
 
     // Variables
     /** @brief Is the enemy active in the field, or just allocated memory ready to be used? Used by EnemyManager
@@ -34,7 +32,7 @@ protected:
      */
     bool canMove(Vector2f const dest);
 
-    void move(float const delta);
+    void move(float const delta, Vector2f const& playerPos);
 
     /* @brief Update destination (the player's position) at intervals
      */

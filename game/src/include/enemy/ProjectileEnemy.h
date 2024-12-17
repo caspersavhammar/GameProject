@@ -1,17 +1,15 @@
 #pragma once
 #include "enemy/Enemy.h"
+#include "weapons/Bow.h"
 
 class ProjectileEnemy : public Enemy
 {
 public:
     ProjectileEnemy();
+    ProjectileEnemy(const Player* player);
 
-    void on_collision(Collider const& other) override;
-    void tick(float delta, Vector2f const& playerPos) override;
-    void move(float delta, Vector2f const& playerPos);
+    Bow* bow;
 
 private:
-    Clock clock{};
-    void loadProjectile();
-    void throwProjectile();
+    void playerWithinReach(const Player* player) override;
 };

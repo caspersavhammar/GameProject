@@ -4,13 +4,12 @@ Arrow::Arrow(Vector2f startPos, Vector2f targetPos, Entity* owner, float speed) 
     Projectile(startPos, // startPos
         targetPos,       // targetPos
         5.f,             // ttl
-        600.f,           // speed
+        800.f,           // speed
         15,              // damage
         owner)           // owner
 {
     setPosition(startPos);
     setTexture(TextureManager::getInstance().getTexture("assets/arrow.png"));
-    // setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
     setOrigin(getLocalBounds().width, getLocalBounds().height / 2);
     sf::Transformable::setRotation(std::atan2(direction.y, direction.x) * (180 / 3.141592653589793f) + 90);
     move(direction * float{50});

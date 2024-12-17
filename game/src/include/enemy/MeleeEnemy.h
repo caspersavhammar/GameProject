@@ -6,6 +6,8 @@ class MeleeEnemy : public Enemy
 {
 public:
     MeleeEnemy();
+    MeleeEnemy(const Player* player);
 
 private:
+    void playerWithinReach(const Player* player) override;
 };

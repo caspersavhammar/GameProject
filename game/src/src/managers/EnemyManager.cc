@@ -5,7 +5,7 @@ EnemyManager::EnemyManager(const Player* player, const View* gameView) : player{
     // Pre-allocate for 100 enemies.
     for (int i{0}; i < 100; ++i)
     {
-        cachedEnemies.push_back(new MeleeEnemy());
+        cachedEnemies.push_back(new MeleeEnemy(player));
     }
 
     // Seed the random generator

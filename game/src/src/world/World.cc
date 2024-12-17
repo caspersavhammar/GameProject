@@ -111,7 +111,7 @@ void World::addHedge(int x, int y)
     float yPos{static_cast<float>(y * TILE)};
 
     Hedge* foo = new Hedge{xPos, yPos, calcHedgeType(n, ne, e, se, s, sw, w, nw)};
-    CollisionManager::getInstance().addCollider(foo);
+    CollisionManager::getInstance().addStationaryCollider(foo);
     world.emplace_back(coord, *foo);
 }
 

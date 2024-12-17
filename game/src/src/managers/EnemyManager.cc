@@ -76,7 +76,7 @@ void EnemyManager::spawnEnemy()
         if (!i->activeInTheField)
         {
             swapVector(cachedEnemies, activeEnemies, i);
-            cm.addCollider(i);
+            cm.addMovableCollider(i);
             i->activeInTheField = true;
             i->setPosition(randomSpawnPoint());
             return;

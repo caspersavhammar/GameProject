@@ -4,7 +4,7 @@
 GameState::GameState(RenderWindow* window, string const& level) :
     State(window, States::GamePlay), world{level}, player{&world}, enemyManager{&player, &gameView}
 {
-    CollisionManager::getInstance().addCollider(&player);
+    CollisionManager::getInstance().addMovableCollider(&player);
     initUI();
     panToFollowPlayer(true);
 }

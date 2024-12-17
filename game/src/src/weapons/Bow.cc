@@ -9,7 +9,7 @@ void Bow::attack(Vector2f const targetPos)
 
     CollisionManager cm{CollisionManager::getInstance()};
     Arrow* arrow{new Arrow(player->getPosition(), targetPos, player, 200)};
-    cm.addCollider(arrow);
+    cm.addMovableCollider(arrow);
 }
 
 // void Bow::attack(Vector2f const targetPos, float const rotation) {}

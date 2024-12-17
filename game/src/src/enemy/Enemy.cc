@@ -26,7 +26,7 @@ void Enemy::onAttacked(int const damage)
 {
     currentHP -= damage;
 
-    // Enemy death, bool is checked by EnemyManager, health is reset.
+    // Enemy death, health is reset.to original value
     if (currentHP <= 0)
     {
         activeInTheField = false;
@@ -51,14 +51,9 @@ void Enemy::onAttacked(int const damage)
     normalized.x = -normalized.x;
     normalized.y = -normalized.y;
 
-    // cout << "Enemy hit by projectile when not immortal. Immortal is currently: " << immortal << endl;
-
     immortal = true;
     immortalTime = 0.f;
     destination = Vector2f{getPosition().x + (normalized.x * 250), getPosition().y + (normalized.y * 250)};
-    // bounceStart = getPosition();
-
-    // cout << "Immortal is now: " << immortal << endl;
 }
 
 void Enemy::tick(float const delta, Vector2f const& playerPos)
@@ -101,6 +96,8 @@ void Enemy::move(float const delta)
 void Enemy::bounceBackTick(float const delta)
 {
     // Check whether the bounce is over
+    cout << immortalTime << endl;
+
     if (immortalTime <= 0)
     {
         immortalTime = immortalDuration;

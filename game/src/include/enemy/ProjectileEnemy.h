@@ -5,7 +5,6 @@
 class ProjectileEnemy : public Enemy
 {
 public:
-    ProjectileEnemy();
     ProjectileEnemy(const Player* player);
 
     Bow* bow;

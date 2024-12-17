@@ -9,7 +9,6 @@ class Enemy : public Collider
 {
 public:
     // Constructor
-    // Enemy();
     Enemy(const Player* player);
     virtual ~Enemy() = default;
 

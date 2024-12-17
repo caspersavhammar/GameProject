@@ -177,10 +177,21 @@ void Player::animate(float delta)
 
 void Player::on_collision(Collider const& other)
 {
-    if (dynamic_cast<const Enemy*>(&other) != nullptr)
+    if (canTakeDamage())
     {
-        if (canTakeDamage())
+        if (dynamic_cast<const Enemy*>(&other) != nullptr)
+        {
             takeDamage(10);
+            return;
+        }
+
+        const Attack* collidingProjectile = dynamic_cast<const Attack*>(&other);
+
+        if (collidingProjectile && collidingProjectile->owner != this)
+        {
+            takeDamage(collidingProjectile->damage);
+            return;
+        }
     }
 }
 

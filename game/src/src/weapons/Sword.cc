@@ -9,8 +9,6 @@ void Sword::setup()
 void Sword::attack(Vector2f const targetPos, float const rotation)
 {
     CollisionManager cm{CollisionManager::getInstance()};
-    Slash* slash = new Slash(player->getPosition(), targetPos, rotation, player);
+    Slash* slash = new Slash(owner->getPosition(), targetPos, rotation, owner);
     cm.addCollider(slash);
 }
-
-// void Sword::attack(Vector2f const targetPos) {}

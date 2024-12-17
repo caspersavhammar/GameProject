@@ -15,15 +15,21 @@ add_executable (game
 ${ccfiles}
 )
 
-target_compile_options(game PRIVATE -Wextra -Wpedantic -Wall)
-# APPLE blä
+if(MSVC)
+  target_compile_options(game PRIVATE /W4)
+else()
+  target_compile_options(game PRIVATE -Wextra -Wpedantic -Wall)
+endif()
+
 if(APPLE)
   set(CMAKE_PREFIX_PATH "/opt/homebrew")
 endif()
 
+if(MSVC)
+  set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH}" "$ENV{USERPROFILE}/Documents/SFML-2.6.2")
+endif()
+
 find_package(SFML 2.5 COMPONENTS graphics window system REQUIRED)
-
-
 
 set_target_properties( game
     PROPERTIES
@@ -44,4 +50,3 @@ target_link_libraries (game
   sfml-window
   sfml-system
   ${SFML_DEPENDENCIES})
-

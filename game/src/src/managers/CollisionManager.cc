@@ -15,9 +15,17 @@ CollisionManager& CollisionManager::getInstance()
     return *instance;
 }
 
-vector<Collider*>& CollisionManager::getEntities()
+vector<Attack*> CollisionManager::getAttacks()
 {
-    return colliders;
+    vector<Attack*> attacks{};
+
+    for (Collider* collider : colliders)
+    {
+        if (Attack * attack{dynamic_cast<Attack*>(collider)})
+            attacks.push_back(attack);
+    }
+
+    return attacks;
 }
 
 void CollisionManager::updateLogic(float delta)
@@ -50,7 +58,7 @@ void CollisionManager::checkCollisions()
 
                 collidas->on_collision(*collider);
             };
-        }
+        };
     };
 
     cleanColliders();

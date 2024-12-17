@@ -12,7 +12,6 @@ public:
         const Entity* owner);
 
     virtual void tick(float const delta) override;
-    virtual void onCollision(Collider const& other) = 0;
 
     int damage{};
     const Entity* owner;

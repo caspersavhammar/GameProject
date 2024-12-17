@@ -7,6 +7,7 @@ MainMenuState::MainMenuState(RenderWindow* window) : State(window, States::MainM
 
 States MainMenuState::tick(float delta)
 {
+    (void)delta;
     menu.update();
     return menu.isSelected() ? menu.getSelected() : state;
 }

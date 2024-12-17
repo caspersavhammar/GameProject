@@ -8,6 +8,8 @@ Arrow::Arrow(Vector2f const& startPos, Vector2f const& targetPos, const Entity* 
         15,              // damage
         owner)           // owner
 {
+    // Ta bort sen!
+    (void)speed;
     setPosition(startPos);
     setTexture(TextureManager::getInstance().getTexture("assets/arrow.png"));
     setOrigin(getLocalBounds().width, getLocalBounds().height / 2);
@@ -25,5 +27,6 @@ Arrow::Arrow(Vector2f const& startPos, Vector2f const& targetPos, const Entity* 
 
 void Arrow::onCollision(Collider const& other)
 {
+    (void)other;
     return;
 }

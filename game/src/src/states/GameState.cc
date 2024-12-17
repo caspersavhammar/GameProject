@@ -1,4 +1,5 @@
 #include "states/GameState.h"
+#include "InputEvents.h"
 #include "managers/CollisionManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
@@ -75,12 +76,27 @@ void GameState::handleInput(const InputEvent& event)
         break;
 
     case InputEvent::Pause:
+        break;
     case InputEvent::Escape:
         paused = true;
         break;
 
     case InputEvent::Dash:
         player.dash();
+        break;
+    case InputEvent::Up:
+        break;
+    case InputEvent::Down:
+        break;
+    case InputEvent::Right:
+        break;
+    case InputEvent::Left:
+        break;
+    case InputEvent::LClick:
+        break;
+    case InputEvent::RClick:
+        break;
+    case InputEvent::Enter:
         break;
     }
 }

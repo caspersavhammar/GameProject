@@ -90,11 +90,15 @@ void Enemy::tick(float const delta, Vector2f const& playerPos)
 
 bool Enemy::canMove(Vector2f const dest)
 {
+    // ta bort när du använder dest.
+    (void)dest;
     return true;
 }
 
 void Enemy::move(float const delta, Vector2f const& playerPos)
 {
+    // ta bort när du använder playerPos.
+    (void)playerPos;
     if (canMove(getPosition() + (direction * speed * delta)))
         setPosition(getPosition() + (direction * speed * delta));
 }
@@ -140,7 +144,8 @@ void Enemy::updateDestination(Vector2f const newPos)
     countDown = updateFrequency;
 }
 
-void Enemy::playerWithinReach(Vector2f const& playrPos)
+void Enemy::playerWithinReach(Vector2f const& playerPos)
 {
+    (void)playerPos;
     return;
 }

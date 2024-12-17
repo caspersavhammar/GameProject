@@ -7,7 +7,6 @@ public:
     Projectile(Vector2f const& startPos, Vector2f const& targetPos, float const ttl, float const speed,
         int const damage, const Entity* owner);
     void tick(float delta) override;
-    virtual void onCollision(Collider const& other) = 0;
 
 private:
     float speed{};

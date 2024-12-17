@@ -8,7 +8,10 @@ EnemyManager::EnemyManager(const Player* player, const View* gameView) : player{
         cachedEnemies.push_back(new MeleeEnemy(player));
     }
 
-    cachedEnemies.push_back(new ProjectileEnemy(player));
+    for (int i{0}; i < 4; ++i)
+    {
+        cachedEnemies.push_back(new ProjectileEnemy(player));
+    }
 
     // Seed the random generator
     srand(time(NULL));
@@ -38,15 +41,17 @@ Vector2f EnemyManager::randomSpawnPoint() const
     spawnPoint.x -= static_cast<float>(WIDTH / 2);
     spawnPoint.y -= static_cast<float>(HEIGHT / 2);
 
-    // pls fix this. Why is this happening?
     int side{static_cast<int>(rand() % 4)};
     int w{static_cast<int>(rand() % WIDTH)};
     int h{static_cast<int>(rand() % HEIGHT)};
 
-    // I cant compile with this!
-    /*int side{rand() % 4};*/
-    /*int w{rand() % WIDTH};*/
-    /*int h{rand() % HEIGHT};*/
+    /*
+    I cant compile with this!
+    Signerat Kanotisten Sävhammar!
+    int side{rand() % 4};
+    int w{rand() % WIDTH};
+    int h{rand() % HEIGHT};
+    */
 
     switch (side)
     {
@@ -78,6 +83,25 @@ void EnemyManager::swapVector(vector<Enemy*>& from, vector<Enemy*>& to, Enemy* e
 void EnemyManager::spawnEnemy()
 {
     CollisionManager cm{CollisionManager::getInstance()};
+
+    ++totalNumberOfEnemiesSpawned;
+
+    if (totalNumberOfEnemiesSpawned % 5 == 0)
+    {
+        for (Enemy* i : cachedEnemies)
+        {
+            const ProjectileEnemy* rangedenemy{dynamic_cast<const ProjectileEnemy*>(i)};
+
+            if (rangedenemy && !i->activeInTheField)
+            {
+                swapVector(cachedEnemies, activeEnemies, i);
+                cm.addCollider(i);
+                i->activeInTheField = true;
+                i->setPosition(randomSpawnPoint());
+                return;
+            }
+        }
+    }
 
     for (Enemy* i : cachedEnemies)
     {
@@ -119,10 +143,9 @@ void EnemyManager::tick(float delta)
         }
         else
         {
-            // If timeBetweenSpawns is too short, increase the wait-time and increase the number of enemies that are
-            // spawned every time.
+            // If timeBetweenSpawns is shorter than 0.2 sec, reset the wait-time and increase the number of enemies that
+            // are spawned every time.
             ++numberOfEnemiesToSpawn;
-            // cout << "Inc no. enemy to spawn: " << numberOfEnemiesToSpawn << endl;
             timeBetweenSpawn = numberOfEnemiesToSpawn + 2;
         }
 
@@ -130,7 +153,6 @@ void EnemyManager::tick(float delta)
         for (int i{}; i < numberOfEnemiesToSpawn; ++i)
         {
             spawnEnemy();
-            // cout << "Spawning new enemy, total count: " << activeEnemies.size() << endl;
         }
     }
 

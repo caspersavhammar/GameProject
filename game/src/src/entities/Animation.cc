@@ -8,7 +8,7 @@ Animation::Animation(Texture texture, Vector2i imageCount, int imagesPerColumn, 
     imgIndex.height = texture.getSize().y / static_cast<float>(imageCount.y);
 }
 
-void Animation::update(int row, int column, float delta)
+void Animation::update(int column, int row, float delta)
 {
     currentImage.y = row;
     totalTime += delta;

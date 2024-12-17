@@ -14,7 +14,7 @@ Player::Player(World* world) :
     setTexture(TextureManager::getInstance().getTexture("assets/sprites/Player2.png"));
     setTextureRect(animation.imgIndex);
     setPosition(world->getSpawnPoint());
-    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height * 1.5);
+    setScale(TILE, TILE);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
     CollisionManager cm = CollisionManager::getInstance();
 
@@ -164,13 +164,13 @@ void Player::animate(float delta)
 {
     // Up
     if (direction == Vector2f{0, -1})
-        animation.update(0, 1, delta);
+        animation.update(1, 1, delta);
     // Up Left
     if (direction == Vector2f{-1, -1})
         animation.update(0, 0, delta);
     // Up Right
     if (direction == Vector2f{1, -1})
-        animation.update(0, 2, delta);
+        animation.update(2, 0, delta);
     // Down
     /*if (direction == Vector2f{0, 1})*/
     /*    animation.update(2, 3, delta);*/

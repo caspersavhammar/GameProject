@@ -1,12 +1,11 @@
 #include "player/Player.h"
 #include "enemy/Enemy.h"
-#include "world/World.h"
 // #include "enemy/MeleeEnemy.h"
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
 
 Player::Player(World* world) :
-    Collider(),
+    Collider(), world{world},
     animation{TextureManager::getInstance().getTexture("assets/sprites/Player2.png"), sf::Vector2i{9, 6}, 3, 0.2f}
 {
     maxHP = 100;

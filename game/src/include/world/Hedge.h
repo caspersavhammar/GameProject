@@ -1,8 +1,6 @@
 #pragma once
 
-#include "Common.h"
 #include "entities/Collider.h"
-#include "managers/TextureManager.h"
 #include "world/Obstacle.h"
 
 class Hedge : public Obstacle

@@ -1,8 +1,10 @@
 #include "player/Player.h"
 #include "enemy/Enemy.h"
+#include "world/Obstacle.h"
 // #include "enemy/MeleeEnemy.h"
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
+#include <SFML/System/Vector2.hpp>
 
 Player::Player(World* world) :
     Collider(), world{world},
@@ -123,7 +125,28 @@ void Player::upgradeMaxHP()
 
 bool Player::canMove(Vector2f newPos)
 {
-    return newPos.x > 0 && newPos.x < world->getWidth() && newPos.y > 0 && newPos.y < world->getHeight();
+    Vector2f deltaPos{getPosition() - newPos};
+
+    if (blockedDirection.x != 0)
+    {
+        if (blockedDirection.x > 0 && deltaPos.x > 0)
+            return false;
+        if (blockedDirection.x < 0 && deltaPos.x < 0)
+            return false;
+    }
+
+    if (blockedDirection.y != 0)
+    {
+        if (blockedDirection.y > 0 && deltaPos.y > 0)
+            return false;
+        if (blockedDirection.y < 0 && deltaPos.y < 0)
+            return false;
+    }
+
+    if (!(newPos.x > 0 && newPos.x < world->getWidth() && newPos.y > 0 && newPos.y < world->getHeight()))
+        return false;
+    blockedDirection = Vector2i(0, 0);
+    return true;
 }
 
 void Player::move(float delta)
@@ -178,6 +201,18 @@ void Player::animate(float delta)
 
 void Player::onCollision(Collider const& other)
 {
+    if (dynamic_cast<const Obstacle*>(&other) != nullptr)
+    {
+        Vector2f deltaPos{getPosition() - other.getPosition()};
+        if (deltaPos.x == 0)
+            blockedDirection.x = 0;
+        if (deltaPos.y == 0)
+            blockedDirection.y = 0;
+
+        deltaPos.x < 0 ? blockedDirection.x = -1 : blockedDirection.x = 1;
+        deltaPos.y < 0 ? blockedDirection.y = -1 : blockedDirection.y = 1;
+    }
+
     if (dynamic_cast<const Enemy*>(&other) != nullptr)
     {
         if (canTakeDamage())

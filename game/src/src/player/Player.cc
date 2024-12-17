@@ -6,14 +6,14 @@
 
 Player::Player(World* world) :
     Collider(), world{world},
-    animation{TextureManager::getInstance().getTexture("assets/sprites/Player2.png"), sf::Vector2i{9, 6}, 3, 0.2f}
+    animation{TextureManager::getInstance().getTexture("assets/sprites/Player2.png"), sf::Vector2i{9, 6}, 3, 0.15f}
 {
     maxHP = 100;
     currentHP = 100;
     setTexture(TextureManager::getInstance().getTexture("assets/sprites/Player2.png"));
     setTextureRect(animation.imgIndex);
     setPosition(world->getSpawnPoint());
-    setScale(TILE, TILE);
+    setScale(TILE / getLocalBounds().width * 2, TILE / getLocalBounds().width * 2);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
     CollisionManager cm = CollisionManager::getInstance();
 
@@ -163,22 +163,28 @@ void Player::animate(float delta)
 {
     // Up
     if (direction == Vector2f{0, -1})
-        animation.update(1, 1, delta);
+        animation.update(1, 0, delta);
     // Up Left
     if (direction == Vector2f{-1, -1})
         animation.update(0, 0, delta);
     // Up Right
     if (direction == Vector2f{1, -1})
         animation.update(2, 0, delta);
+    // Right
+    if (direction == Vector2f{1, 0})
+        animation.update(2, 2, delta);
+    // Left
+    if (direction == Vector2f{-1, 0})
+        animation.update(0, 2, delta);
     // Down
-    /*if (direction == Vector2f{0, 1})*/
-    /*    animation.update(2, 3, delta);*/
-    /*// Right*/
-    /*if (direction == Vector2f{1, 0})*/
-    /*    animation.update(2, 0, delta);*/
-    /*// Left*/
-    /*if (direction == Vector2f{-1, 0})*/
-    /*    animation.update(2, 2, delta);*/
+    if (direction == Vector2f{0, 1})
+        animation.update(1, 4, delta);
+    // Down Left
+    if (direction == Vector2f{-1, 1})
+        animation.update(0, 4, delta);
+    // Down Right
+    if (direction == Vector2f{1, 1})
+        animation.update(2, 4, delta);
 }
 
 void Player::on_collision(Collider const& other)

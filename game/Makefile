@@ -18,14 +18,6 @@ HDRS := $(shell find $(INC_DIR) -name '*.h')
 # Generate object file names
 OBJS := $(SRCS:$(SRC_DIR)/%.cc=$(OBJ_DIR)/%.o)
 
-UNAME_S := $(shell uname -s)
-
-
-ifeq ($(UNAME_S),Darwin)  # macOS
-    CXXFLAGS += -I/opt/homebrew/include
-    LDFLAGS += -L/opt/homebrew/lib
-endif
-
 # Add include directory to compiler flags
 CXXFLAGS += -I$(INC_DIR)
 

@@ -13,4 +13,4 @@ void Sword::attack(Vector2f const targetPos, float const rotation)
     cm.addCollider(slash);
 }
 
-void Sword::attack(Vector2f const targetPos) {}
+// void Sword::attack(Vector2f const targetPos) {}

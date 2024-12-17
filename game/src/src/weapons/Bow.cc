@@ -12,4 +12,4 @@ void Bow::attack(Vector2f const targetPos)
     cm.addCollider(arrow);
 }
 
-void Bow::attack(Vector2f const targetPos, float const rotation) {}
+// void Bow::attack(Vector2f const targetPos, float const rotation) {}

@@ -17,3 +17,13 @@ bool Weapon::onCooldown()
     }
     return true;
 }
+
+void Weapon::attack(Vector2f const targetPos)
+{
+    return;
+}
+
+void Weapon::attack(Vector2f const targetPos, float const rotation)
+{
+    return;
+}

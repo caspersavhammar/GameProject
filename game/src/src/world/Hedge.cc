@@ -78,9 +78,6 @@ Hedge::Hedge(float const x, float const y, int const part)
 
     setTexture(TextureManager::getInstance().getTexturePos("assets/tiles.png", row, col, TILE, TILE));
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
-}
 
-void Hedge::onCollision(Collider const& other)
-{
-    cout << "OUCH!!" << endl;
+    CollisionManager::getInstance().addStationaryCollider(this);
 }

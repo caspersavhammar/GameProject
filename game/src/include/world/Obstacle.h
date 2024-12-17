@@ -1,5 +1,6 @@
 #pragma once
 #include "entities/Collider.h"
+#include "managers/CollisionManager.h"
 
 class Obstacle : public Collider
 {

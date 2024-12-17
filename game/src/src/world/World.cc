@@ -81,6 +81,7 @@ void World::parse()
                 world.emplace_back(coord, Grass{xPos, yPos});
                 break;
             case '#':
+                CollisionManager::getInstance().addStationaryCollider(new Wall{xPos, yPos});
                 world.emplace_back(coord, Wall{xPos, yPos});
                 break;
             case 'o':
@@ -110,9 +111,9 @@ void World::addHedge(int x, int y)
     float xPos{static_cast<float>(x * TILE)};
     float yPos{static_cast<float>(y * TILE)};
 
-    Hedge* foo = new Hedge{xPos, yPos, calcHedgeType(n, ne, e, se, s, sw, w, nw)};
-    CollisionManager::getInstance().addStationaryCollider(foo);
-    world.emplace_back(coord, *foo);
+    Hedge* hedge = new Hedge{xPos, yPos, calcHedgeType(n, ne, e, se, s, sw, w, nw)};
+    CollisionManager::getInstance().addStationaryCollider(hedge);
+    world.emplace_back(coord, *hedge);
 }
 
 int World::calcHedgeType(bool n, bool ne, bool e, bool se, bool s, bool sw, bool w, bool nw)
@@ -183,10 +184,17 @@ void World::addTree(int x, int y, char type)
                 world.end());
 
             // Add a tree with the correct sprite number
+
+            Tree* tree{};
             if (type == 'o')
-                world.emplace_back(coord, Oak{xPos, yPos, part});
+                tree = new Oak{xPos, yPos, part};
+
             else
-                world.emplace_back(coord, Spruce{xPos, yPos, part});
+            {
+                tree = new Oak{xPos, yPos, part};
+            };
+            CollisionManager::getInstance().addStationaryCollider(tree);
+            world.emplace_back(coord, *tree);
         }
     }
 }

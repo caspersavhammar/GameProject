@@ -125,7 +125,7 @@ void EnemyManager::tick(float delta)
     }
 
     // When countdown reaches zero and there are still enemies to spawn
-    if (countDown <= 0 && activeEnemies.size() <= maximumAllowedEnemies)
+    if (countDown <= 0 && static_cast<int>(activeEnemies.size()) <= maximumAllowedEnemies)
     {
         countDown = timeBetweenSpawn;
 

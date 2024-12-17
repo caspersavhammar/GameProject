@@ -107,7 +107,6 @@ void Player::upgradeSpeed()
 {
     if (speed <= maxSpeed)
         speed *= 1.05;
-    std::cout << speed << std::endl;
     return;
 }
 
@@ -117,7 +116,6 @@ void Player::upgradeMaxHP()
     {
         maxHP = (maxHP * 1.05);
     }
-    std::cout << maxHP << std::endl;
     return;
 }
 

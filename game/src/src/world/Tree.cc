@@ -2,6 +2,7 @@
 
 Tree::Tree(float const x, float const y, int const part)
 {
+    (void)part;
     setPosition(x, y);
 }
 

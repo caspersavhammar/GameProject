@@ -28,5 +28,6 @@ Slash::Slash(Vector2f const& startPos, Vector2f const& targetPos, float const _r
 
 void Slash::onCollision(Collider const& other)
 {
+    (void)other;
     return;
 }

@@ -7,6 +7,7 @@ LevelState::LevelState(RenderWindow* window) : State(window, States::Level), men
 
 States LevelState::tick(float delta)
 {
+    (void)delta;
     menu.update();
 
     if (menu.isSelected())

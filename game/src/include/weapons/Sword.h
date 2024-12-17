@@ -9,6 +9,7 @@ class Sword : public Weapon
 {
 public:
     Sword(CollisionManager const& cm, const Entity* owner);
+    ~Sword() = default;
     void attack(Vector2f const& targetPos, float const rotation) override;
 
 private:

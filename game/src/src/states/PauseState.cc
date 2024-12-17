@@ -7,6 +7,7 @@ PauseState::PauseState(RenderWindow* window) : State(window, States::Pause), men
 
 States PauseState::tick(float delta)
 {
+    (void)delta;
     menu.update();
     return menu.isSelected() ? menu.getSelected() : state;
 }

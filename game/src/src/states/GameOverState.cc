@@ -7,6 +7,7 @@ GameOverState::GameOverState(RenderWindow* window) : State(window, States::GameO
 
 States GameOverState::tick(float delta)
 {
+    (void)delta;
     menu.update();
     return menu.isSelected() ? menu.getSelected() : state;
 }

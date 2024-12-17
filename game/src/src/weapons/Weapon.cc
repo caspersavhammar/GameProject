@@ -20,10 +20,13 @@ bool Weapon::onCooldown()
 
 void Weapon::attack(Vector2f const& targetPos)
 {
+    (void)targetPos;
     return;
 }
 
 void Weapon::attack(Vector2f const& targetPos, float const rotation)
 {
+    (void)targetPos;
+    (void)rotation;
     return;
 }

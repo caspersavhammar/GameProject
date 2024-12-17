@@ -1,6 +1,6 @@
 #include "world/Wall.h"
 
-Wall::Wall(float const x, float const y) : Sprite()
+Wall::Wall(float const x, float const y)
 {
     vector<pair<int, int>> coords{{7, 0}, {7, 1}, {7, 2}, {7, 3}};
     auto [row, col] = TextureManager::randomTilePos(25, coords);

@@ -1,6 +1,6 @@
 #include "world/Tree.h"
 
-Tree::Tree(float const x, float const y, int const part) : Sprite()
+Tree::Tree(float const x, float const y, int const part)
 {
     setPosition(x, y);
 }

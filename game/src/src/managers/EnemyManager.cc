@@ -89,7 +89,7 @@ void EnemyManager::benchEnemy(Enemy* enemy)
     CollisionManager cm{CollisionManager::getInstance()};
     cm.removeCollider(enemy);
     swapVector(activeEnemies, cachedEnemies, enemy);
-    player->addXP(6);
+    player->addXP(50);
 }
 
 void EnemyManager::tick(float delta)

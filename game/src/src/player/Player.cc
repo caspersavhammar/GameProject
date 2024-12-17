@@ -114,9 +114,8 @@ void Player::upgradeMaxHP()
 {
     if (maxHP <= 200)
     {
-        maxHP = (maxHP * 105) / 100;
+        maxHP = (maxHP * 1.05);
     }
-    currentHP = maxHP;
     std::cout << maxHP << std::endl;
     return;
 }

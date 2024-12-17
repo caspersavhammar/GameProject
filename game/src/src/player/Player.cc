@@ -199,3 +199,8 @@ void Player::takeDamage(int amount)
 {
     currentHP -= amount;
 }
+
+void Player::addXP(int amount)
+{
+    XP += amount;
+}

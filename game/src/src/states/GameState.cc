@@ -25,6 +25,12 @@ States GameState::tick(float delta)
     if (player.getIsDead())
         return States::GameOver;
 
+    if (player.getXP() >= nextUpgrade)
+    {
+        nextUpgrade += (nextUpgrade * 1.2);
+        return States::Upgrade;
+    }
+
     updateGame(delta);
     updateUI(delta);
 
@@ -139,7 +145,7 @@ void GameState::updateUI(float delta)
     }
 
     hpBar.update("HP", player.getHP(), player.getMaxHP());
-    xpBar.update("XP", 50, 500);
+    xpBar.update("XP", player.getXP(), nextUpgrade);
 }
 
 void GameState::drawWorld() const

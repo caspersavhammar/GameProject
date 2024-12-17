@@ -7,6 +7,8 @@ UpgradeState::UpgradeState(RenderWindow* window, Player* player) : State(window,
 
 States UpgradeState::tick(float delta)
 {
+    std::ignore = delta;
+
     if (selectedItem == 0 && itemSelected)
     {
         player->upgradeSpeed();

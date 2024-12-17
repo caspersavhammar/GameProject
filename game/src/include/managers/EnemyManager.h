@@ -8,7 +8,7 @@
 class EnemyManager
 {
 public:
-    EnemyManager(const Player* player, const View* gameView);
+    EnemyManager(Player* player, const View* gameView);
     ~EnemyManager();
 
     void tick(float delta);
@@ -16,7 +16,7 @@ public:
 
 private:
     // Variables
-    const Player* player;
+    Player* player;
     const View* gameView;
     vector<Enemy*> activeEnemies{}; // All Enemies that are active in the field
     vector<Enemy*> cachedEnemies{}; // All Enemies that are inactive and can be activated.

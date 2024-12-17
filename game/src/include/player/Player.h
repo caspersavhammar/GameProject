@@ -67,6 +67,9 @@ public:
     int getHP() const { return currentHP; };
     int getMaxHP() const { return maxHP; };
 
+    void addXP(int amount);
+    int getXP() const { return XP; };
+
 private:
     /** @brief Check if player can move to new position.
      *  @param newPos Position to check.
@@ -106,4 +109,6 @@ private:
 
     Weapon* currentLeftHandWeapon;
     Weapon* currentRightHandWeapon;
+
+    int XP{};
 };

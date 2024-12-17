@@ -76,6 +76,8 @@ private:
     ProgressBar xpBar;
     ProgressBar hpBar;
 
+    int nextUpgrade{100};
+
     CircleShape reloadIndicator;
 
     Text ammoText;

@@ -37,8 +37,8 @@ Vector2f EnemyManager::randomSpawnPoint() const
     spawnPoint.y -= static_cast<float>(HEIGHT / 2);
 
     int side{rand() % 4};
-    int w{rand() % WIDTH};
-    int h{rand() % HEIGHT};
+    int w{static_cast<int>(rand() % WIDTH)};
+    int h{static_cast<int>(rand() % HEIGHT)};
 
     switch (side)
     {

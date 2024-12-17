@@ -1,6 +1,6 @@
 #include "weapons/Arrow.h"
 
-Arrow::Arrow(Vector2f startPos, Vector2f targetPos, Entity* owner, float speed) :
+Arrow::Arrow(Vector2f const& startPos, Vector2f const& targetPos, const Entity* owner, float const speed) :
     Projectile(startPos, // startPos
         targetPos,       // targetPos
         2.5f,            // ttl

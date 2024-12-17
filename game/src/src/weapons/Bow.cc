@@ -1,8 +1,8 @@
 #include "weapons/Bow.h"
 
-Bow::Bow(CollisionManager& cm, Entity* owner) : Weapon(cm, owner, 0.5) {}
+Bow::Bow(CollisionManager const& cm, const Entity* owner) : Weapon(cm, owner, 0.5) {}
 
-void Bow::attack(Vector2f const targetPos)
+void Bow::attack(Vector2f const& targetPos)
 {
     if (onCooldown())
         return;

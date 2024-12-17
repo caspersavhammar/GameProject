@@ -6,6 +6,6 @@
 class Arrow : public Projectile
 {
 public:
-    Arrow(Vector2f startPos, Vector2f targetPos, Entity* owner, float speed);
+    Arrow(Vector2f const& startPos, Vector2f const& targetPos, const Entity* owner, float const speed);
     void on_collision(Collider const& other) override;
 };

@@ -1,7 +1,6 @@
 #pragma once
-#include "entities/Collider.h"
-// class Player;
 #include "Functions.h"
+#include "entities/Collider.h"
 #include "player/Player.h"
 #include "weapons/Attack.h"
 

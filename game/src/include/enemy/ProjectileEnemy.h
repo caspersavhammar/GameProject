@@ -8,7 +8,6 @@ public:
     ProjectileEnemy(const Player* player);
 
     Bow* bow;
-    void onCollision(Collider const& other) override;
 
 private:
     void playerWithinReach(Vector2f const& playerPos) override;

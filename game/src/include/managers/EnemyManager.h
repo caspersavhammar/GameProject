@@ -1,7 +1,7 @@
 #pragma once
 #include "Common.h"
-// #include "enemy/Enemy.h"
 #include "enemy/MeleeEnemy.h"
+#include "enemy/ProjectileEnemy.h"
 #include "managers/CollisionManager.h"
 #include "player/Player.h"
 
@@ -26,6 +26,7 @@ private:
     float countDown{};            // Count-down timer
     int numberOfEnemiesToSpawn{}; // How many enemies should be spawned at a time
     float timeBetweenSpawn{};     // Which time should the count-down be reset to.
+    int totalNumberOfEnemiesSpawned{};
 
     // Functions
     Vector2f getMoveTarget() const;    // Update the point towards which all enemies move at intervals

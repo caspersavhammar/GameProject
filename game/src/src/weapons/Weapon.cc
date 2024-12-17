@@ -1,8 +1,8 @@
 #include "weapons/Weapon.h"
 
-Weapon::Weapon(CollisionManager& cm, Player* player, float cooldown) :
+Weapon::Weapon(CollisionManager const& cm, const Entity* _owner, float cooldown) :
 
-    cm{cm}, player{player}, cooldown{cooldown} {
+    cm{cm}, owner{_owner}, cooldown{cooldown} {
 
     };
 
@@ -18,12 +18,12 @@ bool Weapon::onCooldown()
     return true;
 }
 
-void Weapon::attack(Vector2f const targetPos)
+void Weapon::attack(Vector2f const& targetPos)
 {
     return;
 }
 
-void Weapon::attack(Vector2f const targetPos, float const rotation)
+void Weapon::attack(Vector2f const& targetPos, float const rotation)
 {
     return;
 }

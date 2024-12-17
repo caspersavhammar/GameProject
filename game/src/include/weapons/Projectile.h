@@ -4,7 +4,8 @@
 class Projectile : public Attack
 {
 public:
-    Projectile(Vector2f startPos, Vector2f targetPos, float ttl, float speed, int damage, Entity* owner);
+    Projectile(Vector2f const& startPos, Vector2f const& targetPos, float const ttl, float const speed,
+        int const damage, const Entity* owner);
     void tick(float delta) override;
     virtual void onCollision(Collider const& other) = 0;
 

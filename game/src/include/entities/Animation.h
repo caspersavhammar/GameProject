@@ -5,7 +5,7 @@ class Animation
 public:
     Animation(Texture texture, Vector2i imageCount, int imagesPerColumn, float switchTime);
 
-    void update(int row, int column, float deltaTime);
+    void update(int column, int row, float delta);
 
     IntRect imgIndex;
 

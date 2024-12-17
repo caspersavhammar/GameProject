@@ -176,7 +176,7 @@ void Player::animate(float delta)
         animation.update(2, 2, delta);
 }
 
-void Player::on_collision(Collider const& other)
+void Player::onCollision(Collider const& other)
 {
     if (dynamic_cast<const Enemy*>(&other) != nullptr)
     {

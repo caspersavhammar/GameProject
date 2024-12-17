@@ -21,7 +21,7 @@ public:
     // Functions
     virtual void tick(float delta, Vector2f const& playerPos);
     virtual void move(float delta, Vector2f const& playerPos);
-    virtual void on_collision(Collider const& other) override;
+    virtual void onCollision(Collider const& other) override;
     virtual void onAttacked(int const damage);
 
     // Variables

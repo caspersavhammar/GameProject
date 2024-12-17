@@ -54,9 +54,9 @@ void CollisionManager::checkCollisions()
         {
             if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
             {
-                collider->on_collision(*collidas);
+                collider->onCollision(*collidas);
 
-                collidas->on_collision(*collider);
+                collidas->onCollision(*collider);
             };
         };
     };

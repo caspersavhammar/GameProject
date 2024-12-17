@@ -5,6 +5,6 @@ class Obstacle : public Collider
 {
 public:
     using Collider::Collider;
-    void on_collision(const Collider& other) override {};
+    void onCollision(const Collider& other) override {};
     void tick(float delta) override {};
 };

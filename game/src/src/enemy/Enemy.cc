@@ -1,6 +1,6 @@
 #include "enemy/Enemy.h"
 
-void Enemy::on_collision(Collider const& other)
+void Enemy::onCollision(Collider const& other)
 {
     const Attack* attack = dynamic_cast<const Attack*>(&other);
 

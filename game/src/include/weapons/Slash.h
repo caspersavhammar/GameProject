@@ -8,5 +8,5 @@ class Slash : public Attack
 {
 public:
     Slash(Vector2f const startPos, Vector2f const targetPos, float const rotation, Entity* const player);
-    void on_collision(Collider const& other) override;
+    void onCollision(Collider const& other) override;
 };

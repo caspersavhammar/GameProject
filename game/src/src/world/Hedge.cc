@@ -80,7 +80,7 @@ Hedge::Hedge(float const x, float const y, int const part)
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
 }
 
-void Hedge::on_collision(Collider const& other)
+void Hedge::onCollision(Collider const& other)
 {
     cout << "OUCH!!" << endl;
 }

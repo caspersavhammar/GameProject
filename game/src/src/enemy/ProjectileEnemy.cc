@@ -8,7 +8,7 @@ ProjectileEnemy::ProjectileEnemy() : Enemy()
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
 }
 
-void ProjectileEnemy::on_collision(Collider const& other) {}
+void ProjectileEnemy::onCollision(Collider const& other) {}
 
 void ProjectileEnemy::tick(float delta, Vector2f const& playerPos)
 {

@@ -1,7 +1,6 @@
 #pragma once
-#include "entities/Collider.h"
-// class Player;
 #include "Functions.h"
+#include "entities/Collider.h"
 #include "player/Player.h"
 #include "weapons/Attack.h"
 
@@ -9,20 +8,18 @@ class Enemy : public Collider
 {
 public:
     // Constructor
-    // Enemy();
     Enemy(const Player* player);
     virtual ~Enemy() = default;
 
-    /** @brief tick() inherited from Collider. CURRENTLY NOT IN USE, as Enemy requires a reference to the player.
-     ** @param delta
+    /* @brief tick() inherited from Collider. CURRENTLY NOT IN USE, as Enemy requires a reference to the player.
      */
-    void tick(float delta) override {};
-
-    // Functions
-    void on_collision(Collider const& other) override;
+    void tick(float delta) override { (void)delta; };
 
     /** @brief a custom tick that includes a reference to the player */
     void tick(float const delta, Vector2f const& playerPos);
+
+    // Functions
+    virtual void onCollision(Collider const& other) override;
 
     // Variables
     /** @brief Is the enemy active in the field, or just allocated memory ready to be used? Used by EnemyManager
@@ -32,13 +29,13 @@ public:
 protected:
     /** @brief Check whether the enemy can move to the intended destination
      */
-    bool canMove(Vector2f dest);
+    bool canMove(Vector2f const dest);
 
-    void move(float delta);
+    void move(float const delta, Vector2f const& playerPos);
 
     /* @brief Update destination (the player's position) at intervals
      */
-    void updateDestination(Vector2f newPos);
+    void updateDestination(Vector2f const newPos);
 
     /** @brief Triggered when the enemy collides with an Attack
      */
@@ -46,7 +43,7 @@ protected:
 
     /** @brief Triggered by tick when the enemy is immortal
      */
-    void bounceBackTick(float delta);
+    void bounceBackTick(float const delta);
 
     /** @brief What should the enemy do when player is within reach?
      */
@@ -58,7 +55,7 @@ protected:
 
     /* @brief How far is the enemy currently standing form the player
      */
-    float distanceFromPlayer{};
+    float distanceFromPlayer;
 
     /* @brief What distance should the enemy stop at
      */

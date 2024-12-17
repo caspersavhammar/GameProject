@@ -19,7 +19,7 @@ vector<Attack*> CollisionManager::getAttacks()
 {
     vector<Attack*> attacks{};
 
-    for (Collider* collider : colliders)
+    for (Collider* collider : movableColliders)
     {
         if (Attack * attack{dynamic_cast<Attack*>(collider)})
             attacks.push_back(attack);
@@ -30,7 +30,7 @@ vector<Attack*> CollisionManager::getAttacks()
 
 void CollisionManager::updateLogic(float delta)
 {
-    for (Collider* collider : instance->colliders)
+    for (Collider* collider : instance->movableColliders)
     {
         collider->tick(delta);
     }
@@ -44,9 +44,11 @@ void CollisionManager::update(float delta)
 
 void CollisionManager::checkCollisions()
 {
-    vector<Collider*> tmp{instance->colliders};
+    vector<Collider*> tmp{instance->movableColliders};
 
-    for (Collider* collider : instance->colliders)
+    // check movable against movable
+
+    for (Collider* collider : instance->movableColliders)
     {
         tmp.erase(tmp.begin());
 
@@ -54,12 +56,25 @@ void CollisionManager::checkCollisions()
         {
             if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
             {
-                collider->on_collision(*collidas);
+                collider->onCollision(*collidas);
 
-                collidas->on_collision(*collider);
-            };
-        };
-    };
+                collidas->onCollision(*collider);
+            }
+        }
+    }
+
+    for (Collider* collider : movableColliders)
+    {
+        for (Collider* collidas : stationaryColliders)
+        {
+            if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
+            {
+                collider->onCollision(*collidas);
+
+                collidas->onCollision(*collider);
+            }
+        }
+    }
 
     cleanColliders();
 }
@@ -68,7 +83,8 @@ void CollisionManager::cleanColliders()
 {
     for (Collider* e : graveyard)
     {
-        instance->colliders.erase(std::remove(instance->colliders.begin(), instance->colliders.end(), e));
+        instance->movableColliders.erase(
+            std::remove(instance->movableColliders.begin(), instance->movableColliders.end(), e));
 
         // only delete unnamed attacks
         if (dynamic_cast<Attack*>(e) != nullptr)
@@ -85,12 +101,17 @@ void CollisionManager::removeCollider(Collider* entity)
 
 void CollisionManager::emptyColliders()
 {
-    for (Collider* e : colliders)
+    for (Collider* e : movableColliders)
         removeCollider(e);
     cleanColliders();
 }
 
-void CollisionManager::addCollider(Collider* collider)
+void CollisionManager::addMovableCollider(Collider* collider)
 {
-    instance->colliders.push_back(collider);
+    instance->movableColliders.push_back(collider);
+}
+
+void CollisionManager::addStationaryCollider(Collider* collider)
+{
+    instance->stationaryColliders.push_back(collider);
 }

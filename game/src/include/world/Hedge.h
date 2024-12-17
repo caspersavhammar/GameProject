@@ -1,9 +1,9 @@
 #pragma once
 
-#include "Common.h"
-#include "managers/TextureManager.h"
+#include "entities/Collider.h"
+#include "world/Obstacle.h"
 
-class Hedge : public Sprite
+class Hedge : public Obstacle
 {
 public:
     /** @brief Constructor.

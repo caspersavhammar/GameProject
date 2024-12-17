@@ -5,9 +5,9 @@
 class ProjectileEnemy : public Enemy
 {
 public:
-    ProjectileEnemy();
     ProjectileEnemy(const Player* player);
 
+    void move(float delta, Vector2f const& playerPos);
     Bow* bow;
 
 private:

@@ -7,15 +7,15 @@ class Player;
 class Weapon
 {
 public:
-    Weapon(CollisionManager& cm, Entity* owner, float cooldown);
-    virtual void attack(Vector2f const targetPos);                       // Range attacks
-    virtual void attack(Vector2f const targetPos, float const rotation); // Melee-attacks
+    Weapon(CollisionManager const& cm, const Entity* owner, float cooldown);
+    virtual void attack(Vector2f const& targetPos);                       // Range attacks
+    virtual void attack(Vector2f const& targetPos, float const rotation); // Melee-attacks
 
 protected:
     virtual void setup() {};
     bool onCooldown();
     CollisionManager cm;
-    Entity* owner{nullptr};
+    const Entity* owner{nullptr};
 
     std::chrono::milliseconds lastActivation{};
     float cooldown{};

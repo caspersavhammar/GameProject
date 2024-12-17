@@ -1,20 +1,21 @@
 #include "player/Player.h"
 #include "enemy/Enemy.h"
+#include "world/Obstacle.h"
 // #include "enemy/MeleeEnemy.h"
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
+#include <SFML/System/Vector2.hpp>
 
 Player::Player(World* world) :
     Collider(), world{world},
-    animation{TextureManager::getInstance().getTexture("assets/sprites/Player.png"), sf::Vector2i{24, 7}, 6, 0.2f}
-
+    animation{TextureManager::getInstance().getTexture("assets/sprites/Player2.png"), sf::Vector2i{9, 6}, 3, 0.15f}
 {
     maxHP = 100;
     currentHP = 100;
-    setTexture(TextureManager::getInstance().getTexture("assets/sprites/Player.png"));
+    setTexture(TextureManager::getInstance().getTexture("assets/sprites/Player2.png"));
     setTextureRect(animation.imgIndex);
     setPosition(world->getSpawnPoint());
-    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height * 1.5);
+    setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().width);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
     CollisionManager cm = CollisionManager::getInstance();
 
@@ -122,7 +123,28 @@ void Player::upgradeMaxHP()
 
 bool Player::canMove(Vector2f newPos)
 {
-    return newPos.x > 0 && newPos.x < world->getWidth() && newPos.y > 0 && newPos.y < world->getHeight();
+    Vector2f deltaPos{getPosition() - newPos};
+
+    if (blockedDirection.x != 0)
+    {
+        if (blockedDirection.x > 0 && deltaPos.x > 0)
+            return false;
+        if (blockedDirection.x < 0 && deltaPos.x < 0)
+            return false;
+    }
+
+    if (blockedDirection.y != 0)
+    {
+        if (blockedDirection.y > 0 && deltaPos.y > 0)
+            return false;
+        if (blockedDirection.y < 0 && deltaPos.y < 0)
+            return false;
+    }
+
+    if (!(newPos.x > 0 && newPos.x < world->getWidth() && newPos.y > 0 && newPos.y < world->getHeight()))
+        return false;
+    blockedDirection = Vector2i(0, 0);
+    return true;
 }
 
 void Player::move(float delta)
@@ -163,36 +185,61 @@ void Player::animate(float delta)
 {
     // Up
     if (direction == Vector2f{0, -1})
-        animation.update(2, 1, delta);
-    // Down
-    if (direction == Vector2f{0, 1})
-        animation.update(2, 3, delta);
+        animation.update(1, 0, delta);
+    // Up Left
+    if (direction == Vector2f{-1, -1})
+        animation.update(0, 0, delta);
+    // Up Right
+    if (direction == Vector2f{1, -1})
+        animation.update(2, 0, delta);
     // Right
     if (direction == Vector2f{1, 0})
-        animation.update(2, 0, delta);
+        animation.update(2, 2, delta);
     // Left
     if (direction == Vector2f{-1, 0})
-        animation.update(2, 2, delta);
+        animation.update(0, 2, delta);
+    // Down
+    if (direction == Vector2f{0, 1})
+        animation.update(1, 4, delta);
+    // Down Left
+    if (direction == Vector2f{-1, 1})
+        animation.update(0, 4, delta);
+    // Down Right
+    if (direction == Vector2f{1, 1})
+        animation.update(2, 4, delta);
 }
 
-void Player::on_collision(Collider const& other)
+void Player::onCollision(Collider const& other)
 {
-    if (canTakeDamage())
+    if (dynamic_cast<const Obstacle*>(&other) != nullptr)
     {
-        if (dynamic_cast<const Enemy*>(&other) != nullptr)
-        {
-            takeDamage(10);
-            return;
-        }
+        Vector2f deltaPos{getPosition() - other.getPosition()};
+        if (deltaPos.x == 0)
+            blockedDirection.x = 0;
+        if (deltaPos.y == 0)
+            blockedDirection.y = 0;
 
-        const Attack* collidingProjectile = dynamic_cast<const Attack*>(&other);
-
-        if (collidingProjectile && collidingProjectile->owner != this)
-        {
-            takeDamage(collidingProjectile->damage);
-            return;
-        }
+        deltaPos.x < 0 ? blockedDirection.x = -1 : blockedDirection.x = 1;
+        deltaPos.y < 0 ? blockedDirection.y = -1 : blockedDirection.y = 1;
     }
+
+    if (dynamic_cast<const Enemy*>(&other) != nullptr)
+        if (canTakeDamage())
+        {
+            if (dynamic_cast<const Enemy*>(&other) != nullptr)
+            {
+                takeDamage(10);
+                return;
+            }
+
+            const Attack* collidingProjectile = dynamic_cast<const Attack*>(&other);
+
+            if (collidingProjectile && collidingProjectile->owner != this)
+            {
+                takeDamage(collidingProjectile->damage);
+                return;
+            }
+        }
 }
 
 bool Player::canTakeDamage()

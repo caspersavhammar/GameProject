@@ -2,13 +2,14 @@
 
 #include "Common.h"
 #include "managers/TextureManager.h"
+#include "world/Obstacle.h"
 
 /** @file Wall.h
  *  @brief Represents wall tile sprites in the game world.
  */
 
 /** @brief Game tile. */
-class Wall : public Sprite
+class Wall : public Obstacle
 {
 public:
     /** @brief Constructor.

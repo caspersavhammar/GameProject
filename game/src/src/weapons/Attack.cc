@@ -1,6 +1,7 @@
 #include "weapons/Attack.h"
 
-Attack::Attack(Vector2f _startPos, Vector2f _targetPos, float _ttl, float _speed, int _damage, Entity* _owner) :
+Attack::Attack(Vector2f const& _startPos, Vector2f const& _targetPos, float const _ttl, float const _speed,
+    int const _damage, const Entity* _owner) :
     ttl{_ttl}, damage{_damage}, speed{_speed}, targetPos{_targetPos}, owner{_owner}
 {
     direction = targetPos - _startPos;
@@ -13,7 +14,7 @@ Attack::Attack(Vector2f _startPos, Vector2f _targetPos, float _ttl, float _speed
     }
 }
 
-void Attack::tick(float delta)
+void Attack::tick(float const delta)
 {
     ttl -= delta;
     if (ttl < 0)
@@ -27,5 +28,3 @@ void Attack::destroy()
     CollisionManager cm{CollisionManager::getInstance()};
     cm.removeCollider(this);
 }
-
-Attack::~Attack() {}

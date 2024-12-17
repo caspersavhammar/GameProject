@@ -11,7 +11,8 @@ class CollisionManager
 public:
     static CollisionManager& getInstance();
     void update(float delta);
-    void addCollider(Collider*);
+    void addMovableCollider(Collider*);
+    void addStationaryCollider(Collider*);
     void removeCollider(Collider*);
     vector<Attack*> getAttacks();
     void emptyColliders();
@@ -25,6 +26,7 @@ private:
     void cleanColliders();
     void checkCollisions();
 
-    vector<Collider*> colliders;
-    vector<Collider*> graveyard;
+    vector<Collider*> movableColliders{};
+    vector<Collider*> stationaryColliders{};
+    vector<Collider*> graveyard{};
 };

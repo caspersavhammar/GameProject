@@ -45,14 +45,6 @@ Vector2f EnemyManager::randomSpawnPoint() const
     int w{static_cast<int>(rand() % WIDTH)};
     int h{static_cast<int>(rand() % HEIGHT)};
 
-    /*
-    I cant compile with this!
-    Signerat Kanotisten Sävhammar!
-    int side{rand() % 4};
-    int w{rand() % WIDTH};
-    int h{rand() % HEIGHT};
-    */
-
     switch (side)
     {
     case 0:
@@ -95,7 +87,7 @@ void EnemyManager::spawnEnemy()
             if (rangedenemy && !i->activeInTheField)
             {
                 swapVector(cachedEnemies, activeEnemies, i);
-                cm.addCollider(i);
+                cm.addMovableCollider(i);
                 i->activeInTheField = true;
                 i->setPosition(randomSpawnPoint());
                 return;
@@ -108,7 +100,7 @@ void EnemyManager::spawnEnemy()
         if (!i->activeInTheField)
         {
             swapVector(cachedEnemies, activeEnemies, i);
-            cm.addCollider(i);
+            cm.addMovableCollider(i);
             i->activeInTheField = true;
             i->setPosition(randomSpawnPoint());
             return;

@@ -41,7 +41,7 @@ public:
     /** @brief Handle collision with other entities.
      *  @param other Entity the player collided with.
      */
-    void on_collision(Collider const& other);
+    void onCollision(Collider const& other);
 
     /** @brief Set player movement direction.
      *  @param direction New movement direction vector.
@@ -94,9 +94,10 @@ private:
 
     Animation animation;
 
-    Vector2f direction{0.f, 0.f};
+    Vector2f direction{0.f, 0.f};           // direction is set to 0.f 0.f att the end of every frame.
     Vector2f mostRecentDirection{0.f, 0.f}; // Separate Vector2f for getting the most recent movement-drection, because
-                                            // direction is set to 0.f 0.f att the end of every frame.
+    Vector2i blockedDirection{};            // Used to store what directions the player cannot move in.
+
     float speed{500.0f};
     float maxSpeed{800.0f};
 

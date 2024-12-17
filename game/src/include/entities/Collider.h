@@ -7,7 +7,7 @@ class Collider : public Entity
 public:
     using Entity::Entity;
 
-    virtual void on_collision(Collider const& other) = 0;
+    virtual void onCollision(Collider const& other) = 0;
 
     // Hack to update entities in collission manager,
     // maybe we should make an update singleton or

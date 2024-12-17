@@ -7,14 +7,15 @@ class Attack : public Collider
 {
 public:
     // Constructors
-    virtual ~Attack();
-    Attack(const Vector2f startPos, const Vector2f targetPos, float ttl, float speed, int damage, Entity* owner);
+    virtual ~Attack() = default;
+    Attack(Vector2f const& startPos, Vector2f const& targetPos, float const ttl, float const speed, int const damage,
+        const Entity* owner);
 
-    virtual void tick(float delta) override;
-    virtual void on_collision(Collider const& other) = 0;
+    virtual void tick(float const delta) override;
+    virtual void onCollision(Collider const& other) = 0;
 
     int damage{};
-    Entity* owner;
+    const Entity* owner;
 
 protected:
     void destroy();

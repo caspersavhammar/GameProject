@@ -25,6 +25,7 @@ Player::Player(World* world) :
 
 Player::~Player()
 {
+    XP = 0;
     delete currentRightHandWeapon;
     delete currentLeftHandWeapon;
 }
@@ -116,6 +117,14 @@ void Player::upgradeMaxHP()
     {
         maxHP = (maxHP * 1.05);
     }
+    return;
+}
+
+void Player::upgradeHP(int const val)
+{
+    currentHP += val;
+    if (currentHP >= maxHP)
+        currentHP = maxHP;
     return;
 }
 

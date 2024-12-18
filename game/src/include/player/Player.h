@@ -55,6 +55,11 @@ public:
     /** @brief Increase player maximum health. */
     void upgradeMaxHP();
 
+    /** @brief Increase player current health.
+     *  @param val Increases by integer val.
+     */
+    void upgradeHP(int const val);
+
     /** @brief Get current movement direction.
      *  @returns Current direction vector.
      */

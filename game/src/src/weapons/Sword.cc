@@ -11,5 +11,5 @@ void Sword::attack(Vector2f const& targetPos, float const rotation)
 {
     CollisionManager cm{CollisionManager::getInstance()};
     Slash* slash = new Slash(owner->getPosition(), targetPos, rotation, owner);
-    cm.addStationaryCollider(slash);
+    cm.addMovableCollider(slash);
 }

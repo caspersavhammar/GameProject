@@ -2,7 +2,6 @@
 #include "Common.h"
 #include "enemy/Enemy.h"
 #include "world/Obstacle.h"
-// #include "enemy/MeleeEnemy.h"
 #include <SFML/System/Clock.hpp>
 #include <SFML/System/Time.hpp>
 #include <SFML/System/Vector2.hpp>
@@ -233,15 +232,16 @@ void Player::onCollision(Collider const& other)
                 takeDamage(10);
                 return;
             }
-
-            const Attack* collidingProjectile = dynamic_cast<const Attack*>(&other);
-
-            if (collidingProjectile && collidingProjectile->owner != this)
-            {
-                takeDamage(collidingProjectile->damage);
-                return;
-            }
         }
+
+    const Arrow* collidingProjectile = dynamic_cast<const Arrow*>(&other);
+
+    if (collidingProjectile && collidingProjectile->owner != this)
+    {
+        takeDamage(collidingProjectile->damage);
+
+        return;
+    }
 }
 
 bool Player::canTakeDamage()

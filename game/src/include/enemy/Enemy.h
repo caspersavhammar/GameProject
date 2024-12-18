@@ -26,6 +26,8 @@ public:
      */
     bool activeInTheField{};
 
+    int xpDrop{10};
+
 protected:
     /** @brief Check whether the enemy can move to the intended destination
      */

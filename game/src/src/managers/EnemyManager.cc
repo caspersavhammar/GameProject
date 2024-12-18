@@ -1,6 +1,7 @@
 #include "managers/EnemyManager.h"
 
-EnemyManager::EnemyManager(Player* player, const View* gameView) : player{player}, gameView{gameView}
+EnemyManager::EnemyManager(Player* player, const View* gameView) :
+    player{player}, gameView{gameView}, numberOfEnemiesToSpawn{4}, maximumAllowedEnemies{10}
 {
     // Pre-allocate for 100 enemies.
     for (int i{0}; i < 100; ++i)
@@ -113,7 +114,7 @@ void EnemyManager::benchEnemy(Enemy* enemy)
     CollisionManager cm{CollisionManager::getInstance()};
     cm.removeCollider(enemy);
     swapVector(activeEnemies, cachedEnemies, enemy);
-    player->addXP(50);
+    player->addXP(enemy->xpDrop);
 }
 
 void EnemyManager::tick(float delta)

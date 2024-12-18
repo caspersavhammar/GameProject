@@ -104,8 +104,8 @@ private:
     Vector2f mostRecentDirection{0.f, 0.f}; // Separate Vector2f for getting the most recent movement-drection, because
     Vector2f blockedDirection{};            // Used to store what directions the player cannot move in.
 
-    float speed{500.0f};
-    float maxSpeed{800.0f};
+    float speed{300.0f};
+    float maxSpeed{500.0f};
 
     // Dash
     bool dashing{};

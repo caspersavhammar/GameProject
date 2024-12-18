@@ -74,6 +74,7 @@ public:
 
     void addXP(int amount);
     static int getXP() { return XP; };
+    static void resetXP();
 
 private:
     /** @brief Check if player can move to new position.

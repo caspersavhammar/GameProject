@@ -25,7 +25,6 @@ Player::Player(World* world) :
 
 Player::~Player()
 {
-    XP = 0;
     delete currentRightHandWeapon;
     delete currentLeftHandWeapon;
 }
@@ -267,6 +266,11 @@ void Player::takeDamage(int amount)
 void Player::addXP(int amount)
 {
     XP += amount;
+}
+
+void Player::resetXP()
+{
+    XP = 0;
 }
 
 int Player::XP{};

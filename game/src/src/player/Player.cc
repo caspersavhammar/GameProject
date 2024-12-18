@@ -131,7 +131,7 @@ bool Player::canMove(Vector2f newPos)
     if (!(newPos.x > 0 && newPos.x < world->getWidth() && newPos.y > 0 && newPos.y < world->getHeight()))
         return false;
 
-    blockedDirection = Vector2i(0, 0);
+    blockedDirection = Vector2f(0, 0);
     return true;
 }
 
@@ -140,6 +140,13 @@ void Player::move(float delta)
     if (direction.x == 0 && direction.y == 0)
         return;
 
+    // Both blockeddirection have a value AND direction x XOR direction y is zero
+    //  This helps against getting stuck while walking diagonally into a wall
+    if (((blockedDirection.x != 0) && (blockedDirection.y != 0)) && ((direction.x != 0) != (direction.y != 0)))
+    {
+        blockedDirection.x = direction.y;
+        blockedDirection.y = direction.x;
+    }
     float length{std::sqrt(direction.x * direction.x + direction.y * direction.y)};
 
     if (length != 0)
@@ -206,13 +213,7 @@ void Player::onCollision(Collider const& other)
         blockedDirection.x = getDirection().x;
         blockedDirection.y = getDirection().y;
 
-        if (blockedDirection.x != 0 && blockedDirection.y != 0)
-            deltapos.x < deltapos.y ? blockedDirection.x = 0 : blockedDirection.y = 0;
-
-        setPosition(getPosition() - (getDirection() * 5.f));
-
-        cout << "blocked x : " << blockedDirection.x << " direction x : " << getDirection().x << endl;
-        cout << "blocked y : " << blockedDirection.y << " direction y : " << getDirection().y << endl;
+        setPosition(getPosition() - (getDirection() * 6.f));
     }
 
     if (dynamic_cast<const Enemy*>(&other) != nullptr)

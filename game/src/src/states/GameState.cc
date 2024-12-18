@@ -47,6 +47,12 @@ void GameState::draw() const
     drawWorld();
     drawEntities();
     window->draw(player);
+
+    if (DEBUG == true)
+    {
+        drawRectDebug();
+    }
+
     drawUI();
 
     window->display();
@@ -198,6 +204,58 @@ void GameState::drawUI() const
     window->draw(ammoText);
     window->draw(weaponText);
     window->draw(fpsCounter);
+}
+
+void GameState::drawRectDebug() const
+{
+    sf::RectangleShape debugRectangle;
+    debugRectangle.setFillColor(sf::Color::Transparent);
+    debugRectangle.setOutlineColor(sf::Color::Red);
+    debugRectangle.setOutlineThickness(2.0f); // Set outline thickness
+
+    sf::FloatRect bounds = player.getGlobalBounds();
+    debugRectangle.setSize(sf::Vector2f(bounds.width, bounds.height));
+    debugRectangle.setPosition(bounds.left, bounds.top);
+
+    window->draw(debugRectangle);
+
+    for (Entity* e : CollisionManager::getInstance().getAttacks())
+    {
+        sf::FloatRect bounds = e->getGlobalBounds();
+        debugRectangle.setSize(sf::Vector2f(bounds.width, bounds.height));
+        debugRectangle.setPosition(bounds.left, bounds.top);
+
+        window->draw(debugRectangle);
+    }
+
+    for (auto const& enemy : enemyManager.getActiveEnemies())
+    {
+        if (enemy->activeInTheField)
+        {
+            sf::FloatRect bounds = enemy->getGlobalBounds();
+            debugRectangle.setSize(sf::Vector2f(bounds.width, bounds.height));
+            debugRectangle.setPosition(bounds.left, bounds.top);
+
+            window->draw(debugRectangle);
+        }
+    }
+
+    sf::FloatRect viewBounds;
+    sf::Vector2f viewCenter = gameView.getCenter();
+    sf::Vector2f viewSize = gameView.getSize();
+    viewBounds.left = viewCenter.x - (viewSize.x / 2.0f);
+    viewBounds.top = viewCenter.y - (viewSize.y / 2.0f);
+    viewBounds.width = viewSize.x;
+    viewBounds.height = viewSize.y;
+
+    // Draw a rect around all staionary colliders within view
+    for (Collider* c : CollisionManager::getInstance().getCollidersDebugRect(viewBounds))
+    {
+        sf::FloatRect bounds = c->getGlobalBounds();
+        debugRectangle.setSize(sf::Vector2f(bounds.width, bounds.height));
+        debugRectangle.setPosition(bounds.left, bounds.top);
+        window->draw(debugRectangle);
+    }
 }
 
 void GameState::panToFollowPlayer(bool instant)

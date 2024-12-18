@@ -106,6 +106,22 @@ void CollisionManager::emptyColliders()
     cleanColliders();
 }
 
+vector<Collider*> CollisionManager::getCollidersDebugRect(FloatRect const& viewBounds)
+{
+    vector<Collider*> colliders;
+
+    // Fetch all colliders within the view
+    for (Collider* c : stationaryColliders)
+    {
+        if (viewBounds.intersects(c->getGlobalBounds()))
+        {
+            colliders.push_back(c);
+        }
+    }
+
+    return colliders;
+}
+
 void CollisionManager::addMovableCollider(Collider* collider)
 {
     instance->movableColliders.push_back(collider);

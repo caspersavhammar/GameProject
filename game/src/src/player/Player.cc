@@ -253,3 +253,5 @@ void Player::addXP(int amount)
 {
     XP += amount;
 }
+
+int Player::XP{};

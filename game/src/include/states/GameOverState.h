@@ -13,7 +13,7 @@ public:
     /** @brief Constructor.
      *  @param window Pointer to main render window.
      */
-    GameOverState(RenderWindow* window);
+    GameOverState(RenderWindow* window, int const XP);
 
     /** @brief Destructor. */
     ~GameOverState() override = default;
@@ -37,4 +37,8 @@ private:
     void initUI() override;
 
     Menu<States> menu;
+
+    Font XPFont;
+    int XP;
+    Text XPText{"You got " + std::to_string(XP) + " XP ", XPFont};
 };

@@ -38,6 +38,8 @@ int main(int argc, char* argv[])
             mode = DisplayMode::Max;
         else if (arg == "--small" || arg == "-S")
             mode = DisplayMode::Small;
+        else if (arg == "--debug")
+            DEBUG = true;
     }
 
     Game game{};

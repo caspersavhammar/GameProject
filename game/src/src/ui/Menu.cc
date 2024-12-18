@@ -1,4 +1,5 @@
 #include "ui/Menu.h"
+#include "InputEvents.h"
 
 template <typename T> Menu<T>::Menu(RenderWindow* window) : window{window}
 {
@@ -17,9 +18,10 @@ template <typename T> void Menu<T>::draw() const
 
 template <typename T> void Menu<T>::handleInput(const InputEvent& event)
 {
-    if (event.type == InputEvent::Up && selectedItem > 0)
+    if ((event.type == InputEvent::Up || event.type == InputEvent::Left) && selectedItem > 0)
         --selectedItem;
-    if (event.type == InputEvent::Down && selectedItem < static_cast<int>(menuItems.size()) - 1)
+    if ((event.type == InputEvent::Down || event.type == InputEvent::Right) &&
+        selectedItem < static_cast<int>(menuItems.size()) - 1)
         ++selectedItem;
     if (event.type == InputEvent::Enter)
         itemSelected = true;

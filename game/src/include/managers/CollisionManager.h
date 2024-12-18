@@ -17,6 +17,10 @@ public:
     vector<Attack*> getAttacks();
     void emptyColliders();
 
+    /* @brief Used by GameState to get all colliders within view during DEBUG
+     */
+    vector<Collider*> getCollidersDebugRect(FloatRect const&);
+
 private:
     CollisionManager() = default;
 

@@ -77,6 +77,7 @@ void World::parse()
             {
             case '@':
                 spawnPoint = Vector2f(xPos, yPos);
+                [[fallthrough]];
             case '.':
                 world.emplace_back(coord, Grass{xPos, yPos});
                 break;

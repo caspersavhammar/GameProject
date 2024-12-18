@@ -1,4 +1,5 @@
 #include "player/Player.h"
+#include "Common.h"
 #include "enemy/Enemy.h"
 #include "world/Obstacle.h"
 // #include "enemy/MeleeEnemy.h"
@@ -121,26 +122,15 @@ void Player::upgradeMaxHP()
 
 bool Player::canMove(Vector2f newPos)
 {
-    Vector2f deltaPos{getPosition() - newPos};
+    if (blockedDirection.x != 0 && blockedDirection.x == getDirection().x)
+        return false;
 
-    if (blockedDirection.x != 0)
-    {
-        if (blockedDirection.x > 0 && deltaPos.x > 0)
-            return false;
-        if (blockedDirection.x < 0 && deltaPos.x < 0)
-            return false;
-    }
-
-    if (blockedDirection.y != 0)
-    {
-        if (blockedDirection.y > 0 && deltaPos.y > 0)
-            return false;
-        if (blockedDirection.y < 0 && deltaPos.y < 0)
-            return false;
-    }
+    if (blockedDirection.y != 0 && blockedDirection.y == getDirection().y)
+        return false;
 
     if (!(newPos.x > 0 && newPos.x < world->getWidth() && newPos.y > 0 && newPos.y < world->getHeight()))
         return false;
+
     blockedDirection = Vector2i(0, 0);
     return true;
 }
@@ -211,12 +201,18 @@ void Player::onCollision(Collider const& other)
 {
     if (dynamic_cast<const Obstacle*>(&other) != nullptr)
     {
-        Vector2f deltaPos{getPosition() - other.getPosition()};
+        Vector2f deltapos{getPosition() - other.getPosition()};
 
-        deltaPos.x < 0 ? blockedDirection.x = -1 : blockedDirection.x = 1;
-        deltaPos.y < 0 ? blockedDirection.y = -1 : blockedDirection.y = 1;
-        cout << blockedDirection.x << "  :  ";
-        cout << blockedDirection.y << endl;
+        blockedDirection.x = getDirection().x;
+        blockedDirection.y = getDirection().y;
+
+        if (blockedDirection.x != 0 && blockedDirection.y != 0)
+            deltapos.x < deltapos.y ? blockedDirection.x = 0 : blockedDirection.y = 0;
+
+        setPosition(getPosition() - (getDirection() * 5.f));
+
+        cout << "blocked x : " << blockedDirection.x << " direction x : " << getDirection().x << endl;
+        cout << "blocked y : " << blockedDirection.y << " direction y : " << getDirection().y << endl;
     }
 
     if (dynamic_cast<const Enemy*>(&other) != nullptr)

@@ -1,7 +1,9 @@
 #include "states/MainMenuState.h"
+#include "player/Player.h"
 
 MainMenuState::MainMenuState(RenderWindow* window) : State(window, States::MainMenu), menu{window}
 {
+    Player::resetXP();
     initUI();
 }
 

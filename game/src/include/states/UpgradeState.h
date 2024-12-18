@@ -1,6 +1,7 @@
 #pragma once
 #include "player/Player.h"
 #include "states/State.h"
+#include "ui/Menu.h"
 
 /** @file UpgradeState.h
  *  @brief State for handling player upgrades and ability improvements.
@@ -25,27 +26,19 @@ public:
      */
     States tick(float delta) override;
 
+    /** @brief Render upgrade menu and options. */
+    void draw() const override;
+
     /** @brief Handle input events for upgrade selection.
      *  @param event Input event to process.
      */
     void handleInput(const InputEvent& event) override;
 
-    /** @brief Render upgrade menu and options. */
-    void draw() const override;
-
 private:
     /** @brief Initialize upgrade menu resources and UI elements. */
     void initUI() override;
 
-    Font titleFont;
-    Font textFont;
-    Texture bgTexture;
-    Sprite background;
-    Text title{"Upgrades", titleFont};
-    vector<Text> upgrades;
-    int selectedItem{};
-    bool itemSelected{};
-    bool mouseClick{};
-    Vector2f mousePos{};
+    Menu<string> menu;
+
     Player* player;
 };

@@ -120,6 +120,14 @@ void Player::upgradeMaxHP()
     return;
 }
 
+void Player::upgradeHP(int const val)
+{
+    currentHP += val;
+    if (currentHP >= maxHP)
+        currentHP = maxHP;
+    return;
+}
+
 bool Player::canMove(Vector2f newPos)
 {
     if (blockedDirection.x != 0 && blockedDirection.x == getDirection().x)
@@ -176,6 +184,7 @@ void Player::attack(bool rightHand, Vector2f targetPos)
     // When the player shoots
     currentLeftHandWeapon->attack(targetPos);
 }
+
 void Player::animate(float delta)
 {
     // Up
@@ -247,12 +256,22 @@ bool Player::canTakeDamage()
 
 void Player::takeDamage(int amount)
 {
+    if (NO_DAMAGE)
+    {
+        return;
+    }
+
     currentHP -= amount;
 }
 
 void Player::addXP(int amount)
 {
     XP += amount;
+}
+
+void Player::resetXP()
+{
+    XP = 0;
 }
 
 int Player::XP{};

@@ -72,7 +72,7 @@ void StateManager::handeStateChange(States const result)
         break;
     case GameOver:
         popState();
-        pushState(new GameOverState(window));
+        pushState(new GameOverState(window, Player::getXP()));
         break;
     default:
         break;

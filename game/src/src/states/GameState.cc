@@ -26,7 +26,7 @@ States GameState::tick(float delta)
     if (player.getIsDead())
         return States::GameOver;
 
-    if (player.getXP() >= nextUpgrade)
+    if (player.getXP() >= nextUpgrade && !NO_UPGRADES)
     {
         nextUpgrade += (nextUpgrade * 1.2);
         return States::Upgrade;
@@ -48,9 +48,9 @@ void GameState::draw() const
     drawEntities();
     window->draw(player);
 
-    if (DEBUG == true)
+    if (SHOW_COLLIDERS == true)
     {
-        drawRectDebug();
+        drawCollidersDebug();
     }
 
     drawUI();
@@ -198,6 +198,11 @@ void GameState::drawUI() const
 {
     window->setView(guiView);
 
+    if (NO_UI)
+    {
+        return;
+    }
+
     xpBar.draw(window);
     hpBar.draw(window);
 
@@ -206,40 +211,41 @@ void GameState::drawUI() const
     window->draw(fpsCounter);
 }
 
-void GameState::drawRectDebug() const
+void GameState::drawCollidersDebug() const
 {
     sf::RectangleShape debugRectangle;
     debugRectangle.setFillColor(sf::Color::Transparent);
     debugRectangle.setOutlineColor(sf::Color::Red);
-    debugRectangle.setOutlineThickness(2.0f); // Set outline thickness
+    debugRectangle.setOutlineThickness(2.0f);
 
+    // Ritar spelarens bounding box
     sf::FloatRect bounds = player.getGlobalBounds();
     debugRectangle.setSize(sf::Vector2f(bounds.width, bounds.height));
     debugRectangle.setPosition(bounds.left, bounds.top);
-
     window->draw(debugRectangle);
 
+    // Ritar attacker
     for (Entity* e : CollisionManager::getInstance().getAttacks())
     {
-        sf::FloatRect bounds = e->getGlobalBounds();
+        bounds = e->getGlobalBounds();
         debugRectangle.setSize(sf::Vector2f(bounds.width, bounds.height));
         debugRectangle.setPosition(bounds.left, bounds.top);
-
         window->draw(debugRectangle);
     }
 
+    // Ritar fiender
     for (auto const& enemy : enemyManager.getActiveEnemies())
     {
         if (enemy->activeInTheField)
         {
-            sf::FloatRect bounds = enemy->getGlobalBounds();
+            bounds = enemy->getGlobalBounds();
             debugRectangle.setSize(sf::Vector2f(bounds.width, bounds.height));
             debugRectangle.setPosition(bounds.left, bounds.top);
-
             window->draw(debugRectangle);
         }
     }
 
+    // Ritar kolliders inom vy
     sf::FloatRect viewBounds;
     sf::Vector2f viewCenter = gameView.getCenter();
     sf::Vector2f viewSize = gameView.getSize();
@@ -248,10 +254,9 @@ void GameState::drawRectDebug() const
     viewBounds.width = viewSize.x;
     viewBounds.height = viewSize.y;
 
-    // Draw a rect around all staionary colliders within view
     for (Collider* c : CollisionManager::getInstance().getCollidersDebugRect(viewBounds))
     {
-        sf::FloatRect bounds = c->getGlobalBounds();
+        bounds = c->getGlobalBounds();
         debugRectangle.setSize(sf::Vector2f(bounds.width, bounds.height));
         debugRectangle.setPosition(bounds.left, bounds.top);
         window->draw(debugRectangle);

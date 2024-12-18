@@ -57,7 +57,7 @@ private:
     void drawWorld() const;
     void drawEntities() const;
     void drawUI() const;
-    void drawRectDebug() const;
+    void drawCollidersDebug() const;
 
     /** @brief Move the gameView to follow player on the map. */
     void panToFollowPlayer(bool instant = false);

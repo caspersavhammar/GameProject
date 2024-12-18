@@ -118,6 +118,11 @@ void EnemyManager::benchEnemy(Enemy* enemy)
 
 void EnemyManager::tick(float delta)
 {
+    if (NO_ENEMIES)
+    {
+        return;
+    }
+
     for (Enemy* i : activeEnemies)
     {
         if (!i->activeInTheField)

@@ -48,4 +48,10 @@ inline float const RATIO{static_cast<float>(WIDTH) / HEIGHT};
 inline string const TITLE{"Game"};
 inline double const FPS{60.0};
 
+// Debug-flags, based on terminal arguments
+inline bool NO_ENEMIES{false};
+inline bool NO_UPGRADES{false};
+inline bool NO_UI{false};
+inline bool NO_DAMAGE{false};
+inline bool SHOW_COLLIDERS{false};
 inline bool DEBUG{false};

@@ -24,22 +24,44 @@
  *  @return Status code indicating program execution result.
  *  @details Initializes and runs the game with specified display mode.
  */
-int main(int argc, char* argv[])
+int main(int argc, const char** argv)
 {
     DisplayMode mode{DisplayMode::Max};
 
     if (argc > 1)
     {
-        string arg{argv[1]};
+        // Spara alla terminalargument i en lämplig behållare (vector)
+        vector<string> args{argv + 1, argv + argc};
 
-        if (arg == "--fullscreen" || arg == "-F")
-            mode = DisplayMode::Full;
-        else if (arg == "--max" || arg == "-M")
-            mode = DisplayMode::Max;
-        else if (arg == "--small" || arg == "-S")
-            mode = DisplayMode::Small;
-        else if (arg == "--debug")
-            DEBUG = true;
+        // Iterera genom listan med kommandoradsargument och gör följande:
+        for_each(args.begin(), args.end(), [&](const string& arg)
+        {
+            // Avgör vilken operation flag motsvarar och utför den.
+            if (arg == "--fullscreen" || arg == "-F")
+                mode = DisplayMode::Full;
+            else if (arg == "--max" || arg == "-M")
+                mode = DisplayMode::Max;
+            else if (arg == "--small" || arg == "-S")
+                mode = DisplayMode::Small;
+            else if (arg == "--noenemies")
+                NO_ENEMIES = true;
+            else if (arg == "--noupgrades")
+                NO_UPGRADES = true;
+            else if (arg == "--noui")
+                NO_UI = true;
+            else if (arg == "--nodamage")
+                NO_DAMAGE = true;
+            else if (arg == "--showcolliders")
+                SHOW_COLLIDERS = true;
+            else if (arg == "--debug")
+            {
+                NO_ENEMIES = true;
+                NO_UPGRADES = true;
+                NO_UI = true;
+                NO_DAMAGE = true;
+                SHOW_COLLIDERS = true;
+            }
+        });
     }
 
     Game game{};

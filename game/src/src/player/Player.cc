@@ -119,6 +119,14 @@ void Player::upgradeMaxHP()
     return;
 }
 
+void Player::upgradeHP(int const val)
+{
+    currentHP += val;
+    if (currentHP >= maxHP)
+        currentHP = maxHP;
+    return;
+}
+
 bool Player::canMove(Vector2f newPos)
 {
     Vector2f deltaPos{getPosition() - newPos};
@@ -264,6 +272,11 @@ void Player::takeDamage(int amount)
 void Player::addXP(int amount)
 {
     XP += amount;
+}
+
+void Player::resetXP()
+{
+    XP = 0;
 }
 
 int Player::XP{};

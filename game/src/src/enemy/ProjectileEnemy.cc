@@ -3,7 +3,8 @@
 ProjectileEnemy::ProjectileEnemy(const Player* player) :
     Enemy(player), bow{new Bow(CollisionManager::getInstance(), this)}, fireRateThrottle{1.f}
 {
-    setTexture(AssetManager::getInstance().getTexture("assets/projectileEnemy.png"));
+    setTexture(AssetManager::getInstance().getTexture("assets/sprites/ProjectileEnemy.png"));
+    setTextureRect(animation.imgIndex);
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
     speed = 300;

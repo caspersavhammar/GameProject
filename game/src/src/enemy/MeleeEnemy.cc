@@ -2,7 +2,8 @@
 
 MeleeEnemy::MeleeEnemy(const Player* player) : Enemy(player)
 {
-    setTexture(AssetManager::getInstance().getTexture("assets/meleeEnemy.png"));
+    setTexture(AssetManager::getInstance().getTexture("assets/sprites/MeleeEnemy.png"));
+    setTextureRect(animation.imgIndex);
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
     maxHP = 30;

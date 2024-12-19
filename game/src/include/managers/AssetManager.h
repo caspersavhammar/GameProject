@@ -34,7 +34,7 @@ public:
      *  @param height The height of the textures.
      *  @returns Const reference to part of cached texture.
      */
-    Texture const& getTexturePos(string const& path, int row, int col, int width = TILE, int height = TILE);
+    Texture const& getTexturePos(string const& path, int row, int col, int width = 32, int height = 32);
 
     /** @brief Generate a random tile position from a set of valid coordinates.
      *  @param defaultChanse The default chance of base tile (pos 0 in vector).

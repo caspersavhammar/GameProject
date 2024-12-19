@@ -186,30 +186,37 @@ void Player::attack(bool rightHand, Vector2f targetPos)
 
 void Player::animate(float delta)
 {
+    bool updatedDirection{};
+    if (preAnimateDirection != direction && direction != Vector2f{0, 0})
+    {
+        updatedDirection = true;
+        preAnimateDirection = direction;
+    }
+
     // Up
     if (direction == Vector2f{0, -1})
-        animation.update(1, 0, delta);
+        animation.update(3, 0, delta, updatedDirection);
     // Up Left
     if (direction == Vector2f{-1, -1})
-        animation.update(0, 0, delta);
+        animation.update(0, 0, delta, updatedDirection);
     // Up Right
     if (direction == Vector2f{1, -1})
-        animation.update(2, 0, delta);
+        animation.update(6, 0, delta, updatedDirection);
     // Right
     if (direction == Vector2f{1, 0})
-        animation.update(2, 2, delta);
+        animation.update(6, 2, delta, updatedDirection);
     // Left
     if (direction == Vector2f{-1, 0})
-        animation.update(0, 2, delta);
+        animation.update(0, 2, delta, updatedDirection);
     // Down
     if (direction == Vector2f{0, 1})
-        animation.update(1, 4, delta);
+        animation.update(3, 4, delta, updatedDirection);
     // Down Left
     if (direction == Vector2f{-1, 1})
-        animation.update(0, 4, delta);
+        animation.update(0, 4, delta, updatedDirection);
     // Down Right
     if (direction == Vector2f{1, 1})
-        animation.update(2, 4, delta);
+        animation.update(6, 4, delta, updatedDirection);
 }
 
 void Player::onCollision(Collider const& other)

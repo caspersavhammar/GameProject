@@ -23,14 +23,14 @@ public:
      *  @param row int What row to start the animation at.
      *  @param delta Time since last update in seconds.
      */
-    void update(int column, int row, float delta);
+    void update(int imageX, int row, float delta, bool newDirection = false);
 
     IntRect imgIndex;
 
 private:
     Vector2i imageCount;
     Vector2i currentImage{0, 0};
-    int columnDivider;
+    int imagesPerColumn;
 
     float totalTime{0.0f};
     float switchTime;

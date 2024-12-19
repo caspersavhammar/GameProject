@@ -15,10 +15,9 @@ public:
 
     int damage{};
     const Entity* owner;
-
-protected:
     void destroy();
 
+protected:
     float ttl{};
     float speed{};
 

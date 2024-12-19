@@ -1,7 +1,7 @@
 #include "enemy/Enemy.h"
 
 Enemy::Enemy(const Player* player) :
-    speed{300.f}, updateFrequency{0.5f}, countDown{0}, immortal{false}, immortalDuration{1.f},
+    speed{200.f}, updateFrequency{0.5f}, countDown{0}, immortal{false}, immortalDuration{1.f},
     immortalTime{immortalDuration}
 {
     updateDestination(player->getPosition());
@@ -13,11 +13,10 @@ void Enemy::onCollision(Collider const& other)
 
     if (attack)
     {
-        const Player* player = dynamic_cast<const Player*>(attack->owner);
-
-        if (player && !immortal)
+        if (dynamic_cast<const Player*>(attack->owner) != nullptr && !immortal)
         {
             onAttacked(attack->damage);
+            // TODO: Destroy projectile
         }
     }
 }
@@ -34,12 +33,12 @@ void Enemy::onAttacked(int const damage)
         return;
     }
 
-    // Calculate Enemy Bounce Back Trajectory.
+    // Calculate Enemy Dash Back Trajectory when hit by Attack.
     if (direction.x == 0 && direction.y == 0)
         return;
 
     float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
-    Vector2f normalized(0, 0);
+    Vector2f normalized{0, 0};
 
     if (length != 0)
     {
@@ -47,19 +46,9 @@ void Enemy::onAttacked(int const damage)
         normalized.y = direction.y / length;
     }
 
-    // Reverse the direction by negating the normalized vector
-    normalized.x = -normalized.x;
-    normalized.y = -normalized.y;
-
-    // cout << "Enemy hit by projectile when not immortal. Immortal is currently: " << immortal << endl;
-
     immortal = true;
-    immortalTime = 0.f;
-    bounceStart = getPosition();
-    destination = Vector2f{getPosition().x + (normalized.x * 250), getPosition().y + (normalized.y * 250)};
-    // bounceStart = getPosition();
-
-    // cout << "Immortal is now: " << immortal << endl;
+    immortalTime = 0;
+    destination = Vector2f{getPosition().x + (-normalized.x * 100), getPosition().y + (-normalized.y * 100)};
 }
 
 void Enemy::tick(float const delta, Vector2f const& playerPos)
@@ -69,11 +58,13 @@ void Enemy::tick(float const delta, Vector2f const& playerPos)
 
     if (immortal)
     {
-        immortalTime -= delta;
-        bounceBackTick(delta);
+        immortalTime += delta;
+        dashTick();
+        return;
     }
     else
     {
+        // Update destination and distanceFromPlayer based onplayer's position
         if (countDown <= 0)
             updateDestination(playerPos);
 
@@ -88,9 +79,10 @@ void Enemy::tick(float const delta, Vector2f const& playerPos)
     }
 }
 
-bool Enemy::canMove(Vector2f const dest)
+bool Enemy::canMove(Vector2f const& dest)
 {
-    // ta bort när du använder dest.
+    // To be used with path-finding.
+    // Not yet implemented
     (void)dest;
     return true;
 }
@@ -103,25 +95,24 @@ void Enemy::move(float const delta, Vector2f const& playerPos)
         setPosition(getPosition() + (direction * speed * delta));
 }
 
-void Enemy::bounceBackTick(float const delta)
+void Enemy::dashTick()
 {
     // Check whether the bounce is over
-    if (immortalTime <= 0)
+    if (immortalTime >= immortalDuration)
     {
-        immortalTime = immortalDuration;
+        immortalTime = 0;
         immortal = false;
         return;
     }
 
-    immortalTime += delta;
-    float easedX = easeOutExpo(immortalTime, getPosition().x, getPosition().x, immortalDuration);
-    float easedY = easeOutExpo(immortalTime, getPosition().y, getPosition().y, immortalDuration);
+    float easedX = easeOutExpo(immortalTime * 2, getPosition().x, destination.x, immortalDuration);
+    float easedY = easeOutExpo(immortalTime * 2, getPosition().y, destination.y, immortalDuration);
     Vector2f easedPosition{easedX, easedY};
 
     setPosition(easedPosition);
 }
 
-void Enemy::updateDestination(Vector2f const newPos)
+void Enemy::updateDestination(Vector2f const& newPos)
 {
     if (newPos.x == destination.x && newPos.y == destination.y)
     {
@@ -140,8 +131,8 @@ void Enemy::updateDestination(Vector2f const newPos)
         direction /= length;
     }
 
-    // Reset the timer
-    countDown = updateFrequency;
+    // Reset the timer, shorter intervals if enemy is closer to player
+    countDown = (distanceFromPlayer < 50) ? updateFrequency * 0.5f : updateFrequency;
 }
 
 void Enemy::playerWithinReach(Vector2f const& playerPos)

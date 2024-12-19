@@ -86,10 +86,6 @@ void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider
 
             if (colliderHitbox.intersects(collidasHitbox))
             {
-                cout << colliderHitbox.top << " " << colliderHitbox.left << " " << colliderHitbox.width << " "
-                     << colliderHitbox.height << " " << endl;
-                cout << collidasHitbox.top << " " << collidasHitbox.left << " " << collidasHitbox.width << " "
-                     << collidasHitbox.height << " " << endl;
                 collider->onCollision(*collidas);
 
                 collidas->onCollision(*collider);

@@ -1,4 +1,8 @@
 #include "managers/CollisionManager.h"
+#include "enemy/Enemy.h"
+#include "entities/Entity.h"
+#include "weapons/Attack.h"
+#include <memory>
 
 CollisionManager* CollisionManager::instance;
 
@@ -43,9 +47,13 @@ void CollisionManager::update(float delta)
 
 void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider*>& second)
 {
+    bool internalCheck{};
+
+    vector<Collider*> tmp{second};
+
     if (first == second)
     {
-        vector<Collider*> tmp{second};
+        internalCheck = true;
 
         for (Collider* collider : first)
         {
@@ -60,12 +68,28 @@ void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider
             }
         }
     }
+
     for (Collider* collider : first)
     {
-        for (Collider* collidas : second)
+        if (internalCheck)
+            tmp.erase(tmp.begin());
+
+        for (Collider* collidas : tmp)
         {
-            if (collider->getHitbox()->getGlobalBounds().intersects(collidas->getHitbox()->getGlobalBounds()))
+            Vector2f colliderSize{
+                collider->getHitbox()->getLocalBounds().width, collider->getHitbox()->getLocalBounds().height};
+            FloatRect colliderHitbox{FloatRect(collider->getPosition(), colliderSize)};
+
+            Vector2f collidasSize{
+                collidas->getHitbox()->getLocalBounds().width, collider->getHitbox()->getLocalBounds().height};
+            FloatRect collidasHitbox{FloatRect(collidas->getPosition(), colliderSize)};
+
+            if (colliderHitbox.intersects(collidasHitbox))
             {
+                cout << colliderHitbox.top << " " << colliderHitbox.left << " " << colliderHitbox.width << " "
+                     << colliderHitbox.height << " " << endl;
+                cout << collidasHitbox.top << " " << collidasHitbox.left << " " << collidasHitbox.width << " "
+                     << collidasHitbox.height << " " << endl;
                 collider->onCollision(*collidas);
 
                 collidas->onCollision(*collider);

@@ -4,6 +4,7 @@ Enemy::Enemy(const Player* player) :
     speed{200.f}, updateFrequency{0.5f}, countDown{0.1f}, immortal{false}, immortalDuration{1.f},
     immortalTime{immortalDuration}
 {
+    setHitbox(new sf::RectangleShape(Vector2f(20, 20)));
     updateDestination(player->getPosition());
 }
 

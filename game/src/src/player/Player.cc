@@ -1,14 +1,13 @@
 #include "player/Player.h"
-#include "enemy/Enemy.h" // Used for collision-check
 
 Player::Player(World* world) :
     Collider(), world{world},
-    animation{TextureManager::getInstance().getTexture("assets/sprites/Player2.png"), sf::Vector2i{9, 6}, 3, 0.15f},
+    animation{AssetManager::getInstance().getTexture("assets/sprites/Player2.png"), sf::Vector2i{9, 6}, 3, 0.15f},
     dashCoolDown{2.f}
 {
     maxHP = 100;
     currentHP = 100;
-    setTexture(TextureManager::getInstance().getTexture("assets/sprites/Player2.png"));
+    setTexture(AssetManager::getInstance().getTexture("assets/sprites/Player2.png"));
     setTextureRect(animation.imgIndex);
     setPosition(world->getSpawnPoint());
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().width);

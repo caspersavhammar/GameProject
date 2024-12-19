@@ -1,11 +1,12 @@
 #pragma once
+
 #include "Common.h"
 
 /** @file Entity.h
  *  @brief Base class for all game entities with position and health attributes.
  */
 
-/** @brief Base class for all game entities.  */
+/** @brief Base class for all game entities. */
 class Entity : public Sprite
 {
 public:
@@ -15,7 +16,7 @@ public:
     /** @brief Constructor with position.
      *  @param pos Initial position vector.
      */
-    Entity(Vector2i pos);
+    // Entity(Vector2i pos);
 
     /** @brief Destructor. */
     ~Entity() = default;

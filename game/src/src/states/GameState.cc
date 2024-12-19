@@ -1,11 +1,10 @@
 #include "states/GameState.h"
-#include "InputEvents.h"
-#include "managers/CollisionManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
     State(window, States::GamePlay), world{level}, player{&world}, enemyManager{&player, &gameView}
 {
     CollisionManager::getInstance().addMovableCollider(&player);
+    Player::resetXP();
     initUI();
     panToFollowPlayer(true);
 }
@@ -119,8 +118,7 @@ void GameState::handleResize()
 
 void GameState::initUI()
 {
-    if (!textFont.loadFromFile("assets/pixel.ttf"))
-        throw OpenFileException("assets/pixel.ttf");
+    textFont = AssetManager::getInstance().getFont("assets/pixel.ttf");
 
     unsigned int const height{48};
 
@@ -172,9 +170,21 @@ void GameState::updateUI(float delta)
 
 void GameState::drawWorld() const
 {
+    FloatRect viewBounds;
+    Vector2f viewCenter{gameView.getCenter()};
+    Vector2f viewSize{gameView.getSize()};
+
+    viewBounds.left = viewCenter.x - (viewSize.x / 2.0f);
+    viewBounds.top = viewCenter.y - (viewSize.y / 2.0f);
+    viewBounds.width = viewSize.x;
+    viewBounds.height = viewSize.y;
+
     for (auto const& tile : world.getWorld())
     {
-        window->draw(tile.second);
+        if (viewBounds.intersects(tile.second.getGlobalBounds()))
+        {
+            window->draw(tile.second);
+        }
     }
 }
 
@@ -205,9 +215,6 @@ void GameState::drawUI() const
 
     xpBar.draw(window);
     hpBar.draw(window);
-
-    window->draw(ammoText);
-    window->draw(weaponText);
     window->draw(fpsCounter);
 }
 

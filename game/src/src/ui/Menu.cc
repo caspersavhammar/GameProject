@@ -1,5 +1,4 @@
 #include "ui/Menu.h"
-#include "InputEvents.h"
 
 template <typename T> Menu<T>::Menu(RenderWindow* window) : window{window}
 {
@@ -70,12 +69,9 @@ template <typename T> T Menu<T>::getSelected()
 
 template <typename T> void Menu<T>::initUI(const string& bg, const string& titleFontPath, const string& textFontPath)
 {
-    if (!titleFont.loadFromFile(titleFontPath))
-        throw OpenFileException(titleFontPath);
-    if (!textFont.loadFromFile(textFontPath))
-        throw OpenFileException(textFontPath);
-    if (!bgTexture.loadFromFile(bg))
-        throw OpenFileException(bg);
+    bgTexture = AssetManager::getInstance().getTexture(bg);
+    titleFont = AssetManager::getInstance().getFont(titleFontPath);
+    textFont = AssetManager::getInstance().getFont(textFontPath);
 
     background.setTexture(bgTexture);
     float scaleX = static_cast<float>(WIDTH) / bgTexture.getSize().x;

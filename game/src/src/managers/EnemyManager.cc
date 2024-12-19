@@ -3,8 +3,6 @@
 EnemyManager::EnemyManager(Player* player, const View* gameView) :
     player{player}, gameView{gameView}, wave{1}, enemiesToSpawn{2}, spawnInterval{8.f}
 {
-    Enemy::initFont();
-
     // Pre-allocate for 100 enemies.
     for (int i{0}; i < 100; ++i)
     {

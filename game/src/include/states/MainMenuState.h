@@ -1,4 +1,5 @@
 #pragma once
+
 #include "states/State.h"
 #include "ui/Menu.h"
 

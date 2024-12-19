@@ -1,7 +1,5 @@
 #include "enemy/Enemy.h"
 
-Font Enemy::damageFont;
-
 Enemy::Enemy(const Player* player) :
     speed{200.f}, updateFrequency{0.5f}, countDown{0.1f}, immortal{false}, immortalDuration{1.f},
     immortalTime{immortalDuration}
@@ -17,12 +15,6 @@ void Enemy::draw(RenderWindow* window) const
     }
 
     window->draw(*this);
-}
-
-void Enemy::initFont()
-{
-    if (!damageFont.loadFromFile("assets/pixel.ttf"))
-        throw OpenFileException("assets/pixel.ttf");
 }
 
 void Enemy::onCollision(Collider const& other)
@@ -74,7 +66,7 @@ void Enemy::addDamageNumber(int const damage)
 {
     DamageNumber numb;
 
-    numb.text.setFont(damageFont);
+    numb.text.setFont(AssetManager::getInstance().getFont("assets/pixel.ttf"));
     numb.text.setString(std::to_string(damage));
     numb.text.setCharacterSize(30);
     numb.text.setFillColor(Color::White);

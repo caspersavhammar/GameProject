@@ -2,18 +2,18 @@
 
 #include "Common.h"
 
-/** @file TextureManager.h
+/** @file AssetManager.h
  *  @brief Singleton manager class for loading and caching game textures.
  */
 
 /** @brief Singleton manager for loading game textures.  */
-class TextureManager
+class AssetManager
 {
 public:
     /** @brief Get singleton instance of texture manager.
      *  @returns Reference to the singleton instance.
      */
-    static TextureManager& getInstance();
+    static AssetManager& getInstance();
 
     /** @brief Load texture from file into cache.
      *  @param path File path to texture resource.
@@ -36,11 +36,28 @@ public:
      */
     Texture const& getTexturePos(string const& path, int row, int col, int width = TILE, int height = TILE);
 
+    /** @brief Generate a random tile position from a set of valid coordinates.
+     *  @param defaultChanse The default chance of base tile (pos 0 in vector).
+     *  @param coords A vector of valid tile coordinates.
+     *  @returns A random tile position as a pair of integers.
+     */
     static pair<int, int> randomTilePos(int defaultChanse, vector<pair<int, int>> const& coords);
+
+    /** @brief Load font from file into cache.
+     *  @param path File path to font resource.
+     */
+    void loadFont(string const& path);
+
+    /** @brief Get font from cache, loading it if needed.
+     *  @param path File path to font resource.
+     *  @returns Const reference to cached font.
+     */
+    Font const& getFont(const std::string& path);
 
 private:
     /** @brief Private constructor for singleton pattern. */
-    TextureManager() = default;
+    AssetManager() = default;
 
     map<string, Texture> textures;
+    map<string, Font> fonts;
 };

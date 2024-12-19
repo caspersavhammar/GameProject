@@ -1,4 +1,5 @@
 #pragma once
+
 #include "InputEvents.h"
 #include "managers/CollisionManager.h"
 #include "managers/EnemyManager.h"
@@ -49,14 +50,30 @@ public:
 private:
     /** @brief Initialize game resources, world and GUI elements. */
     void initUI() override;
+
+    /** @brief Initialize views for Game and GUI. */
     void initViews();
 
+    /** @brief Update game logic.
+     *  @param delta Time since last update in seconds.
+     */
     void updateGame(float delta);
+
+    /** @brief Update user interface.
+     *  @param delta Time since last update in seconds.
+     */
     void updateUI(float delta);
 
+    /** @brief Render the game world tiles and background. */
     void drawWorld() const;
+
+    /** @brief Render all game entities including player and enemies. */
     void drawEntities() const;
+
+    /** @brief Render UI elements like health bars and text overlays. */
     void drawUI() const;
+
+    /** @brief Draw debug visualization of collision boxes when enabled. */
     void drawCollidersDebug() const;
 
     /** @brief Move the gameView to follow player on the map. */
@@ -73,17 +90,13 @@ private:
 
     // GUI
     Font textFont;
-
     ProgressBar xpBar;
     ProgressBar hpBar;
 
+    // Upgrades
     int nextUpgrade{100};
 
-    CircleShape reloadIndicator;
-
-    Text ammoText;
-    Text weaponText;
-
+    // FPS
     Text fpsCounter;
     float fpsUpdateTimer{};
 };

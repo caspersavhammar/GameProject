@@ -1,7 +1,8 @@
 #pragma once
-#include "Common.h"
 
+#include "Common.h"
 #include "Functions.h"
+#include "enemy/Enemy.h"
 #include "entities/Animation.h"
 #include "entities/Collider.h"
 #include "managers/CollisionManager.h"
@@ -9,20 +10,20 @@
 #include "weapons/Sword.h"
 #include "world/Obstacle.h"
 #include "world/World.h"
-#include <SFML/System/Clock.hpp>
-#include <SFML/System/Time.hpp>
-#include <SFML/System/Vector2.hpp>
 
-class Player : public Collider
 /** @file Player.h
  *  @brief Main player character class.
  */
+
+class Enemy;
+
+class Player : public Collider
 
 /** @brief Main player character class. */
 {
 public:
     /** @brief Constructor initializing player attributes and sprite.
-     * @param world A World* to be used for border detection.
+     *  @param world A World* to be used for border detection.
      */
     Player(World* world);
 
@@ -51,6 +52,11 @@ public:
      *  @param direction New movement direction vector.
      */
     void setDirection(Vector2f const& direction);
+
+    /** @brief Attack using a weapon and in a direction.
+     *  @param rightHand Use rightHand weapon (true) or left (false)?
+     *  @param targetPos Which direction should the player attack in?
+     */
     void attack(bool rightHand, Vector2f targetPos);
 
     /** @brief Increase player movement speed. */
@@ -73,11 +79,17 @@ public:
      */
     void dash(int dashLength = 125);
 
-    int getHP() const { return currentHP; };
-    int getMaxHP() const { return maxHP; };
-
+    /** @brief Increase player XP.
+     *  @param val Increases by integer val.
+     */
     void addXP(int amount);
+
+    /** @brief Get player XP.
+     *  @returns XP int.
+     */
     static int getXP() { return XP; };
+
+    /** @brief sets player XP to 0.*/
     static void resetXP();
 
 private:
@@ -92,11 +104,21 @@ private:
      */
     void move(float delta);
 
-    /** @brief Animates player. */
+    /** @brief Animates player.
+     *  @param delta Time since last update in seconds.
+     */
     void animate(float delta);
 
+    /** @brief Check if player can move to new position.
+     *  @returns True if player can take damage.
+     */
     bool canTakeDamage();
+
+    /** @brief lowers current HP by amount.
+     *  @param amount (int) of HP to remove.
+     */
     void takeDamage(int amount);
+
     bool isDead{};
     Clock damageClock;
 
@@ -104,10 +126,11 @@ private:
 
     Animation animation;
 
-    Vector2f direction{0.f, 0.f}; // RMDR: direction is set to 0.f 0.f att the end of every frame.
-    Vector2f mostRecentDirection{
-        0.f, 0.f}; // Separate vector for getting the most recent movement-drection, as other modules need it.
-    Vector2f blockedDirection{}; // Used to store what directions the player cannot move in when blocked by obstacles
+    Vector2f direction{0.f, 0.f};
+    // Separate vector for getting the most recent movement-drection, as other modules need it.
+    Vector2f mostRecentDirection{0.f, 0.f};
+    // Used to store what directions the player cannot move in when blocked by obstacles
+    Vector2f blockedDirection{};
 
     float speed{300.0f};
     const float maxSpeed{500.0f};

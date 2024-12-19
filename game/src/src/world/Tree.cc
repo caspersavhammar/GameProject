@@ -12,7 +12,7 @@ Oak::Oak(float const x, float const y, int const part) : Tree(x, y, part)
     int row{3 + (part / 3)};
     int col{0 + (part % 3)};
 
-    setTexture(AssetManager::getInstance().getTexturePos("assets/tiles.png", row, col, TILE, TILE));
+    setTexture(AssetManager::getInstance().getTexturePos("assets/tiles.png", row, col));
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
 }
 
@@ -22,6 +22,6 @@ Spruce::Spruce(float const x, float const y, int const part) : Tree(x, y, part)
     int row{3 + (part / 3)};
     int col{3 + (part % 3)};
 
-    setTexture(AssetManager::getInstance().getTexturePos("assets/tiles.png", row, col, TILE, TILE));
+    setTexture(AssetManager::getInstance().getTexturePos("assets/tiles.png", row, col));
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
 }

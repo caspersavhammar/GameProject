@@ -37,9 +37,9 @@ using std::string;
 using std::vector;
 
 // Viritual size of game board
-inline unsigned int const WIDTH{1920};  // 60 32x32 tiles
-inline unsigned int const HEIGHT{1088}; // 34 32x32 tiles
-inline unsigned int const TILE{32};
+inline unsigned int const WIDTH{1920};
+inline unsigned int const HEIGHT{1080};
+inline unsigned int const TILE{48};
 inline unsigned int const PADDING{32};
 
 // Aspect ratio for game view

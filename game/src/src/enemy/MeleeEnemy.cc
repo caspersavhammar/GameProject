@@ -9,6 +9,7 @@ MeleeEnemy::MeleeEnemy(const Player* player) : Enemy(player)
     maxHP = 30;
     currentHP = maxHP;
     distanceFromPlayerToAct = 50;
+    setHitbox(new sf::RectangleShape(Vector2f(20, 20)));
 }
 
 void MeleeEnemy::playerWithinReach(Vector2f const& playerPos, float const delta)

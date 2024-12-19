@@ -5,6 +5,7 @@ Enemy::Enemy(const Player* player) :
     immortalTime{immortalDuration},
     animation{AssetManager::getInstance().getTexture("assets/sprites/MeleeEnemy.png"), sf::Vector2i{4, 4}, 3, 0.10f}
 {
+    setHitbox(new sf::RectangleShape(Vector2f(20, 20)));
     updateDestination(player->getPosition());
 }
 

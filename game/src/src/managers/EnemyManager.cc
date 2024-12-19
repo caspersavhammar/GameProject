@@ -1,7 +1,7 @@
 #include "managers/EnemyManager.h"
 
 EnemyManager::EnemyManager(Player* player, const View* gameView) :
-    player{player}, gameView{gameView}, numberOfEnemiesToSpawn{4}, maximumAllowedEnemies{10}
+    player{player}, gameView{gameView}, maximumAllowedEnemies{10}, numberOfEnemiesToSpawn{4}
 {
     // Pre-allocate for 100 enemies.
     for (int i{0}; i < 100; ++i)

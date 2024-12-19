@@ -1,10 +1,28 @@
 #include "enemy/Enemy.h"
 
+Font Enemy::damageFont;
+
 Enemy::Enemy(const Player* player) :
     speed{200.f}, updateFrequency{0.5f}, countDown{0.1f}, immortal{false}, immortalDuration{1.f},
     immortalTime{immortalDuration}
 {
     updateDestination(player->getPosition());
+}
+
+void Enemy::draw(RenderWindow* window) const
+{
+    for (const auto& dmg : damageNumbers)
+    {
+        window->draw(dmg.text);
+    }
+
+    window->draw(*this);
+}
+
+void Enemy::initFont()
+{
+    if (!damageFont.loadFromFile("assets/pixel.ttf"))
+        throw OpenFileException("assets/pixel.ttf");
 }
 
 void Enemy::onCollision(Collider const& other)
@@ -24,6 +42,7 @@ void Enemy::onCollision(Collider const& other)
 void Enemy::onAttacked(int const damage)
 {
     currentHP -= damage;
+    addDamageNumber(currentHP);
 
     // Enemy death, bool is checked by EnemyManager, health is reset.
     if (currentHP <= 0)
@@ -51,10 +70,38 @@ void Enemy::onAttacked(int const damage)
     destination = Vector2f{getPosition().x + (-normalized.x * 100), getPosition().y + (-normalized.y * 100)};
 }
 
+void Enemy::addDamageNumber(int const damage)
+{
+    DamageNumber numb;
+
+    numb.text.setFont(damageFont);
+    numb.text.setString(std::to_string(damage));
+    numb.text.setCharacterSize(30);
+    numb.text.setFillColor(Color::White);
+
+    numb.lifetime = 1.5f;
+    numb.offset = Vector2f(0, -20);
+    numb.text.setPosition(getPosition() + numb.offset);
+
+    damageNumbers.push_back(numb);
+}
+
 void Enemy::tick(float const delta, Vector2f const& playerPos)
 {
     // Update the targetPos at predetermined intervals, rather than every frame
     countDown -= delta;
+
+    for (auto it = damageNumbers.begin(); it != damageNumbers.end();)
+    {
+        it->lifetime -= delta;
+        it->offset.y -= 50.0f * delta;
+        it->text.setPosition(getPosition() + it->offset);
+
+        if (it->lifetime <= 0)
+            it = damageNumbers.erase(it);
+        else
+            ++it;
+    }
 
     if (immortal)
     {

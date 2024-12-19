@@ -189,7 +189,7 @@ void GameState::drawEntities() const
     {
         if (enemy->activeInTheField)
         {
-            window->draw(*enemy);
+            enemy->draw(window);
         }
     }
 }

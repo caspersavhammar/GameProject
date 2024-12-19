@@ -3,6 +3,8 @@
 EnemyManager::EnemyManager(Player* player, const View* gameView) :
     player{player}, gameView{gameView}, numberOfEnemiesToSpawn{2}, maximumAllowedEnemies{6}
 {
+    Enemy::initFont();
+
     // Pre-allocate for 100 enemies.
     for (int i{0}; i < 100; ++i)
     {

@@ -18,6 +18,11 @@ public:
     /** @brief a custom tick that includes a reference to the player */
     void tick(float const delta, Vector2f const& playerPos);
 
+    /** @brief Draw the enemy + enemy damage numbers.
+     *  @param window The window to draw the enemy on.
+     */
+    void draw(RenderWindow* window) const;
+
     // Functions
     virtual void onCollision(Collider const& other) override;
 
@@ -27,6 +32,9 @@ public:
     bool activeInTheField{};
 
     int xpDrop{10};
+
+    /** @brief Load a static font for all enemies. */
+    static void initFont();
 
 protected:
     /** @brief Check whether the enemy can move to the intended destination
@@ -44,6 +52,11 @@ protected:
     /** @brief Triggered when the enemy collides with an Attack
      */
     void onAttacked(int const damage);
+
+    /** @brief Add a "floating" number above the enemy representing damage.
+     *  @param damage The damage to show.
+     */
+    void addDamageNumber(int const damage);
 
     /** @brief Triggered by tick when the enemy has taken damage
      */
@@ -93,4 +106,15 @@ protected:
     /* @brief A countdown so that the enemy is only hurt once by every attack.
      */
     float immortalTime{};
+
+    /** @brief Struct representing damage. */
+    struct DamageNumber
+    {
+        Text text;
+        float lifetime;
+        Vector2f offset;
+    };
+
+    vector<DamageNumber> damageNumbers;
+    static Font damageFont;
 };

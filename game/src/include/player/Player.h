@@ -71,7 +71,7 @@ public:
 
     /** @brief Dashes the player a short distance forward, requires that the player is moving
      */
-    void dash();
+    void dash(int dashLength = 125);
 
     int getHP() const { return currentHP; };
     int getMaxHP() const { return maxHP; };
@@ -117,7 +117,7 @@ private:
     float dashTime{};               // A count-down that's used to progress dash
     const float dashDuration{0.6f}; // How fast before the player is able to move again.
     Vector2f dashStart{};           // The position that dash start from
-    Vector2f dashTarget{};          // What destination will the the move to
+    Vector2f dashTarget{};          // What destination will the dash move towards to
     float dashCoolDown{};           // A countdown to determine how long before the player should be able to dash again?
 
     Weapon* currentLeftHandWeapon{};

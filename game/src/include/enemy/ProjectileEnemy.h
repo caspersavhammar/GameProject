@@ -8,7 +8,6 @@ public:
     ProjectileEnemy(const Player* player);
     ~ProjectileEnemy();
 
-    void move(float delta, Vector2f const& playerPos);
     Bow* bow;
 
 private:

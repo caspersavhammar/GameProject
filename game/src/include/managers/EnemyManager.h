@@ -74,6 +74,8 @@ private:
     float countDown{};
     int totalNumberOfEnemiesSpawned{};
 
+    // Functions
+    Vector2f getMoveTarget() const; // Update the point towards which all enemies move at intervals
     /* @brief Current number of enemyWave*/
     int wave{};
     int enemiesToSpawn{};

@@ -1,4 +1,7 @@
 #include "managers/CollisionManager.h"
+#include "enemy/Enemy.h"
+#include "entities/Entity.h"
+#include "weapons/Attack.h"
 
 CollisionManager* CollisionManager::instance;
 
@@ -43,30 +46,26 @@ void CollisionManager::update(float delta)
 
 void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider*>& second)
 {
+    bool internalCheck{};
+
+    vector<Collider*> tmp{second};
+
     if (first == second)
     {
-        vector<Collider*> tmp{second};
+        internalCheck = true;
 
-        for (Collider* collider : first)
-        {
-            tmp.erase(tmp.begin());
-
-            for (Collider* collidas : second)
-            {
-                if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
-                {
-                    collider->onCollision(*collidas);
-
-                    collidas->onCollision(*collider);
-                }
-            }
-        }
+        if (first.size() < 2)
+            return;
     }
+
     for (Collider* collider : first)
     {
-        for (Collider* collidas : second)
+        if (internalCheck)
+            tmp.erase(tmp.begin());
+
+        for (Collider* collidas : tmp)
         {
-            if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
+            if (collider->getHitbox().intersects(collidas->getHitbox()))
             {
                 collider->onCollision(*collidas);
 
@@ -115,7 +114,7 @@ vector<Collider*> CollisionManager::getCollidersDebugRect(FloatRect const& viewB
     // Fetch all colliders within the view
     for (Collider* c : stationaryColliders)
     {
-        if (viewBounds.intersects(c->getGlobalBounds()))
+        if (viewBounds.intersects(c->getHitbox()))
         {
             colliders.push_back(c);
         }

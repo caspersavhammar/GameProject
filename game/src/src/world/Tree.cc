@@ -1,9 +1,15 @@
 #include "world/Tree.h"
+#include "Common.h"
+#include <SFML/System/Vector2.hpp>
+
+// TODO:
+// figure out which treeparts to disable
 
 Tree::Tree(float const x, float const y, int const part)
 {
     (void)part;
     setPosition(x, y);
+    setHitbox(new RectangleShape(Vector2f(TILE / 2.f, TILE / 2.f)));
 }
 
 Oak::Oak(float const x, float const y, int const part) : Tree(x, y, part)

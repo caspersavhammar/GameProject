@@ -81,8 +81,7 @@ void EnemyManager::spawnEnemy()
     ++totalNumberOfEnemiesSpawned;
     ++currentNumberOfActiveEnemies;
 
-    // Every 8th enemy should be a range-enemy
-    if (totalNumberOfEnemiesSpawned % 8 == 0)
+    if (totalNumberOfEnemiesSpawned % 5 == 0)
     {
         for (Enemy* i : cachedEnemies)
         {

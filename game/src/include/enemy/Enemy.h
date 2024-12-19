@@ -54,7 +54,7 @@ protected:
      *  @param dest Vector2f destination from player.
      *  @returns True is enemy can move.
      */
-    bool canMove(Vector2f const& dest);
+    bool canMove(Vector2f const dest);
 
     /** @brief Custom move function, moving towards the player's location.
      *  @param delta Time since last update in seconds.
@@ -65,14 +65,15 @@ protected:
     /* @brief Update destination (the player's position) at intervals
      *  @param newPos Vector2f desired position to move to.
      */
-    void updateDestination(Vector2f const& newPos);
+    void updateDestination(Vector2f const newPos);
 
     /** @brief Triggered when the enemy collides with an Attack
      * @param damage int damage to take from Attack
      */
     void onAttacked(int const damage);
 
-    /** @brief Add a "floating" number above the enemy representing damage.
+    /** @brief Triggered by tick when the enemy is immortal
+     * @brief Add a "floating" number above the enemy representing damage.
      *  @param damage The damage to show.
      */
     void addDamageNumber(int const damage);
@@ -80,7 +81,7 @@ protected:
     /** @brief Triggered by tick when the enemy has taken damage
      *  @param delta Time since last update in seconds.
      */
-    void dashTick();
+    void bounceBackTick(float const delta);
 
     /** @brief What should the enemy do when player is within reach?
      *  @param playerPos Vector2f player position.

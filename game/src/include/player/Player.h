@@ -92,6 +92,8 @@ public:
     /** @brief sets player XP to 0.*/
     static void resetXP();
 
+    virtual FloatRect getHitbox() const;
+
 private:
     /** @brief Check if player can move to new position.
      *  @param newPos Position to check.
@@ -137,15 +139,15 @@ private:
     const float maxSpeed{500.0f};
 
     // Dash
-    bool dashing{};                 // Is the dash currently used?
-    float dashTime{};               // A count-down that's used to progress dash
+    bool dashing;                   // Is the dash currently used?
+    float dashTime;                 // A count-down that's used to progress dash
     const float dashDuration{0.6f}; // How fast before the player is able to move again.
     Vector2f dashStart{};           // The position that dash start from
     Vector2f dashTarget{};          // What destination will the dash move towards to
     float dashCoolDown{};           // A countdown to determine how long before the player should be able to dash again?
 
-    Weapon* currentLeftHandWeapon{};
-    Weapon* currentRightHandWeapon{};
+    Weapon* currentLeftHandWeapon;
+    Weapon* currentRightHandWeapon;
 
     static int XP;
 };

@@ -12,7 +12,7 @@ class Collider : public Entity
 {
 public:
     /** @brief Constructor using Entitys constructor. */
-    using Entity::Entity;
+    ~Collider();
 
     /** @brief Handle collision with other entities.
      *  @param other Entity the player collided with.
@@ -23,4 +23,10 @@ public:
      *  @param delta Time since last update in seconds.
      */
     virtual void tick(float delta) = 0;
+
+    virtual FloatRect getHitbox() const;
+    virtual void setHitbox(sf::Shape*);
+
+protected:
+    sf::Shape* hitbox{};
 };

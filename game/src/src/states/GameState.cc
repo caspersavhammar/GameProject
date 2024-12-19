@@ -226,7 +226,7 @@ void GameState::drawCollidersDebug() const
     debugRectangle.setOutlineThickness(2.0f);
 
     // Ritar spelarens bounding box
-    sf::FloatRect bounds = player.getGlobalBounds();
+    sf::FloatRect bounds = player.getHitbox();
     debugRectangle.setSize(sf::Vector2f(bounds.width, bounds.height));
     debugRectangle.setPosition(bounds.left, bounds.top);
     window->draw(debugRectangle);
@@ -263,7 +263,7 @@ void GameState::drawCollidersDebug() const
 
     for (Collider* c : CollisionManager::getInstance().getCollidersDebugRect(viewBounds))
     {
-        bounds = c->getGlobalBounds();
+        bounds = c->getHitbox();
         debugRectangle.setSize(sf::Vector2f(bounds.width, bounds.height));
         debugRectangle.setPosition(bounds.left, bounds.top);
         window->draw(debugRectangle);

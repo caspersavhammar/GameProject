@@ -11,7 +11,12 @@ public:
     EnemyManager(Player* player, const View* gameView);
     ~EnemyManager();
 
+    /* @brief: Custom tick function called from GameState.cc
+     */
     void tick(float delta);
+
+    /* @brief: Check how many enemies are currently active in the field, used by GameState.cc
+     */
     vector<Enemy*> getActiveEnemies() const { return activeEnemies; };
 
 private:
@@ -22,9 +27,9 @@ private:
     vector<Enemy*> cachedEnemies{}; // All Enemies that are inactive and can be activated.
 
     // Variables related to the countdown
-    int maximumAllowedEnemies{};  // How many enemies CAN be active in the field
     float countDown{};            // Count-down timer
     int numberOfEnemiesToSpawn{}; // How many enemies should be spawned at a time
+    int maximumAllowedEnemies{};  // How many enemies CAN be active in the field
     float timeBetweenSpawn{};     // Which time should the count-down be reset to.
     int totalNumberOfEnemiesSpawned{};
 
@@ -32,6 +37,6 @@ private:
     Vector2f getMoveTarget() const;    // Update the point towards which all enemies move at intervals
     Vector2f randomSpawnPoint() const; // Decide where the enemy should be spawned at.
     void swapVector(vector<Enemy*>& from, vector<Enemy*>& to, Enemy* enemy);
-    void spawnEnemy();             // Retrieve enemy from allBenchedEnemies
+    void spawnEnemy();             // Retrieve enemy from allBenchedEnemies-vector
     void benchEnemy(Enemy* enemy); // Put an enemy back in the inactive stack
 };

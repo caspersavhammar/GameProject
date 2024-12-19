@@ -1,10 +1,5 @@
 #include "player/Player.h"
-#include "Common.h"
-#include "enemy/Enemy.h"
-#include "world/Obstacle.h"
-#include <SFML/System/Clock.hpp>
-#include <SFML/System/Time.hpp>
-#include <SFML/System/Vector2.hpp>
+#include "enemy/Enemy.h" // Used for collision-check
 
 Player::Player(World* world) :
     Collider(), world{world},
@@ -99,7 +94,7 @@ void Player::dash()
         dashing = true;
         dashTime = 0.f;
         dashStart = getPosition();
-        dashTarget = Vector2f{getPosition().x + (normalized.x * 250), getPosition().y + (normalized.y * 250)};
+        dashTarget = Vector2f{getPosition().x + (normalized.x * 125), getPosition().y + (normalized.y * 125)};
     }
 }
 

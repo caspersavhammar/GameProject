@@ -37,3 +37,6 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cc $(HDRS)
 .PHONY: clean
 clean:
 	rm -rf $(BIN_DIR)
+
+# Tvinga make att använda parallella jobb med `NUM_CORES`
+MAKEFLAGS += -j$(NUM_CORES)

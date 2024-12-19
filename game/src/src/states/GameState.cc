@@ -170,9 +170,21 @@ void GameState::updateUI(float delta)
 
 void GameState::drawWorld() const
 {
+    FloatRect viewBounds;
+    Vector2f viewCenter{gameView.getCenter()};
+    Vector2f viewSize{gameView.getSize()};
+
+    viewBounds.left = viewCenter.x - (viewSize.x / 2.0f);
+    viewBounds.top = viewCenter.y - (viewSize.y / 2.0f);
+    viewBounds.width = viewSize.x;
+    viewBounds.height = viewSize.y;
+
     for (auto const& tile : world.getWorld())
     {
-        window->draw(tile.second);
+        if (viewBounds.intersects(tile.second.getGlobalBounds()))
+        {
+            window->draw(tile.second);
+        }
     }
 }
 
@@ -203,6 +215,7 @@ void GameState::drawUI() const
 
     xpBar.draw(window);
     hpBar.draw(window);
+    window->draw(fpsCounter);
 }
 
 void GameState::drawCollidersDebug() const

@@ -7,7 +7,13 @@ Tree::Tree(float const x, float const y, int const part)
 {
     (void)part;
     setPosition(x, y);
-    setHitbox(new RectangleShape(Vector2f(TILE / 2.f, TILE / 2.f)));
+
+    vector<int> noHitBox{0, 2, 4, 7, 9, 11};
+
+    if (std::count(noHitBox.begin(), noHitBox.end(), part))
+        setHitbox(new RectangleShape(Vector2f(0, 0)));
+    else
+        setHitbox(new RectangleShape(Vector2f(TILE / 1.5f, TILE / 1.5f)));
 }
 
 Oak::Oak(float const x, float const y, int const part) : Tree(x, y, part)

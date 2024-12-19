@@ -1,9 +1,17 @@
 #include "world/Hedge.h"
+#include "Common.h"
+#include <algorithm>
 
 Hedge::Hedge(float const x, float const y, int const part)
 {
     setPosition(x, y);
-    setHitbox(new RectangleShape(Vector2f(TILE / 1.5f, TILE / 1.5f)));
+
+    vector<int> noHitBox{8, 10, 2, 0};
+
+    if (std::count(noHitBox.begin(), noHitBox.end(), part))
+        setHitbox(new RectangleShape(Vector2f(0, 0)));
+    else
+        setHitbox(new RectangleShape(Vector2f(TILE / 1.2f, TILE / 1.5f)));
 
     int row{1}; // Default to row 1
     int col{0}; // Default to col 0

@@ -21,8 +21,6 @@ Slash::Slash(Vector2f const& startPos, Vector2f const& targetPos, float const _r
     float scaleY = static_cast<float>(desiredSize.y) / textureSize.y;
 
     setScale(scaleX, scaleY);
-
-    // setScale(0.1, 0.1);
 }
 
 void Slash::onCollision(Collider const& other)

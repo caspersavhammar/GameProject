@@ -113,7 +113,7 @@ void Enemy::tick(float const delta, Vector2f const& playerPos)
         }
         else
         {
-            playerWithinReach(playerPos);
+            playerWithinReach(playerPos, delta);
         }
     }
 }
@@ -174,8 +174,9 @@ void Enemy::updateDestination(Vector2f const& newPos)
     countDown = (distanceFromPlayer < 50) ? updateFrequency * 0.5f : updateFrequency;
 }
 
-void Enemy::playerWithinReach(Vector2f const& playerPos)
+void Enemy::playerWithinReach(Vector2f const& playerPos, float const delta)
 {
     (void)playerPos;
+    (void)delta;
     return;
 }

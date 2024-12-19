@@ -1,7 +1,7 @@
 #include "enemy/ProjectileEnemy.h"
 
 ProjectileEnemy::ProjectileEnemy(const Player* player) :
-    Enemy(player), bow{new Bow(CollisionManager::getInstance(), this)}
+    Enemy(player), bow{new Bow(CollisionManager::getInstance(), this)}, fireRateThrottle{1.f}
 {
     setTexture(AssetManager::getInstance().getTexture("assets/projectileEnemy.png"));
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
@@ -17,8 +17,14 @@ ProjectileEnemy::~ProjectileEnemy()
     delete bow;
 }
 
-void ProjectileEnemy::playerWithinReach(Vector2f const& playerPos)
+void ProjectileEnemy::playerWithinReach(Vector2f const& playerPos, float const delta)
 {
-    bow->attack(playerPos);
+    fireRateThrottle -= delta;
+
+    if (fireRateThrottle <= 0)
+    {
+        bow->attack(playerPos);
+        fireRateThrottle = 1.f;
+    }
     return;
 }

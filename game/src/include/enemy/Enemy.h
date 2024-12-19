@@ -84,7 +84,7 @@ protected:
     /** @brief What should the enemy do when player is within reach?
      *  @param playerPos Vector2f player position.
      */
-    virtual void playerWithinReach(Vector2f const& playerPos) = 0;
+    virtual void playerWithinReach(Vector2f const& playerPos, float const delta) = 0;
 
     /** @brief How fast should the enemy be. */
     float speed{};

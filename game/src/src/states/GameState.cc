@@ -203,10 +203,6 @@ void GameState::drawUI() const
 
     xpBar.draw(window);
     hpBar.draw(window);
-
-    window->draw(ammoText);
-    window->draw(weaponText);
-    window->draw(fpsCounter);
 }
 
 void GameState::drawCollidersDebug() const

@@ -5,28 +5,28 @@
 #include "player/Player.h"
 #include "weapons/Attack.h"
 
-class Player;
-
-class Enemy : public Collider
 /** @file Enemy.h
  *  @brief Base class for all Enemies.
  */
 
+class Player;
+
 /** @brief Enemy class. */
+class Enemy : public Collider
 {
 public:
-    /** @brief Constructor . */
+    /** @brief Constructor. */
     Enemy(const Player* player);
 
     /** @brief Destructor. */
     virtual ~Enemy() = default;
 
-    /* @brief tick() inherited from Collider. CURRENTLY NOT IN USE, as Enemy requires a reference to the player.
+    /** @brief tick() inherited from Collider. CURRENTLY NOT IN USE, as Enemy requires a reference to the player.
      *  @param delta Time since last update in seconds.
      */
     void tick(float delta) override { (void)delta; };
 
-    /** @brief a custom tick that includes a reference to the player
+    /** @brief A custom tick that includes a reference to the player
      *  @param delta Time since last update in seconds.
      *  @param playerPos Vector2f player position.
      */
@@ -42,8 +42,7 @@ public:
      */
     virtual void onCollision(Collider const& other) override;
 
-    // Variables
-    /** @brief Is the enemy active in the field, or just allocated memory ready to be used? Used by EnemyManager
+    /** @brief Is the ennemy currently in play or on the "bench". Used by EnemyManager.
      */
     bool activeInTheField{};
 
@@ -87,48 +86,37 @@ protected:
      */
     virtual void playerWithinReach(Vector2f const& playerPos) = 0;
 
-    /* How fast should the enemy be.
-     */
+    /** @brief How fast should the enemy be. */
     float speed{};
 
-    /* @brief How far is the enemy currently standing form the player
-     */
+    /** @brief How far is the enemy currently standing form the player. */
     float distanceFromPlayer{};
 
-    /* @brief What distance should the enemy stop at
-     */
+    /** @brief What distance should the enemy stop at. */
     float distanceFromPlayerToAct{};
 
-    /* @brief Where is the enemy currently moving towards
-     */
+    /** @brief Where is the enemy currently moving towards. */
     Vector2f destination{};
 
-    /* @Where is the enemy facing (always towards destination)
-     */
+    /** @brief Where is the enemy facing (always towards destination). */
     Vector2f direction{};
 
-    /* @brief How often should the enemy check where player's location
-     */
+    /** @brief How often should the enemy check where player's location. */
     const float updateFrequency{};
 
-    /* @brief A timer used by updateFrequency
-     */
+    /** @brief A timer used by updateFrequency. */
     float countDown{};
 
-    // Variables used for taking damage:
-    /* @brief After taking damage, the enemy is immortal for a short while.
-     */
+    /** @brief After taking damage, the enemy is immortal for a short while. */
     bool immortal{};
 
-    /* @brief How long should the enemy be immortal after taking damage
-     */
+    /** @brief How long should the enemy be immortal after taking damage. */
     const float immortalDuration{};
 
-    /* @brief A countdown so that the enemy is only hurt once by every attack.
-     */
+    /** @brief A countdown so that the enemy is only hurt once by every attack. */
     float immortalTime{};
 
-    /** @brief Struct representing damage. */
+    /** @brief Struct representing floating damage. Damage message above enemy. */
     struct DamageNumber
     {
         Text text;
@@ -136,5 +124,6 @@ protected:
         Vector2f offset;
     };
 
+    /** @brief List of DamageNumbers. History of taken damage. */
     vector<DamageNumber> damageNumbers;
 };

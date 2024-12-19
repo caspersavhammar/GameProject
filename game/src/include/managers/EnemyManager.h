@@ -14,40 +14,72 @@ class EnemyManager
 /** @brief Manages all Enemies. */
 {
 public:
-    /** @brief Constructor . */
+    /** @brief Constructor.
+     *  @param player A Player * used to to set enemies target pos.
+     *  @param gameView The current game view used for enemy spawning.
+     */
     EnemyManager(Player* player, const View* gameView);
 
+    /** @brief Destructor. */
     ~EnemyManager();
 
-    /** @brief: Custom tick function called from GameState.cc
+    /** @brief Custom tick function called from GameState.cc
      *  @param delta Time since last update in seconds.
      */
     void tick(float delta);
 
-    /** @brief: Check how many enemies are currently active in the field, used by GameState.cc
-     *  @returns vector with Enemy*.
+    /** @brief Check how many enemies are currently active in the field, used by GameState.cc
+     *  @returns Vector with Enemy*.
      */
     vector<Enemy*> getActiveEnemies() const { return activeEnemies; };
 
 private:
-    // Variables
+    /** @brief Update the point towards which all enemies move at intervals.
+     *  @return Vector2f representing the move target.
+     */
+    Vector2f getMoveTarget() const;
+
+    /** @brief Get a random spawn point on one of the 4 sides of the game.
+     *  @return Vector2f representing a spawn point.
+     */
+    Vector2f randomSpawnPoint() const;
+
+    /** @brief Move an Enemy* from "from" to "to". Swapping which list the enemy is stored in.EnemyManager
+     *  @details Swap an enmy from active list to benched and vice versa.
+     *  @param from Vector to move player from.
+     *  @param to Vector to move player to.
+     *  @param enemy The enemy in question to move.
+     */
+    void swapVector(vector<Enemy*>& from, vector<Enemy*>& to, Enemy* enemy);
+
+    /** @brief Spawn a new enemy.
+     *  @details Retrieves an enemy from the benched list and reset it and move to active.
+     */
+    void spawnEnemy();
+
+    /** @brief Bench and emey.
+     *  @details Sets the enemy as inactive and moves it to the benched list.
+     */
+    void benchEnemy(Enemy* enemy);
+
+    /** @brief Player pointer used for move target. */
     Player* player;
+    /** @brief Game view used to calculate spawn positions- */
     const View* gameView;
-    vector<Enemy*> activeEnemies{}; // All Enemies that are active in the field
-    vector<Enemy*> cachedEnemies{}; // All Enemies that are inactive and can be activated.
 
-    // Variables related to the countdown
-    float countDown{};            // Count-down timer
-    int numberOfEnemiesToSpawn{}; // How many enemies should be spawned at a time
-    int maximumAllowedEnemies{};  // How many enemies CAN be active in the field
-    float timeBetweenSpawn{};     // Which time should the count-down be reset to.
+    /** @brief All Enemies that are active in the field. */
+    vector<Enemy*> activeEnemies{};
+    /** @brief All Enemies that are inactive and can be activated. */
+    vector<Enemy*> cachedEnemies{};
+
+    /** @brief Count-down timer. */
+    float countDown{};
+    /** @brief How many enemies should be spawned at a time. */
+    int numberOfEnemiesToSpawn{};
+    /** @brief How many enemies CAN be active in the field. */
+    int maximumAllowedEnemies{};
+    /** @brief Which time should the count-down be reset to. */
+    float timeBetweenSpawn{};
+    /** @brief Keep track of the number of enemies spawned. */
     int totalNumberOfEnemiesSpawned{};
-
-    // Functions
-    Vector2f getMoveTarget() const;    // Update the point towards which all enemies move at intervals
-    Vector2f randomSpawnPoint() const; // Decide where the enemy should be spawned at.
-    void swapVector(vector<Enemy*>& from, vector<Enemy*>& to,
-        Enemy* enemy);             // When moving enemy from active to benched and vice versa
-    void spawnEnemy();             // Retrieve enemy from allBenchedEnemies-vector
-    void benchEnemy(Enemy* enemy); // Put an enemy back in the inactive stack
 };

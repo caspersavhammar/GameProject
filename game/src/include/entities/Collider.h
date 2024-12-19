@@ -3,12 +3,12 @@
 #include "entities/Entity.h"
 #include "managers/AssetManager.h"
 
-class Collider : public Entity
 /** @file Collider.h
  *  @brief Base class for all game entities with a collider.
  */
 
-/** @brief Base class for all game entities with colliders.  */
+/** @brief Base class for all game entities with colliders. */
+class Collider : public Entity
 {
 public:
     /** @brief Constructor using Entitys constructor. */

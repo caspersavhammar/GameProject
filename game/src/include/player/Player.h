@@ -11,18 +11,19 @@
 #include "world/Obstacle.h"
 #include "world/World.h"
 
-class Enemy;
-
-class Player : public Collider
 /** @file Player.h
  *  @brief Main player character class.
  */
+
+class Enemy;
+
+class Player : public Collider
 
 /** @brief Main player character class. */
 {
 public:
     /** @brief Constructor initializing player attributes and sprite.
-     * @param world A World* to be used for border detection.
+     *  @param world A World* to be used for border detection.
      */
     Player(World* world);
 
@@ -51,6 +52,11 @@ public:
      *  @param direction New movement direction vector.
      */
     void setDirection(Vector2f const& direction);
+
+    /** @brief Attack using a weapon and in a direction.
+     *  @param rightHand Use rightHand weapon (true) or left (false)?
+     *  @param targetPos Which direction should the player attack in?
+     */
     void attack(bool rightHand, Vector2f targetPos);
 
     /** @brief Increase player movement speed. */
@@ -78,7 +84,7 @@ public:
      */
     void addXP(int amount);
 
-    /** @brief get player XP.
+    /** @brief Get player XP.
      *  @returns XP int.
      */
     static int getXP() { return XP; };
@@ -120,10 +126,11 @@ private:
 
     Animation animation;
 
-    Vector2f direction{0.f, 0.f}; // RMDR: direction is set to 0.f 0.f att the end of every frame.
-    Vector2f mostRecentDirection{
-        0.f, 0.f}; // Separate vector for getting the most recent movement-drection, as other modules need it.
-    Vector2f blockedDirection{}; // Used to store what directions the player cannot move in when blocked by obstacles
+    Vector2f direction{0.f, 0.f};
+    // Separate vector for getting the most recent movement-drection, as other modules need it.
+    Vector2f mostRecentDirection{0.f, 0.f};
+    // Used to store what directions the player cannot move in when blocked by obstacles
+    Vector2f blockedDirection{};
 
     float speed{300.0f};
     const float maxSpeed{500.0f};

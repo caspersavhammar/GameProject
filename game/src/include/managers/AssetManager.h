@@ -36,6 +36,11 @@ public:
      */
     Texture const& getTexturePos(string const& path, int row, int col, int width = TILE, int height = TILE);
 
+    /** @brief Generate a random tile position from a set of valid coordinates.
+     *  @param defaultChanse The default chance of base tile (pos 0 in vector).
+     *  @param coords A vector of valid tile coordinates.
+     *  @returns A random tile position as a pair of integers.
+     */
     static pair<int, int> randomTilePos(int defaultChanse, vector<pair<int, int>> const& coords);
 
     /** @brief Load font from file into cache.

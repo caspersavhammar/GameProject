@@ -105,8 +105,7 @@ void Player::dash(int dashLength)
 
 void Player::upgradeSpeed()
 {
-    if (speed <= maxSpeed)
-        speed *= 1.05;
+    speed *= 1.15;
     return;
 }
 
@@ -114,7 +113,7 @@ void Player::upgradeMaxHP()
 {
     if (maxHP <= 200)
     {
-        maxHP = (maxHP * 1.05);
+        maxHP = (maxHP * 1.10);
     }
     return;
 }
@@ -122,8 +121,6 @@ void Player::upgradeMaxHP()
 void Player::upgradeHP(int const val)
 {
     currentHP += val;
-    if (currentHP >= maxHP)
-        currentHP = maxHP;
     return;
 }
 

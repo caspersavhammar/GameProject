@@ -27,7 +27,7 @@ States GameState::tick(float delta)
 
     if (player.getXP() >= nextUpgrade && !NO_UPGRADES)
     {
-        nextUpgrade += (nextUpgrade * 1.2);
+        nextUpgrade += (nextUpgrade * 0.8);
         return States::Upgrade;
     }
 

@@ -134,7 +134,6 @@ private:
     Vector2f blockedDirection{};
 
     float speed{300.0f};
-    const float maxSpeed{500.0f};
 
     // Dash
     bool dashing{};                 // Is the dash currently used?

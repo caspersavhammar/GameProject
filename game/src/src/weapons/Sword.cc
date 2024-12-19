@@ -1,6 +1,6 @@
 #include "weapons/Sword.h"
 
-Sword::Sword(const CollisionManager& cm, const Entity* owner) : Weapon(cm, owner, 10) {}
+Sword::Sword(const CollisionManager& cm, const Entity* owner) : Weapon(cm, owner, 1000) {}
 
 void Sword::setup()
 {

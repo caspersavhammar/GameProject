@@ -29,7 +29,8 @@ private:
     /** @brief What should the enemy do when player is within reach?
      *  @param playerPos Vector2f player position.
      */
-    void playerWithinReach(Vector2f const& playerPos) override;
+    void playerWithinReach(Vector2f const& playerPos, float const delta) override;
 
     Bow* bow;
+    float fireRateThrottle;
 };

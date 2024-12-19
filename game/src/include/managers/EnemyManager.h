@@ -27,17 +27,21 @@ private:
     vector<Enemy*> cachedEnemies{}; // All Enemies that are inactive and can be activated.
 
     // Variables related to the countdown
-    float countDown{};            // Count-down timer
-    int numberOfEnemiesToSpawn{}; // How many enemies should be spawned at a time
-    int maximumAllowedEnemies{};  // How many enemies CAN be active in the field
-    float timeBetweenSpawn{};     // Which time should the count-down be reset to.
+    float countDown{}; // Count-down timer between spawns
     int totalNumberOfEnemiesSpawned{};
+    int wave{};
+    int enemiesToSpawn{};
+    int enemiesSpawnedInThisWave{};
+    int maximumNumberOfAllowedEnemies{};
+    int currentNumberOfActiveEnemies{};
+    float spawnInterval{};
 
     // Functions
-    Vector2f getMoveTarget() const;    // Update the point towards which all enemies move at intervals
-    Vector2f randomSpawnPoint() const; // Decide where the enemy should be spawned at.
+    Vector2f calculatePlayerPos() const; // Update the point towards which all enemies move at intervals
+    Vector2f randomSpawnPoint() const;   // Decide where the enemy should be spawned at.
     void swapVector(vector<Enemy*>& from, vector<Enemy*>& to,
         Enemy* enemy);             // When moving enemy from active to benched and vice versa
     void spawnEnemy();             // Retrieve enemy from allBenchedEnemies-vector
     void benchEnemy(Enemy* enemy); // Put an enemy back in the inactive stack
+    void advanceToNextWave();
 };

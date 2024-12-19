@@ -12,6 +12,8 @@ Player::Player(World* world) :
     setPosition(world->getSpawnPoint());
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().width);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
+
+    setHitbox(new sf::CircleShape(10));
     CollisionManager cm = CollisionManager::getInstance();
 
     currentRightHandWeapon = new Sword(cm, this);

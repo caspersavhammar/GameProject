@@ -2,6 +2,7 @@
 #include "enemy/Enemy.h"
 #include "entities/Entity.h"
 #include "weapons/Attack.h"
+#include <memory>
 
 CollisionManager* CollisionManager::instance;
 
@@ -39,33 +40,35 @@ void CollisionManager::updateLogic(float delta)
 void CollisionManager::update(float delta)
 {
     updateLogic(delta);
-    checkCollisions();
+
+    checkCollisions(movableColliders, movableColliders);
+    checkCollisions(movableColliders, stationaryColliders);
 }
 
-void CollisionManager::checkCollisions()
+void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider*>& second)
 {
-    vector<Collider*> tmp{instance->movableColliders};
-
-    // check movable against movable
-
-    for (Collider* collider : instance->movableColliders)
+    if (first == second)
     {
-        tmp.erase(tmp.begin());
+        vector<Collider*> tmp{second};
 
-        for (Collider* collidas : tmp)
+        for (Collider* collider : first)
         {
-            if (collider->getHitbox()->getGlobalBounds().intersects(collidas->getHitbox()->getGlobalBounds()))
-            {
-                collider->onCollision(*collidas);
+            tmp.erase(tmp.begin());
 
-                collidas->onCollision(*collider);
+            for (Collider* collidas : second)
+            {
+                if (collider->getHitbox()->getGlobalBounds().intersects(collidas->getHitbox()->getGlobalBounds()))
+                {
+                    collider->onCollision(*collidas);
+
+                    collidas->onCollision(*collider);
+                }
             }
         }
     }
-
-    for (Collider* collider : movableColliders)
+    for (Collider* collider : first)
     {
-        for (Collider* collidas : stationaryColliders)
+        for (Collider* collidas : second)
         {
             if (collider->getHitbox()->getGlobalBounds().intersects(collidas->getHitbox()->getGlobalBounds()))
             {
@@ -103,6 +106,9 @@ void CollisionManager::emptyColliders()
 {
     for (Collider* e : movableColliders)
         removeCollider(e);
+
+    stationaryColliders.erase(stationaryColliders.begin(), stationaryColliders.end());
+
     cleanColliders();
 }
 

@@ -28,7 +28,7 @@ private:
 
     void updateLogic(float delta);
     void cleanColliders();
-    void checkCollisions();
+    void checkCollisions(vector<Collider*>& first, vector<Collider*>& second);
 
     vector<Collider*> movableColliders{};
     vector<Collider*> stationaryColliders{};

@@ -7,7 +7,11 @@
 #include "managers/CollisionManager.h"
 #include "weapons/Bow.h"
 #include "weapons/Sword.h"
+#include "world/Obstacle.h"
 #include "world/World.h"
+#include <SFML/System/Clock.hpp>
+#include <SFML/System/Time.hpp>
+#include <SFML/System/Vector2.hpp>
 
 class Player : public Collider
 /** @file Player.h
@@ -100,19 +104,21 @@ private:
 
     Animation animation;
 
-    Vector2f direction{0.f, 0.f};           // direction is set to 0.f 0.f att the end of every frame.
-    Vector2f mostRecentDirection{0.f, 0.f}; // Separate Vector2f for getting the most recent movement-drection, because
-    Vector2f blockedDirection{};            // Used to store what directions the player cannot move in.
+    Vector2f direction{0.f, 0.f}; // RMDR: direction is set to 0.f 0.f att the end of every frame.
+    Vector2f mostRecentDirection{
+        0.f, 0.f}; // Separate vector for getting the most recent movement-drection, as other modules need it.
+    Vector2f blockedDirection{}; // Used to store what directions the player cannot move in when blocked by obstacles
 
     float speed{300.0f};
-    float maxSpeed{500.0f};
+    const float maxSpeed{500.0f};
 
     // Dash
-    bool dashing{};
-    float dashTime{};
-    float dashDuration{0.6f};
-    Vector2f dashStart;
-    Vector2f dashTarget;
+    bool dashing;                   // Is the dash currently used?
+    float dashTime;                 // A count-down that's used to progress dash
+    const float dashDuration{0.6f}; // How fast before the player is able to move again.
+    Vector2f dashStart;             // The position that dash start from
+    Vector2f dashTarget;            // What destination will the the move to
+    float dashCoolDown;             // A countdown to determine how long before the player should be able to dash again?
 
     Weapon* currentLeftHandWeapon;
     Weapon* currentRightHandWeapon;

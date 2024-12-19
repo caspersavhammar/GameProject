@@ -1,4 +1,7 @@
 #pragma once
+
+#include "Common.h"
+#include "player/Player.h"
 #include "states/State.h"
 #include "ui/Menu.h"
 

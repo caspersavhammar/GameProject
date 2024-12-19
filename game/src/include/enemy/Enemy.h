@@ -1,8 +1,11 @@
 #pragma once
+
 #include "Functions.h"
 #include "entities/Collider.h"
 #include "player/Player.h"
 #include "weapons/Attack.h"
+
+class Player;
 
 class Enemy : public Collider
 {

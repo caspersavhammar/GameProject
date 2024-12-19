@@ -1,8 +1,4 @@
 #include "managers/CollisionManager.h"
-#include "enemy/Enemy.h"
-#include "entities/Entity.h"
-#include "weapons/Attack.h"
-#include <memory>
 
 CollisionManager* CollisionManager::instance;
 

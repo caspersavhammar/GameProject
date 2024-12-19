@@ -1,7 +1,8 @@
 #pragma once
-#include "Common.h"
 
+#include "Common.h"
 #include "Functions.h"
+#include "enemy/Enemy.h"
 #include "entities/Animation.h"
 #include "entities/Collider.h"
 #include "managers/CollisionManager.h"
@@ -9,9 +10,8 @@
 #include "weapons/Sword.h"
 #include "world/Obstacle.h"
 #include "world/World.h"
-#include <SFML/System/Clock.hpp>
-#include <SFML/System/Time.hpp>
-#include <SFML/System/Vector2.hpp>
+
+class Enemy;
 
 class Player : public Collider
 /** @file Player.h

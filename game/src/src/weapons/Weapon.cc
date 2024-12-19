@@ -8,11 +8,9 @@ Weapon::Weapon(CollisionManager const& cm, const Entity* _owner, float cooldown)
 
 bool Weapon::onCooldown()
 {
-    auto now{
-        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())};
-    if ((now - lastActivation).count() > cooldown * 1000)
+    if (cooldownClock.getElapsedTime().asSeconds() > cooldown)
     {
-        lastActivation = now;
+        cooldownClock.restart();
         return false;
     }
     return true;

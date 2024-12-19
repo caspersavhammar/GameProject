@@ -1,4 +1,5 @@
 #pragma once
+
 #include "Common.h"
 
 /** @file Entity.h

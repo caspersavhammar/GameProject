@@ -1,5 +1,4 @@
 #include "player/Player.h"
-#include "enemy/Enemy.h" // Used for collision-check
 
 Player::Player(World* world) :
     Collider(), world{world},

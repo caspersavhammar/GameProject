@@ -1,6 +1,4 @@
 #include "states/GameOverState.h"
-#include "Common.h"
-#include "player/Player.h"
 
 GameOverState::GameOverState(RenderWindow* window, int const XP) : State(window, States::GameOver), menu{window}, XP{XP}
 {

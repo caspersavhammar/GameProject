@@ -1,6 +1,5 @@
-#include "../include/enemy/ProjectileEnemy.h"
+#include "enemy/ProjectileEnemy.h"
 
-// Constructor
 ProjectileEnemy::ProjectileEnemy(const Player* player) :
     Enemy(player), bow{new Bow(CollisionManager::getInstance(), this)}
 {

@@ -1,6 +1,4 @@
 #include "states/GameState.h"
-#include "InputEvents.h"
-#include "managers/CollisionManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
     State(window, States::GamePlay), world{level}, player{&world}, enemyManager{&player, &gameView}
@@ -13,6 +11,7 @@ GameState::GameState(RenderWindow* window, string const& level) :
 GameState::~GameState()
 {
     CollisionManager::getInstance().emptyColliders();
+    Player::resetXP();
 }
 
 States GameState::tick(float delta)

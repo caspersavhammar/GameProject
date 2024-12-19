@@ -1,5 +1,4 @@
 #include "weapons/Slash.h"
-#include "Common.h"
 
 Slash::Slash(Vector2f const& startPos, Vector2f const& targetPos, float const _rotation, const Entity* owner) :
     Attack(startPos, // startPos

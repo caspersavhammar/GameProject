@@ -2,7 +2,8 @@
 
 Enemy::Enemy(const Player* player) :
     speed{200.f}, updateFrequency{0.5f}, countDown{0.1f}, immortal{false}, immortalDuration{1.f},
-    immortalTime{immortalDuration}
+    immortalTime{immortalDuration},
+    animation{AssetManager::getInstance().getTexture("assets/sprites/MeleeEnemy.png"), sf::Vector2i{4, 4}, 3, 0.10f}
 {
     updateDestination(player->getPosition());
 }
@@ -116,6 +117,8 @@ void Enemy::tick(float const delta, Vector2f const& playerPos)
             playerWithinReach(playerPos);
         }
     }
+    animation.update(1, 0, delta);
+    setTextureRect(animation.imgIndex);
 }
 
 bool Enemy::canMove(Vector2f const& dest)

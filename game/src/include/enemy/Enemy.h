@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Functions.h"
+#include "entities/Animation.h"
 #include "entities/Collider.h"
 #include "player/Player.h"
 #include "weapons/Attack.h"
@@ -126,4 +127,6 @@ protected:
 
     /** @brief List of DamageNumbers. History of taken damage. */
     vector<DamageNumber> damageNumbers;
+
+    Animation animation;
 };

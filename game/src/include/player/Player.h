@@ -129,6 +129,7 @@ private:
     Vector2f direction{0.f, 0.f};
     // Separate vector for getting the most recent movement-drection, as other modules need it.
     Vector2f mostRecentDirection{0.f, 0.f};
+    Vector2f preAnimateDirection{};
     // Used to store what directions the player cannot move in when blocked by obstacles
     Vector2f blockedDirection{};
 

@@ -11,9 +11,9 @@ Player::Player(World* world) :
     setTextureRect(animation.imgIndex);
     setPosition(world->getSpawnPoint());
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().width);
-    setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
 
-    setHitbox(new sf::CircleShape(10));
+    setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
+    setHitbox(new sf::RectangleShape(Vector2f(7, 15)));
     CollisionManager cm = CollisionManager::getInstance();
 
     currentRightHandWeapon = new Sword(cm, this);
@@ -238,6 +238,13 @@ void Player::onCollision(Collider const& other)
         takeDamage(collidingProjectile->damage);
         return;
     }
+}
+
+FloatRect Player::getHitbox() const
+{
+    float width{hitbox->getLocalBounds().width};
+    float height{hitbox->getLocalBounds().height};
+    return FloatRect(getPosition().x - (width / 2), getPosition().y, width, height);
 }
 
 bool Player::canTakeDamage()

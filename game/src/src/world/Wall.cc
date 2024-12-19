@@ -9,5 +9,6 @@ Wall::Wall(float const x, float const y)
     setTexture(AssetManager::getInstance().getTexturePos("assets/tiles.png", row, col));
     setPosition(x, y);
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
-    setHitbox(new sf::RectangleShape(Vector2f(10, 10)));
+
+    setHitbox(new sf::RectangleShape(Vector2f(TILE, TILE)));
 }

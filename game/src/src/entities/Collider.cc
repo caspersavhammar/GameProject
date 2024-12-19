@@ -5,7 +5,7 @@ sf::FloatRect Collider::getHitbox() const
 {
     float width{hitbox->getLocalBounds().width};
     float height{hitbox->getLocalBounds().height};
-    return FloatRect(getPosition().x - width / 2, getPosition().y - height / 2, width, height);
+    return FloatRect(getPosition().x, getPosition().y, width, height);
 }
 
 void Collider::setHitbox(sf::Shape* const newShape)

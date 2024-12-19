@@ -2,8 +2,6 @@
 
 #include "entities/Entity.h"
 #include "managers/AssetManager.h"
-#include <SFML/Graphics/Rect.hpp>
-#include <SFML/Graphics/RectangleShape.hpp>
 
 class Collider : public Entity
 /** @file Collider.h
@@ -26,9 +24,9 @@ public:
      */
     virtual void tick(float delta) = 0;
 
-    virtual sf::FloatRect getHitbox() const;
+    virtual FloatRect getHitbox() const;
     virtual void setHitbox(sf::Shape*);
 
-private:
+protected:
     sf::Shape* hitbox{};
 };

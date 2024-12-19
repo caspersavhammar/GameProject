@@ -86,6 +86,8 @@ public:
     /** @brief sets player XP to 0.*/
     static void resetXP();
 
+    virtual FloatRect getHitbox() const;
+
 private:
     /** @brief Check if player can move to new position.
      *  @param newPos Position to check.

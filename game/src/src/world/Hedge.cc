@@ -4,7 +4,7 @@
 Hedge::Hedge(float const x, float const y, int const part)
 {
     setPosition(x, y);
-    setHitbox(new RectangleShape(Vector2f(10, 10)));
+    setHitbox(new RectangleShape(Vector2f(TILE / 1.5f, TILE / 1.5f)));
 
     int row{1}; // Default to row 1
     int col{0}; // Default to col 0

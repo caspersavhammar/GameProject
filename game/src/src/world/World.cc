@@ -1,5 +1,4 @@
 #include "world/World.h"
-#include "managers/CollisionManager.h"
 
 World::World(string const& name) : name{name}
 {

@@ -1,4 +1,5 @@
 #pragma once
+
 #include "entities/Collider.h"
 #include "managers/CollisionManager.h"
 

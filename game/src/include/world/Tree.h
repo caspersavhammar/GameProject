@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Common.h"
-#include "managers/TextureManager.h"
+#include "managers/AssetManager.h"
 #include "world/Obstacle.h"
 
 class Tree : public Obstacle

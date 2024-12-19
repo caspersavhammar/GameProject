@@ -1,11 +1,10 @@
 #include "states/GameState.h"
-#include "InputEvents.h"
-#include "managers/CollisionManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
     State(window, States::GamePlay), world{level}, player{&world}, enemyManager{&player, &gameView}
 {
     CollisionManager::getInstance().addMovableCollider(&player);
+    Player::resetXP();
     initUI();
     panToFollowPlayer(true);
 }
@@ -119,8 +118,7 @@ void GameState::handleResize()
 
 void GameState::initUI()
 {
-    if (!textFont.loadFromFile("assets/pixel.ttf"))
-        throw OpenFileException("assets/pixel.ttf");
+    textFont = AssetManager::getInstance().getFont("assets/pixel.ttf");
 
     unsigned int const height{48};
 
@@ -189,7 +187,7 @@ void GameState::drawEntities() const
     {
         if (enemy->activeInTheField)
         {
-            window->draw(*enemy);
+            enemy->draw(window);
         }
     }
 }

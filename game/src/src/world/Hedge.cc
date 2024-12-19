@@ -78,7 +78,7 @@ Hedge::Hedge(float const x, float const y, int const part)
         break; // bottom right inner
     }
 
-    setTexture(TextureManager::getInstance().getTexturePos("assets/tiles.png", row, col, TILE, TILE));
+    setTexture(AssetManager::getInstance().getTexturePos("assets/tiles.png", row, col, TILE, TILE));
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
 
     CollisionManager::getInstance().addStationaryCollider(this);

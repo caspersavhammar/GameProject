@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Common.h"
-#include "managers/TextureManager.h"
+#include "managers/AssetManager.h"
 
 /** @file Grass.h
  *  @brief Represents grass tile sprites in the game world.

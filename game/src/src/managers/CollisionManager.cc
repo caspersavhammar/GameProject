@@ -2,9 +2,6 @@
 #include "enemy/Enemy.h"
 #include "entities/Entity.h"
 #include "weapons/Attack.h"
-#include <SFML/Graphics/Rect.hpp>
-#include <SFML/System/Vector2.hpp>
-#include <memory>
 
 CollisionManager* CollisionManager::instance;
 

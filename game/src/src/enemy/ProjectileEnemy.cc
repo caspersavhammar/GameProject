@@ -1,10 +1,9 @@
-#include "../include/enemy/ProjectileEnemy.h"
+#include "enemy/ProjectileEnemy.h"
 
-// Constructor
 ProjectileEnemy::ProjectileEnemy(const Player* player) :
     Enemy(player), bow{new Bow(CollisionManager::getInstance(), this)}
 {
-    setTexture(TextureManager::getInstance().getTexture("assets/projectileEnemy.png"));
+    setTexture(AssetManager::getInstance().getTexture("assets/projectileEnemy.png"));
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
     maxHP = 80;

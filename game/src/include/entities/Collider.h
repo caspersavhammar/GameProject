@@ -1,19 +1,28 @@
 #pragma once
+
 #include "entities/Entity.h"
-#include "managers/TextureManager.h"
-#include <SFML/Graphics/Shape.hpp>
+#include "managers/AssetManager.h"
 
 class Collider : public Entity
+/** @file Collider.h
+ *  @brief Base class for all game entities with a collider.
+ */
+
+/** @brief Base class for all game entities with colliders.  */
 {
 public:
+    /** @brief Constructor using Entitys constructor. */
     using Entity::Entity;
     ~Collider();
 
+    /** @brief Handle collision with other entities.
+     *  @param other Entity the player collided with.
+     */
     virtual void onCollision(Collider const& other) = 0;
 
-    // Hack to update entities in collission manager,
-    // maybe we should make an update singleton or
-    // pass an update vector all the way?
+    /** @brief Update player state.
+     *  @param delta Time since last update in seconds.
+     */
     virtual void tick(float delta) = 0;
 
     virtual const sf::Shape* getHitbox() const;

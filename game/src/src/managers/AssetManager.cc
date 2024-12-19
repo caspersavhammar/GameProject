@@ -1,12 +1,12 @@
-#include "managers/TextureManager.h"
+#include "managers/AssetManager.h"
 
-TextureManager& TextureManager::getInstance()
+AssetManager& AssetManager::getInstance()
 {
-    static TextureManager instance;
+    static AssetManager instance;
     return instance;
 }
 
-void TextureManager::loadTexture(string const& path)
+void AssetManager::loadTexture(string const& path)
 {
     if (textures.find(path) != textures.end())
         return;
@@ -19,7 +19,7 @@ void TextureManager::loadTexture(string const& path)
     textures[path] = texture;
 }
 
-Texture const& TextureManager::getTexture(string const& path)
+Texture const& AssetManager::getTexture(string const& path)
 {
     if (textures.find(path) == textures.end())
         loadTexture(path);
@@ -27,7 +27,7 @@ Texture const& TextureManager::getTexture(string const& path)
     return textures[path];
 }
 
-Texture const& TextureManager::getTexturePos(string const& path, int row, int col, int width, int height)
+Texture const& AssetManager::getTexturePos(string const& path, int row, int col, int width, int height)
 {
     string key{path + "_" + std::to_string(row) + "_" + std::to_string(col)};
 
@@ -47,7 +47,7 @@ Texture const& TextureManager::getTexturePos(string const& path, int row, int co
     return textures[key];
 }
 
-pair<int, int> TextureManager::randomTilePos(int defaultChanse, vector<pair<int, int>> const& coords)
+pair<int, int> AssetManager::randomTilePos(int defaultChanse, vector<pair<int, int>> const& coords)
 {
     int roll{rand() % 100};
     if (roll < defaultChanse)
@@ -55,4 +55,25 @@ pair<int, int> TextureManager::randomTilePos(int defaultChanse, vector<pair<int,
 
     int index{(rand() % (static_cast<int>(coords.size()) - 1)) + 1};
     return coords[index];
+}
+
+Font const& AssetManager::getFont(string const& path)
+{
+    if (fonts.find(path) == fonts.end())
+        loadFont(path);
+
+    return fonts[path];
+}
+
+void AssetManager::loadFont(string const& path)
+{
+    if (fonts.find(path) != fonts.end())
+        return;
+
+    Font font;
+    if (!font.loadFromFile(path))
+    {
+        throw OpenFileException(path);
+    }
+    fonts[path] = font;
 }

@@ -1,12 +1,13 @@
 #pragma once
+
 #include "Common.h"
 
+class Entity : public Sprite
 /** @file Entity.h
  *  @brief Base class for all game entities with position and health attributes.
  */
 
 /** @brief Base class for all game entities.  */
-class Entity : public Sprite
 {
 public:
     /** @brief Default constructor. */

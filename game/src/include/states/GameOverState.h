@@ -1,4 +1,7 @@
 #pragma once
+
+#include "Common.h"
+#include "player/Player.h"
 #include "states/State.h"
 #include "ui/Menu.h"
 
@@ -37,8 +40,6 @@ private:
     void initUI() override;
 
     Menu<States> menu;
-
-    Font XPFont;
     int XP;
-    Text XPText{"You got " + std::to_string(XP) + " XP ", XPFont};
+    Text XPText;
 };

@@ -1,4 +1,5 @@
 #pragma once
+
 #include <cmath>
 
 inline float easeOutExpo(float t, float start, float end, float duration)

@@ -4,6 +4,7 @@
 #include "entities/Collider.h"
 #include "entities/Entity.h"
 #include "weapons/Attack.h"
+
 class Attack;
 
 class CollisionManager

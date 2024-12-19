@@ -1,4 +1,5 @@
 #pragma once
+
 #include "weapons/Attack.h"
 
 class Projectile : public Attack

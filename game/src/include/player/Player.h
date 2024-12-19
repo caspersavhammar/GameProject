@@ -1,7 +1,8 @@
 #pragma once
-#include "Common.h"
 
+#include "Common.h"
 #include "Functions.h"
+#include "enemy/Enemy.h"
 #include "entities/Animation.h"
 #include "entities/Collider.h"
 #include "managers/CollisionManager.h"
@@ -9,9 +10,8 @@
 #include "weapons/Sword.h"
 #include "world/Obstacle.h"
 #include "world/World.h"
-#include <SFML/System/Clock.hpp>
-#include <SFML/System/Time.hpp>
-#include <SFML/System/Vector2.hpp>
+
+class Enemy;
 
 class Player : public Collider
 /** @file Player.h
@@ -71,13 +71,19 @@ public:
 
     /** @brief Dashes the player a short distance forward, requires that the player is moving
      */
-    void dash();
+    void dash(int dashLength = 125);
 
-    int getHP() const { return currentHP; };
-    int getMaxHP() const { return maxHP; };
-
+    /** @brief Increase player XP.
+     *  @param val Increases by integer val.
+     */
     void addXP(int amount);
+
+    /** @brief get player XP.
+     *  @returns XP int.
+     */
     static int getXP() { return XP; };
+
+    /** @brief sets player XP to 0.*/
     static void resetXP();
 
 private:
@@ -92,11 +98,21 @@ private:
      */
     void move(float delta);
 
-    /** @brief Animates player. */
+    /** @brief Animates player.
+     *  @param delta Time since last update in seconds.
+     */
     void animate(float delta);
 
+    /** @brief Check if player can move to new position.
+     *  @returns True if player can take damage.
+     */
     bool canTakeDamage();
+
+    /** @brief lowers current HP by amount.
+     *  @param amount (int) of HP to remove.
+     */
     void takeDamage(int amount);
+
     bool isDead{};
     Clock damageClock;
 
@@ -116,9 +132,9 @@ private:
     bool dashing;                   // Is the dash currently used?
     float dashTime;                 // A count-down that's used to progress dash
     const float dashDuration{0.6f}; // How fast before the player is able to move again.
-    Vector2f dashStart;             // The position that dash start from
-    Vector2f dashTarget;            // What destination will the the move to
-    float dashCoolDown;             // A countdown to determine how long before the player should be able to dash again?
+    Vector2f dashStart{};           // The position that dash start from
+    Vector2f dashTarget{};          // What destination will the dash move towards to
+    float dashCoolDown{};           // A countdown to determine how long before the player should be able to dash again?
 
     Weapon* currentLeftHandWeapon;
     Weapon* currentRightHandWeapon;

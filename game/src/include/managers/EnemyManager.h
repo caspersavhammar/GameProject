@@ -36,7 +36,8 @@ private:
     // Functions
     Vector2f getMoveTarget() const;    // Update the point towards which all enemies move at intervals
     Vector2f randomSpawnPoint() const; // Decide where the enemy should be spawned at.
-    void swapVector(vector<Enemy*>& from, vector<Enemy*>& to, Enemy* enemy);
+    void swapVector(vector<Enemy*>& from, vector<Enemy*>& to,
+        Enemy* enemy);             // When moving enemy from active to benched and vice versa
     void spawnEnemy();             // Retrieve enemy from allBenchedEnemies-vector
     void benchEnemy(Enemy* enemy); // Put an enemy back in the inactive stack
 };

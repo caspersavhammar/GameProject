@@ -7,7 +7,8 @@ ProjectileEnemy::ProjectileEnemy(const Player* player) :
     setTexture(TextureManager::getInstance().getTexture("assets/projectileEnemy.png"));
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
-    maxHP = 80;
+    speed = 300;
+    maxHP = 20;
     currentHP = maxHP;
     distanceFromPlayerToAct = 450;
 }

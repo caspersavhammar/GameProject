@@ -73,7 +73,7 @@ protected:
     void onAttacked(int const damage);
 
     /** @brief Triggered by tick when the enemy is immortal
-    /** @brief Add a "floating" number above the enemy representing damage.
+     * @brief Add a "floating" number above the enemy representing damage.
      *  @param damage The damage to show.
      */
     void addDamageNumber(int const damage);

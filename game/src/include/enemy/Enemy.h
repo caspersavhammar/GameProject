@@ -31,21 +31,23 @@ public:
 protected:
     /** @brief Check whether the enemy can move to the intended destination
      */
-    bool canMove(Vector2f const dest);
+    bool canMove(Vector2f const& dest);
 
+    /* @brief Custom move function, moving towards the player's location.
+     */
     void move(float const delta, Vector2f const& playerPos);
 
     /* @brief Update destination (the player's position) at intervals
      */
-    void updateDestination(Vector2f const newPos);
+    void updateDestination(Vector2f const& newPos);
 
     /** @brief Triggered when the enemy collides with an Attack
      */
     void onAttacked(int const damage);
 
-    /** @brief Triggered by tick when the enemy is immortal
+    /** @brief Triggered by tick when the enemy has taken damage
      */
-    void bounceBackTick(float const delta);
+    void dashTick();
 
     /** @brief What should the enemy do when player is within reach?
      */
@@ -53,46 +55,42 @@ protected:
 
     /* How fast should the enemy be.
      */
-    float speed;
+    float speed{};
 
     /* @brief How far is the enemy currently standing form the player
      */
-    float distanceFromPlayer;
+    float distanceFromPlayer{};
 
     /* @brief What distance should the enemy stop at
      */
-    float distanceFromPlayerToAct;
+    float distanceFromPlayerToAct{};
 
     /* @brief Where is the enemy currently moving towards
      */
-    Vector2f destination;
+    Vector2f destination{};
 
     /* @Where is the enemy facing (always towards destination)
      */
-    Vector2f direction;
+    Vector2f direction{};
 
     /* @brief How often should the enemy check where player's location
      */
-    float updateFrequency;
+    const float updateFrequency{};
 
     /* @brief A timer used by updateFrequency
      */
-    float countDown;
+    float countDown{};
 
     // Variables used for taking damage:
     /* @brief After taking damage, the enemy is immortal for a short while.
      */
-    bool immortal;
+    bool immortal{};
 
     /* @brief How long should the enemy be immortal after taking damage
      */
-    float immortalDuration;
-
-    /* @brief Where is the enemy standing when taking damage
-     */
-    Vector2f bounceStart;
+    const float immortalDuration{};
 
     /* @brief A countdown so that the enemy is only hurt once by every attack.
      */
-    float immortalTime;
+    float immortalTime{};
 };

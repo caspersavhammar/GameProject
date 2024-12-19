@@ -9,8 +9,5 @@ public:
 
     virtual void onCollision(Collider const& other) = 0;
 
-    // Hack to update entities in collission manager,
-    // maybe we should make an update singleton or
-    // pass an update vector all the way?
     virtual void tick(float delta) = 0;
 };

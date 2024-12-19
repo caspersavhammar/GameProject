@@ -76,8 +76,6 @@ private:
 
     int selectedItem{};
     bool itemSelected{};
-    bool mouseClick{};
-    Vector2f mousePos{};
 
     Sprite background;
     Texture bgTexture;

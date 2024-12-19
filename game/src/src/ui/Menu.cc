@@ -24,11 +24,6 @@ template <typename T> void Menu<T>::handleInput(const InputEvent& event)
         ++selectedItem;
     if (event.type == InputEvent::Enter)
         itemSelected = true;
-    if (event.type == InputEvent::LClick)
-    {
-        mousePos = event.mousePos;
-        mouseClick = true;
-    }
 }
 
 template <typename T> void Menu<T>::addMenuItem(string const& text, T dest)
@@ -42,15 +37,6 @@ template <typename T> void Menu<T>::update()
     for (auto& menuItem : menuItems)
     {
         menuItem.first.setFillColor(Color::White);
-        sf::Rect bbox{menuItem.first.getGlobalBounds()};
-        if (bbox.contains(mousePos) && mouseClick)
-        {
-            // https://stackoverflow.com/questions/8159082/get-the-index-of-a-stdvector-element-given-its-address
-            // TODO: Solve this using STL library.
-            selectedItem = &menuItem - &menuItems[0];
-            itemSelected = true;
-            mouseClick = false;
-        }
     }
 
     menuItems[selectedItem].first.setFillColor(Color::Red);

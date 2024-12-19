@@ -36,9 +36,6 @@ public:
 
     int xpDrop{10};
 
-    /** @brief Load a static font for all enemies. */
-    static void initFont();
-
 protected:
     /** @brief Check whether the enemy can move to the intended destination
      */
@@ -119,5 +116,4 @@ protected:
     };
 
     vector<DamageNumber> damageNumbers;
-    static Font damageFont;
 };

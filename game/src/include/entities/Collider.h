@@ -1,7 +1,7 @@
 #pragma once
 
 #include "entities/Entity.h"
-#include "managers/TextureManager.h"
+#include "managers/AssetManager.h"
 
 class Collider : public Entity
 {

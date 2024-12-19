@@ -8,7 +8,7 @@ Slash::Slash(Vector2f const& startPos, Vector2f const& targetPos, float const _r
         15,          // damage
         owner)       // owner
 {
-    setTexture(TextureManager::getInstance().getTexture("assets/garf.png"));
+    setTexture(AssetManager::getInstance().getTexture("assets/garf.png"));
 
     sf::Transformable::setRotation(_rotation);
     move(direction * float{50});

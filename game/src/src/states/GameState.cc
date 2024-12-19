@@ -4,6 +4,7 @@ GameState::GameState(RenderWindow* window, string const& level) :
     State(window, States::GamePlay), world{level}, player{&world}, enemyManager{&player, &gameView}
 {
     CollisionManager::getInstance().addMovableCollider(&player);
+    Player::resetXP();
     initUI();
     panToFollowPlayer(true);
 }
@@ -11,7 +12,6 @@ GameState::GameState(RenderWindow* window, string const& level) :
 GameState::~GameState()
 {
     CollisionManager::getInstance().emptyColliders();
-    Player::resetXP();
 }
 
 States GameState::tick(float delta)
@@ -118,8 +118,7 @@ void GameState::handleResize()
 
 void GameState::initUI()
 {
-    if (!textFont.loadFromFile("assets/pixel.ttf"))
-        throw OpenFileException("assets/pixel.ttf");
+    textFont = AssetManager::getInstance().getFont("assets/pixel.ttf");
 
     unsigned int const height{48};
 

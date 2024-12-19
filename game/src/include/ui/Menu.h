@@ -2,6 +2,7 @@
 
 #include "Common.h"
 #include "InputEvents.h"
+#include "managers/AssetManager.h"
 #include "states/State.h"
 
 template <typename T>

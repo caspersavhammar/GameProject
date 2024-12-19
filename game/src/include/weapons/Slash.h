@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Common.h"
-#include "managers/TextureManager.h"
+#include "managers/AssetManager.h"
 #include "weapons/Attack.h"
 
 class Slash : public Attack

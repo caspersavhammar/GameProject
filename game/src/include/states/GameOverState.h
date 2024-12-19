@@ -40,8 +40,6 @@ private:
     void initUI() override;
 
     Menu<States> menu;
-
-    Font XPFont;
     int XP;
-    Text XPText{"You got " + std::to_string(XP) + " XP ", XPFont};
+    Text XPText;
 };

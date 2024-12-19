@@ -7,8 +7,7 @@ ProjectileEnemy::ProjectileEnemy(const Player* player) :
     setTextureRect(animation.imgIndex);
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().height);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
-    speed = 300;
-    maxHP = 30;
+    maxHP = 80;
     currentHP = maxHP;
     distanceFromPlayerToAct = 450;
 }

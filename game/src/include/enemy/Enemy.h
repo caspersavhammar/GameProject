@@ -88,32 +88,46 @@ protected:
      */
     virtual void playerWithinReach(Vector2f const& playerPos, float const delta) = 0;
 
-    /** @brief How fast should the enemy be. */
-    float speed{};
+    /* How fast should the enemy be.
+     */
+    float speed;
 
-    /** @brief How far is the enemy currently standing form the player. */
-    float distanceFromPlayer{};
+    /* @brief How far is the enemy currently standing form the player
+     */
+    float distanceFromPlayer;
 
-    /** @brief What distance should the enemy stop at. */
-    float distanceFromPlayerToAct{};
+    /* @brief What distance should the enemy stop at
+     */
+    float distanceFromPlayerToAct;
 
-    /** @brief Where is the enemy currently moving towards. */
-    Vector2f destination{};
+    /* @brief Where is the enemy currently moving towards
+     */
+    Vector2f destination;
 
-    /** @brief Where is the enemy facing (always towards destination). */
-    Vector2f direction{};
+    /* @Where is the enemy facing (always towards destination)
+     */
+    Vector2f direction;
 
-    /** @brief How often should the enemy check where player's location. */
-    const float updateFrequency{};
+    /* @brief How often should the enemy check where player's location
+     */
+    float updateFrequency;
 
-    /** @brief A timer used by updateFrequency. */
-    float countDown{};
+    /* @brief A timer used by updateFrequency
+     */
+    float countDown;
 
-    /** @brief After taking damage, the enemy is immortal for a short while. */
-    bool immortal{};
+    // Variables used for taking damage:
+    /* @brief After taking damage, the enemy is immortal for a short while.
+     */
+    bool immortal;
 
-    /** @brief How long should the enemy be immortal after taking damage. */
-    const float immortalDuration{};
+    /* @brief How long should the enemy be immortal after taking damage
+     */
+    float immortalDuration;
+
+    /* @brief Where is the enemy standing when taking damage
+     */
+    Vector2f bounceStart;
 
     /** @brief A countdown so that the enemy is only hurt once by every attack. */
     float immortalTime{};

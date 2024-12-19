@@ -12,6 +12,11 @@ ProjectileEnemy::ProjectileEnemy(const Player* player) :
     distanceFromPlayerToAct = 450;
 }
 
+ProjectileEnemy::~ProjectileEnemy()
+{
+    delete bow;
+}
+
 void ProjectileEnemy::playerWithinReach(Vector2f const& playerPos)
 {
     bow->attack(playerPos);

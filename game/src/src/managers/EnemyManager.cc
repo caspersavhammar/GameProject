@@ -1,7 +1,7 @@
 #include "managers/EnemyManager.h"
 
 EnemyManager::EnemyManager(Player* player, const View* gameView) :
-    player{player}, gameView{gameView}, numberOfEnemiesToSpawn{2}, maximumAllowedEnemies{6}
+    player{player}, gameView{gameView}, wave{1}, enemiesToSpawn{2}, spawnInterval{8.f}
 {
     // Pre-allocate for 100 enemies.
     for (int i{0}; i < 100; ++i)
@@ -17,7 +17,7 @@ EnemyManager::EnemyManager(Player* player, const View* gameView) :
     // Seed the random generator
     srand(time(NULL));
 
-    maximumAllowedEnemies = cachedEnemies.size();
+    maximumNumberOfAllowedEnemies = cachedEnemies.size();
 }
 
 EnemyManager::~EnemyManager()
@@ -28,12 +28,13 @@ EnemyManager::~EnemyManager()
     }
 }
 
-Vector2f EnemyManager::getMoveTarget() const
+Vector2f EnemyManager::calculatePlayerPos() const
 {
     Vector2f pos{player->getPosition()};
     Vector2f dir{player->getDirection()};
 
-    return {pos.x + dir.x * 10, pos.y + dir.y * 10};
+    // Get position slightly ahead of player
+    return {pos.x + (dir.x * 10), pos.y + (dir.y * 10)};
 }
 
 Vector2f EnemyManager::randomSpawnPoint() const
@@ -78,6 +79,7 @@ void EnemyManager::spawnEnemy()
     CollisionManager cm{CollisionManager::getInstance()};
 
     ++totalNumberOfEnemiesSpawned;
+    ++currentNumberOfActiveEnemies;
 
     // Every 8th enemy should be a range-enemy
     if (totalNumberOfEnemiesSpawned % 8 == 0)
@@ -116,53 +118,48 @@ void EnemyManager::benchEnemy(Enemy* enemy)
     cm.removeCollider(enemy);
     swapVector(activeEnemies, cachedEnemies, enemy);
     player->addXP(enemy->xpDrop);
+    --currentNumberOfActiveEnemies;
 }
 
 void EnemyManager::tick(float delta)
 {
+    // Debug
     if (NO_ENEMIES)
     {
         return;
     }
 
-    for (Enemy* i : activeEnemies)
-    {
-        if (!i->activeInTheField)
-            benchEnemy(i);
-    }
-
-    // When countdown reaches zero and there are still enemies to spawn
-    if (countDown <= 0 && static_cast<int>(activeEnemies.size()) <= maximumAllowedEnemies)
-    {
-        countDown = timeBetweenSpawn;
-
-        if (timeBetweenSpawn > 0.2f)
-        {
-            // If timeBetweenSpawns is still fairly long, just make the wait-time between each spawn slightly shorter.
-            timeBetweenSpawn -= delta;
-        }
-        else
-        {
-            // If timeBetweenSpawns is shorter than 0.2 sec, reset the wait-time and increase the number of enemies that
-            // are spawned every time.
-            ++numberOfEnemiesToSpawn;
-            timeBetweenSpawn = numberOfEnemiesToSpawn + 2;
-        }
-
-        // Spawn new enemy
-        for (int i{}; i < numberOfEnemiesToSpawn; ++i)
-        {
-            spawnEnemy();
-        }
-    }
-
-    countDown -= delta;
+    Vector2f playerCurrentPos{calculatePlayerPos()};
 
     for (Enemy* enemy : activeEnemies)
     {
         if (enemy->activeInTheField)
+            enemy->tick(delta, playerCurrentPos);
+        else
+            benchEnemy(enemy);
+    }
+
+    countDown -= delta;
+
+    if (countDown <= 0)
+    {
+        countDown = spawnInterval / enemiesToSpawn;
+        spawnEnemy();
+
+        enemiesSpawnedInThisWave++;
+
+        // Kolla om alla fiender i vågen har spawnats
+        if (enemiesSpawnedInThisWave >= enemiesToSpawn)
         {
-            enemy->tick(delta, getMoveTarget());
+            advanceToNextWave();
         }
     }
+}
+
+void EnemyManager::advanceToNextWave()
+{
+    ++wave;
+    enemiesToSpawn = 1 + wave;
+    enemiesSpawnedInThisWave = 0;
+    ++spawnInterval;
 }

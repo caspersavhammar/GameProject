@@ -37,7 +37,7 @@ private:
     /** @brief Update the point towards which all enemies move at intervals.
      *  @return Vector2f representing the move target.
      */
-    Vector2f getMoveTarget() const;
+    Vector2f calculatePlayerPos() const;
 
     /** @brief Get a random spawn point on one of the 4 sides of the game.
      *  @return Vector2f representing a spawn point.
@@ -62,24 +62,28 @@ private:
      */
     void benchEnemy(Enemy* enemy);
 
+    void advanceToNextWave();
+
     /** @brief Player pointer used for move target. */
     Player* player;
     /** @brief Game view used to calculate spawn positions- */
     const View* gameView;
 
+    // Variables related to the countdown
+    /* @brief count down timer */
+    float countDown{};
+    int totalNumberOfEnemiesSpawned{};
+
+    /* @brief Current number of enemyWave*/
+    int wave{};
+    int enemiesToSpawn{};
+    int enemiesSpawnedInThisWave{};
+    int maximumNumberOfAllowedEnemies{};
+    int currentNumberOfActiveEnemies{};
+    float spawnInterval{};
+
     /** @brief All Enemies that are active in the field. */
     vector<Enemy*> activeEnemies{};
     /** @brief All Enemies that are inactive and can be activated. */
     vector<Enemy*> cachedEnemies{};
-
-    /** @brief Count-down timer. */
-    float countDown{};
-    /** @brief How many enemies should be spawned at a time. */
-    int numberOfEnemiesToSpawn{};
-    /** @brief How many enemies CAN be active in the field. */
-    int maximumAllowedEnemies{};
-    /** @brief Which time should the count-down be reset to. */
-    float timeBetweenSpawn{};
-    /** @brief Keep track of the number of enemies spawned. */
-    int totalNumberOfEnemiesSpawned{};
 };

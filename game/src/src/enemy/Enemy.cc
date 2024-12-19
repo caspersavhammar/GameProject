@@ -3,7 +3,7 @@
 Font Enemy::damageFont;
 
 Enemy::Enemy(const Player* player) :
-    speed{200.f}, updateFrequency{0.5f}, countDown{0}, immortal{false}, immortalDuration{1.f},
+    speed{200.f}, updateFrequency{0.5f}, countDown{0.1f}, immortal{false}, immortalDuration{1.f},
     immortalTime{immortalDuration}
 {
     updateDestination(player->getPosition());

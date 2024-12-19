@@ -2,7 +2,8 @@
 
 Player::Player(World* world) :
     Collider(), world{world},
-    animation{TextureManager::getInstance().getTexture("assets/sprites/Player2.png"), sf::Vector2i{9, 6}, 3, 0.15f}
+    animation{TextureManager::getInstance().getTexture("assets/sprites/Player2.png"), sf::Vector2i{9, 6}, 3, 0.15f},
+    dashCoolDown{2.f}
 {
     maxHP = 100;
     currentHP = 100;
@@ -43,6 +44,7 @@ void Player::tick(float delta)
         {
             dashTime = dashDuration;
             dashing = false;
+            dashCoolDown = 1.f;
         }
 
         float easedX = easeOutExpo(dashTime, dashStart.x, dashTarget.x, dashDuration);
@@ -54,6 +56,9 @@ void Player::tick(float delta)
     }
     else
     {
+        if (dashCoolDown >= 0)
+            dashCoolDown -= delta;
+
         animate(delta);
         setTextureRect(animation.imgIndex);
 
@@ -71,9 +76,9 @@ void Player::setDirection(Vector2f const& newDirection)
 }
 
 // Triggered by GameState when dash-btn is pressed
-void Player::dash()
+void Player::dash(int dashLength)
 {
-    if (direction.x == 0 && direction.y == 0)
+    if ((direction.x == 0 && direction.y == 0) || dashCoolDown > 0)
     {
         return;
     }
@@ -93,7 +98,8 @@ void Player::dash()
         dashing = true;
         dashTime = 0.f;
         dashStart = getPosition();
-        dashTarget = Vector2f{getPosition().x + (normalized.x * 125), getPosition().y + (normalized.y * 125)};
+        dashTarget =
+            Vector2f{getPosition().x + (normalized.x * dashLength), getPosition().y + (normalized.y * dashLength)};
     }
 }
 
@@ -218,22 +224,16 @@ void Player::onCollision(Collider const& other)
         setPosition(getPosition() - (getDirection() * 6.f));
     }
 
-    if (dynamic_cast<const Enemy*>(&other) != nullptr)
-        if (canTakeDamage())
-        {
-            if (dynamic_cast<const Enemy*>(&other) != nullptr)
-            {
-                takeDamage(10);
-                return;
-            }
-        }
+    if (dynamic_cast<const Enemy*>(&other) != nullptr && canTakeDamage())
+    {
+        takeDamage(10);
+        return;
+    }
 
-    const Arrow* collidingProjectile = dynamic_cast<const Arrow*>(&other);
-
-    if (collidingProjectile && collidingProjectile->owner != this)
+    if (const Arrow* collidingProjectile = dynamic_cast<const Arrow*>(&other);
+        collidingProjectile && collidingProjectile->owner != this && canTakeDamage())
     {
         takeDamage(collidingProjectile->damage);
-
         return;
     }
 }

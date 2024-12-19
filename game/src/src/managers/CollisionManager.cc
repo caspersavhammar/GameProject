@@ -65,15 +65,7 @@ void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider
 
         for (Collider* collidas : tmp)
         {
-            Vector2f colliderSize{
-                collider->getHitbox()->getLocalBounds().width, collider->getHitbox()->getLocalBounds().height};
-            FloatRect colliderHitbox{FloatRect(collider->getPosition(), colliderSize)};
-
-            Vector2f collidasSize{
-                collidas->getHitbox()->getLocalBounds().width, collider->getHitbox()->getLocalBounds().height};
-            FloatRect collidasHitbox{FloatRect(collidas->getPosition(), colliderSize)};
-
-            if (colliderHitbox.intersects(collidasHitbox))
+            if (collider->getHitbox().intersects(collidas->getHitbox()))
             {
                 collider->onCollision(*collidas);
 
@@ -122,7 +114,7 @@ vector<Collider*> CollisionManager::getCollidersDebugRect(FloatRect const& viewB
     // Fetch all colliders within the view
     for (Collider* c : stationaryColliders)
     {
-        if (viewBounds.intersects(c->getHitbox()->getGlobalBounds()))
+        if (viewBounds.intersects(c->getHitbox()))
         {
             colliders.push_back(c);
         }

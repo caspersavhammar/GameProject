@@ -2,7 +2,6 @@
 #include "enemy/Enemy.h"
 #include "entities/Entity.h"
 #include "weapons/Attack.h"
-#include <memory>
 
 CollisionManager* CollisionManager::instance;
 
@@ -55,18 +54,8 @@ void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider
     {
         internalCheck = true;
 
-        for (Collider* collider : first)
-        {
-            for (Collider* collidas : second)
-            {
-                if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
-                {
-                    collider->onCollision(*collidas);
-
-                    collidas->onCollision(*collider);
-                }
-            }
-        }
+        if (first.size() < 2)
+            return;
     }
 
     for (Collider* collider : first)
@@ -143,3 +132,4 @@ void CollisionManager::addStationaryCollider(Collider* collider)
 {
     instance->stationaryColliders.push_back(collider);
 }
+

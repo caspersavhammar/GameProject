@@ -8,6 +8,7 @@ Arrow::Arrow(Vector2f const& startPos, Vector2f const& targetPos, const Entity* 
         15,              // damage
         owner)           // owner
 {
+    setHitbox(new sf::RectangleShape(Vector2f(10, 10)));
     // Ta bort sen!
     (void)speed;
     setPosition(startPos);

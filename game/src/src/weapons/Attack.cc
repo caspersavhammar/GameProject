@@ -6,6 +6,7 @@ Attack::Attack(Vector2f const& _startPos, Vector2f const& _targetPos, float cons
 {
     direction = targetPos - _startPos;
     float length{std::sqrt(direction.x * direction.x + direction.y * direction.y)};
+    setHitbox(new sf::RectangleShape(Vector2f(10, 10)));
 
     if (length != 0)
     {

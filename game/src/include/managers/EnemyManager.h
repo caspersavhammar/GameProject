@@ -7,16 +7,25 @@
 #include "player/Player.h"
 
 class EnemyManager
+/** @file EnemyManager.h
+ *  @brief Manages and processes all Enemies.
+ */
+
+/** @brief Manages all Enemies. */
 {
 public:
+    /** @brief Constructor . */
     EnemyManager(Player* player, const View* gameView);
+
     ~EnemyManager();
 
-    /* @brief: Custom tick function called from GameState.cc
+    /** @brief: Custom tick function called from GameState.cc
+     *  @param delta Time since last update in seconds.
      */
     void tick(float delta);
 
-    /* @brief: Check how many enemies are currently active in the field, used by GameState.cc
+    /** @brief: Check how many enemies are currently active in the field, used by GameState.cc
+     *  @returns vector with Enemy*.
      */
     vector<Enemy*> getActiveEnemies() const { return activeEnemies; };
 

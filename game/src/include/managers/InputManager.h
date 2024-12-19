@@ -5,12 +5,12 @@
 #include "player/Player.h"
 #include "states/State.h"
 
+class InputManager
 /** @file InputManager.h
  *  @brief Manages and processes all game input events from keyboard and mouse.
  */
 
 /** @brief Manages all game inputs from keyboard + mouse. */
-class InputManager
 {
 public:
     /** @brief Constructor initializing input maps. */

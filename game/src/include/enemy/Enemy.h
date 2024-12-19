@@ -8,17 +8,28 @@
 class Player;
 
 class Enemy : public Collider
+/** @file Enemy.h
+ *  @brief Base class for all Enemies.
+ */
+
+/** @brief Enemy class. */
 {
 public:
-    // Constructor
+    /** @brief Constructor . */
     Enemy(const Player* player);
+
+    /** @brief Destructor. */
     virtual ~Enemy() = default;
 
     /* @brief tick() inherited from Collider. CURRENTLY NOT IN USE, as Enemy requires a reference to the player.
+     *  @param delta Time since last update in seconds.
      */
     void tick(float delta) override { (void)delta; };
 
-    /** @brief a custom tick that includes a reference to the player */
+    /** @brief a custom tick that includes a reference to the player
+     *  @param delta Time since last update in seconds.
+     *  @param playerPos Vector2f player position.
+     */
     void tick(float const delta, Vector2f const& playerPos);
 
     /** @brief Draw the enemy + enemy damage numbers.
@@ -26,7 +37,9 @@ public:
      */
     void draw(RenderWindow* window) const;
 
-    // Functions
+    /** @brief Handle collision with other entities.
+     *  @param other Entity collided with.
+     */
     virtual void onCollision(Collider const& other) override;
 
     // Variables
@@ -38,18 +51,24 @@ public:
 
 protected:
     /** @brief Check whether the enemy can move to the intended destination
+     *  @param dest Vector2f destination from player.
+     *  @returns True is enemy can move.
      */
     bool canMove(Vector2f const& dest);
 
-    /* @brief Custom move function, moving towards the player's location.
+    /** @brief Custom move function, moving towards the player's location.
+     *  @param delta Time since last update in seconds.
+     *  @param playerPos Vector2f player position.
      */
     void move(float const delta, Vector2f const& playerPos);
 
     /* @brief Update destination (the player's position) at intervals
+     *  @param newPos Vector2f desired position to move to.
      */
     void updateDestination(Vector2f const& newPos);
 
     /** @brief Triggered when the enemy collides with an Attack
+     * @param damage int damage to take from Attack
      */
     void onAttacked(int const damage);
 
@@ -59,10 +78,12 @@ protected:
     void addDamageNumber(int const damage);
 
     /** @brief Triggered by tick when the enemy has taken damage
+     *  @param delta Time since last update in seconds.
      */
     void dashTick();
 
     /** @brief What should the enemy do when player is within reach?
+     *  @param playerPos Vector2f player position.
      */
     virtual void playerWithinReach(Vector2f const& playerPos) = 0;
 

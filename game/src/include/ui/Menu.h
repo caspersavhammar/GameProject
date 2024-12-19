@@ -8,6 +8,11 @@
 template <typename T>
 
 class Menu
+/** @file Menu.h
+ *  @brief template for making menu / interactive gui.
+ */
+
+/** @brief menu class for making menu / interactive gui. */
 {
 public:
     Menu(RenderWindow* window);

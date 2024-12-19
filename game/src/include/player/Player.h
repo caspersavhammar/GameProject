@@ -73,11 +73,17 @@ public:
      */
     void dash(int dashLength = 125);
 
-    int getHP() const { return currentHP; };
-    int getMaxHP() const { return maxHP; };
-
+    /** @brief Increase player XP.
+     *  @param val Increases by integer val.
+     */
     void addXP(int amount);
+
+    /** @brief get player XP.
+     *  @returns XP int.
+     */
     static int getXP() { return XP; };
+
+    /** @brief sets player XP to 0.*/
     static void resetXP();
 
 private:
@@ -92,11 +98,21 @@ private:
      */
     void move(float delta);
 
-    /** @brief Animates player. */
+    /** @brief Animates player.
+     *  @param delta Time since last update in seconds.
+     */
     void animate(float delta);
 
+    /** @brief Check if player can move to new position.
+     *  @returns True if player can take damage.
+     */
     bool canTakeDamage();
+
+    /** @brief lowers current HP by amount.
+     *  @param amount (int) of HP to remove.
+     */
     void takeDamage(int amount);
+
     bool isDead{};
     Clock damageClock;
 

@@ -38,8 +38,10 @@ void Enemy::onAttacked(int const damage)
     addDamageNumber(currentHP);
 
     // Enemy death, bool is checked by EnemyManager, health is reset.
+    // Clear vector of damage numbers
     if (currentHP <= 0)
     {
+        damageNumbers.clear();
         activeInTheField = false;
         currentHP = maxHP;
         return;

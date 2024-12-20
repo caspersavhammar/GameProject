@@ -1,7 +1,7 @@
 #include "managers/EnemyManager.h"
 
 EnemyManager::EnemyManager(Player* player, const View* gameView) :
-    player{player}, gameView{gameView}, wave{1}, enemiesToSpawn{2}, spawnInterval{8.f}
+    player{player}, gameView{gameView}, wave{1}, enemiesToSpawn{2}, spawnInterval{6.f}
 {
     // Pre-allocate for 100 enemies.
     for (int i{0}; i < 100; ++i)
@@ -37,7 +37,7 @@ Vector2f EnemyManager::calculatePlayerPos() const
     return {pos.x + (dir.x * 10), pos.y + (dir.y * 10)};
 }
 
-Vector2f EnemyManager::randomSpawnPoint() const
+Vector2f EnemyManager::randomSpawnPoint()
 {
     Vector2f spawnPoint{gameView->getCenter()};
     spawnPoint.x -= static_cast<float>(WIDTH / 2);

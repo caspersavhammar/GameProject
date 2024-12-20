@@ -42,9 +42,13 @@ void Enemy::onAttacked(int const damage)
     // Clear vector of damage numbers
     if (currentHP <= 0)
     {
+        // Damage UI
         damageNumbers.clear();
-        activeInTheField = false;
         currentHP = maxHP;
+        setPosition(0, 0);
+        countDown = 0.5f;
+        immortal = false;
+        activeInTheField = false;
         return;
     }
 
@@ -87,6 +91,7 @@ void Enemy::tick(float const delta, Vector2f const& playerPos)
     // Update the targetPos at predetermined intervals, rather than every frame
     countDown -= delta;
 
+    // Damage UI
     for (auto it = damageNumbers.begin(); it != damageNumbers.end();)
     {
         it->lifetime -= delta;

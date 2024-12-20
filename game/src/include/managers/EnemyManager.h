@@ -42,7 +42,7 @@ private:
     /** @brief Get a random spawn point on one of the 4 sides of the game.
      *  @return Vector2f representing a spawn point.
      */
-    Vector2f randomSpawnPoint() const;
+    Vector2f randomSpawnPoint();
 
     /** @brief Move an Enemy* from "from" to "to". Swapping which list the enemy is stored in.EnemyManager
      *  @details Swap an enmy from active list to benched and vice versa.

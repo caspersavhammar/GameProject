@@ -122,10 +122,8 @@ void Player::upgradeMaxHP()
 void Player::upgradeHP(int const val)
 {
     currentHP += val;
-
-    if (currentHP > maxHP)
+    if (currentHP >= maxHP)
         currentHP = maxHP;
-
     return;
 }
 

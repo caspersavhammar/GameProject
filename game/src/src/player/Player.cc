@@ -105,8 +105,9 @@ void Player::dash(int dashLength)
 
 void Player::upgradeSpeed()
 {
-    if (speed <= 500)
-        speed *= 1.15;
+    speed *= 1.1f;
+    if (speed >= 450)
+        speed = 450;
     return;
 }
 

@@ -1,7 +1,7 @@
 #include "managers/EnemyManager.h"
 
 EnemyManager::EnemyManager(Player* player, const View* gameView) :
-    player{player}, gameView{gameView}, wave{1}, enemiesToSpawn{2}, spawnInterval{5.f}
+    player{player}, gameView{gameView}, wave{1}, enemiesToSpawn{2}, spawnInterval{4.f}
 {
     // Pre-allocate for 100 enemies.
     for (int i{0}; i < 100; ++i)
@@ -159,7 +159,7 @@ void EnemyManager::tick(float delta)
 void EnemyManager::advanceToNextWave()
 {
     ++wave;
-    enemiesToSpawn = 4 + wave;
+    enemiesToSpawn = 2 * wave;
     enemiesSpawnedInThisWave = 0;
     ++spawnInterval;
 }

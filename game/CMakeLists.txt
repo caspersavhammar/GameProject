@@ -1,5 +1,5 @@
 cmake_minimum_required ( VERSION 3.10)
-set (  CMAKE_BUILD_TYPE DEBUG
+set (  CMAKE_BUILD_TYPE RELEASE
 )
 project (game
   VERSION 0.1
@@ -16,7 +16,8 @@ ${ccfiles}
 )
 
 if(MSVC)
-  target_compile_options(game PRIVATE /W4)
+  target_compile_options(game PRIVATE /W4 /O2 /Ot /GL)
+  target_link_options(game PRIVATE /LTCG)
 else()
   target_compile_options(game PRIVATE -Wextra -Wpedantic -Wall)
 endif()

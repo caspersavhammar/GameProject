@@ -5,7 +5,7 @@ mkdir build
 cd build
 
 cmake ..
-cmake --build . --config Release
+cmake --build . --config Release -j %NUMBER_OF_PROCESSORS%
 
 cd bin\Release
 copy "%USERPROFILE%\Documents\SFML-2.6.2\bin\*.dll" .

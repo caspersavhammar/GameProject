@@ -49,6 +49,9 @@ public:
 
     int xpDrop{10};
 
+    /** @brief After taking damage, the enemy is immortal for a short while. */
+    bool immortal{};
+
 protected:
     /** @brief Check whether the enemy can move to the intended destination
      *  @param dest Vector2f destination from player.
@@ -107,9 +110,6 @@ protected:
 
     /** @brief A timer used by updateFrequency. */
     float countDown{};
-
-    /** @brief After taking damage, the enemy is immortal for a short while. */
-    bool immortal{};
 
     /** @brief How long should the enemy be immortal after taking damage. */
     const float immortalDuration{};

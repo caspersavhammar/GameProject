@@ -1,4 +1,5 @@
 #include "states/UpgradeState.h"
+#include "Common.h"
 
 UpgradeState::UpgradeState(RenderWindow* window, Player* player) :
     State(window, States::Upgrade), menu{window}, player{player}
@@ -47,9 +48,9 @@ void UpgradeState::handleInput(const InputEvent& event)
 
 void UpgradeState::initUI()
 {
-    menu.setTitle("Upgrade", 128, Vector2f(WIDTH / 4, HEIGHT / 5));
+    menu.setTitle("Upgrade", 128, Vector2f(WIDTH / 4 + 128, HEIGHT / 5));
     menu.addMenuItem("15% Speed", "Speed");
     menu.addMenuItem("10% MaxHP", "MaxHP");
     menu.addMenuItem("Heal 20 HP", "20 HP");
-    menu.layoutItems(Vector2f(60, (HEIGHT * 3) / 5), 500, false);
+    menu.layoutItems(Vector2f(WIDTH / 8, (HEIGHT * 3) / 5), 500, false);
 }

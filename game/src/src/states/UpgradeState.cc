@@ -49,8 +49,8 @@ void UpgradeState::handleInput(const InputEvent& event)
 void UpgradeState::initUI()
 {
     menu.setTitle("Upgrade", 128, Vector2f(WIDTH / 4 + 128, HEIGHT / 5));
-    menu.addMenuItem("15% Speed", "Speed");
-    menu.addMenuItem("10% MaxHP", "MaxHP");
-    menu.addMenuItem("Heal 20 HP", "20 HP");
+    menu.addMenuItem("+10% Speed", "Speed");
+    menu.addMenuItem("+10% MaxHP", "MaxHP");
+    menu.addMenuItem("+Heal 20 HP", "20 HP");
     menu.layoutItems(Vector2f(WIDTH / 8, (HEIGHT * 3) / 5), 500, false);
 }

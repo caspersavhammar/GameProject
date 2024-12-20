@@ -1,7 +1,7 @@
 #include "enemy/Enemy.h"
 
 Enemy::Enemy(const Player* player) :
-    speed{200.f}, updateFrequency{0.5f}, countDown{0.1f}, immortal{false}, immortalDuration{1.f},
+    immortal{false}, speed{225.f}, updateFrequency{0.5f}, countDown{0.1f}, immortalDuration{1.f},
     immortalTime{immortalDuration},
     animation{AssetManager::getInstance().getTexture("assets/sprites/MeleeEnemy.png"), sf::Vector2i{4, 4}, 3, 0.10f}
 {
@@ -48,6 +48,7 @@ void Enemy::onAttacked(int const damage)
         setPosition(0, 0);
         countDown = 0.5f;
         immortal = false;
+        distanceFromPlayer = 800;
         activeInTheField = false;
         return;
     }

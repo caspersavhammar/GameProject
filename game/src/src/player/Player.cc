@@ -107,7 +107,9 @@ void Player::dash(int dashLength)
 
 void Player::upgradeSpeed()
 {
-    speed *= 1.15;
+    speed *= 1.1f;
+    if (speed >= 450)
+        speed = 450;
     return;
 }
 
@@ -123,6 +125,8 @@ void Player::upgradeMaxHP()
 void Player::upgradeHP(int const val)
 {
     currentHP += val;
+    if (currentHP >= maxHP)
+        currentHP = maxHP;
     return;
 }
 
@@ -230,7 +234,8 @@ void Player::onCollision(Collider const& other)
         setPosition(getPosition() - (getDirection() * 6.f));
     }
 
-    if (dynamic_cast<const Enemy*>(&other) != nullptr && canTakeDamage())
+    if (const Enemy* enemy = dynamic_cast<const Enemy*>(&other);
+        enemy != nullptr && canTakeDamage() && !enemy->immortal)
     {
         takeDamage(10);
         return;

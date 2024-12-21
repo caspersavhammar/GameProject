@@ -61,6 +61,27 @@ int main(int argc, const char** argv)
                 NO_DAMAGE = true;
                 SHOW_COLLIDERS = true;
             }
+            else if (arg == "--help")
+            {
+                cout << "Usage: " << argv[0] << " [options]\n"
+                     << "   --help             Display this message.\n"
+                     << "   --fullscreen       Display in fullscreen mode.\n"
+                     << "   --max              Display in maximized mode.\n"
+                     << "   --small            Display in small window.\n"
+                     << "   --noenemies        Disable enemies.\n"
+                     << "   --noupgrades       Disable upgrades.\n"
+                     << "   --noui             Disable ui.\n"
+                     << "   --nodamage         Disable player damage.\n"
+                     << "   --showcolliders    Show colliders/hitboxes.\n"
+                     << "   --debug            Disable everything + show colliders.\n";
+                exit(0);
+            }
+            else
+            {
+                cout << "Unknown argument: " << arg << ".\n"
+                     << "See " << argv[0] << " --help for list of arguments." << endl;
+                exit(1);
+            }
         });
     }
 

@@ -3,7 +3,7 @@
 
 Obstacle::Obstacle(bool blocking, bool damage) : Collider(), blocking{blocking}, damage{damage} {}
 
-void Obstacle::onCollision(const Collider& other)
+void Obstacle::onCollision(Collider& other)
 {
     const Player* player{dynamic_cast<const Player*>(&other)};
 

@@ -41,7 +41,7 @@ public:
     /** @brief Handle collision with other entities.
      *  @param other Entity collided with.
      */
-    virtual void onCollision(Collider const& other) override;
+    virtual void onCollision(Collider& other) override;
 
     /** @brief Is the ennemy currently in play or on the "bench". Used by EnemyManager.
      */

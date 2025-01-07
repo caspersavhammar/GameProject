@@ -220,7 +220,7 @@ void Player::animate(float delta)
         animation.update(6, 4, delta, updatedDirection);
 }
 
-void Player::onCollision(Collider const& other)
+void Player::onCollision(Collider& other)
 {
     if (const Enemy* enemy = dynamic_cast<const Enemy*>(&other);
         enemy != nullptr && canTakeDamage() && !enemy->immortal)

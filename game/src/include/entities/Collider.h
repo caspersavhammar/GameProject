@@ -17,7 +17,7 @@ public:
     /** @brief Handle collision with other entities.
      *  @param other Entity the player collided with.
      */
-    virtual void onCollision(Collider const& other) = 0;
+    virtual void onCollision(Collider& other) = 0;
 
     /** @brief Update player state.
      *  @param delta Time since last update in seconds.

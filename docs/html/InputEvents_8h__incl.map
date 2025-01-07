@@ -1,0 +1,22 @@
+<map id="game/src/include/InputEvents.h" name="game/src/include/InputEvents.h">
+<area shape="rect" id="Node000001" title="Struct used by InputManager and StateManager for passing user inputs." alt="" coords="283,5,510,31"/>
+<area shape="rect" id="Node000002" href="$Common_8h.html" title="Common includes, using declarations, and global constants used throughout the game." alt="" coords="350,79,443,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="399,31,399,65,394,65,394,31"/>
+<area shape="rect" id="Node000003" href="$Excepetions_8h_source.html" title=" " alt="" coords="5,152,119,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="350,105,130,152,129,147,349,100"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="127,225,186,251"/>
+<area shape="poly" id="edge9_Node000002_Node000005" title=" " alt="" coords="350,96,310,100,265,110,222,127,184,154,174,167,167,181,160,212,155,211,162,180,170,164,180,150,219,122,264,105,309,95,349,90"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="194,152,341,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="377,106,302,147,300,143,375,102"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="365,152,428,177"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="399,104,399,138,394,138,394,104"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="453,152,533,177"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="414,102,467,141,464,146,411,106"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="557,152,615,177"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="428,102,545,145,543,150,426,107"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="639,152,701,177"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="442,101,626,149,624,154,441,107"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="16,225,103,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="64,178,63,212,58,212,59,178"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="79,175,132,215,129,219,76,179"/>
+</map>

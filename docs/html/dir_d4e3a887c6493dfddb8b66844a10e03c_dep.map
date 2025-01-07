@@ -1,0 +1,16 @@
+<map id="game/src/include/states" name="game/src/include/states">
+<area shape="rect" id="node1" href="dir_296412a46567123b8656bb6d440b4fbb.html" title="ui" alt="" coords="27,125,66,151"/>
+<area shape="rect" id="node2" href="dir_5ad83af82f806b2b331a55b7b06ec6df.html" title="player" alt="" coords="90,125,153,151"/>
+<area shape="rect" id="node3" href="dir_dcdeeeeff769669d68870016b053a2fc.html" title="managers" alt="" coords="177,125,263,151"/>
+<area shape="rect" id="node4" href="dir_e1f9d4ee89f4de6319cc6ae0c6cb2364.html" title="world" alt="" coords="288,125,347,151"/>
+<area shape="rect" id="node5" href="dir_d4e3a887c6493dfddb8b66844a10e03c.html" title="states" alt="" coords="139,52,202,77"/>
+<area shape="poly" id="edge1" href="dir_000012_000014.html" alt="" coords="152,80,79,121,77,117,149,75"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000012_000014.html" title="6" alt="" coords="81,117,91,131"/>
+<area shape="poly" id="edge2" href="dir_000012_000008.html" alt="" coords="165,79,139,116,135,113,160,76"/>
+<area shape="rect" id="edge2-headlabel" href="dir_000012_000008.html" title="3" alt="" coords="142,108,151,123"/>
+<area shape="poly" id="edge3" href="dir_000012_000006.html" alt="" coords="181,76,206,113,202,116,177,79"/>
+<area shape="rect" id="edge3-headlabel" href="dir_000012_000006.html" title="3" alt="" coords="204,98,213,113"/>
+<area shape="poly" id="edge4" href="dir_000012_000018.html" alt="" coords="195,75,282,117,280,122,193,80"/>
+<area shape="rect" id="edge4-headlabel" href="dir_000012_000018.html" title="1" alt="" coords="276,102,285,117"/>
+<area shape="rect" id="clust1" href="dir_b1b2d4c40ebc538438fef352e074720a.html" title="include" alt="" coords="16,16,357,161"/>
+</map>

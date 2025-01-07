@@ -1,0 +1,11 @@
+<map id="game/src/include/states/StateManager.h" name="game/src/include/states/StateManager.h">
+<area shape="rect" id="Node000001" title="State machine for the application and runs the main game loop." alt="" coords="153,5,330,45"/>
+<area shape="rect" id="Node000002" href="$Game_8h.html" title="Creates a new SFML window and launches the StateManager." alt="" coords="51,101,239,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,57,160,102,157,98,208,53"/>
+<area shape="rect" id="Node000005" href="$StateManager_8cc_source.html" title=" " alt="" coords="264,93,413,133"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="275,52,319,91,315,95,271,56"/>
+<area shape="rect" id="Node000003" href="$main_8cc.html" title="Main entry point for the game. Creates a new Game object." alt="" coords="5,181,120,207"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="125,137,77,183,73,179,121,134"/>
+<area shape="rect" id="Node000004" href="$Game_8cc_source.html" title=" " alt="" coords="145,181,311,207"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="169,134,218,179,214,183,166,137"/>
+</map>

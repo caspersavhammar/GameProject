@@ -1,0 +1,122 @@
+<map id="game/src/include/weapons/Attack.h" name="game/src/include/weapons/Attack.h">
+<area shape="rect" id="Node000001" title="Base class for all weapon attack types." alt="" coords="1489,5,1684,45"/>
+<area shape="rect" id="Node000002" href="$Enemy_8h.html" title="Base class for all Enemies." alt="" coords="466,357,649,397"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1489,51,1263,107,1129,143,997,184,886,224,777,272,595,360,593,355,775,267,884,219,995,179,1128,138,1261,101,1488,46"/>
+<area shape="rect" id="Node000029" href="$CollisionManager_8h.html" title="Singleton manager class for handling collisions between game entities." alt="" coords="1368,93,1571,133"/>
+<area shape="poly" id="edge38_Node000001_Node000029" title=" " alt="" coords="1543,55,1489,95,1486,91,1540,51"/>
+<area shape="rect" id="Node000042" href="$Projectile_8h.html" title="Base class for projectile&#45;type attacks." alt="" coords="1633,93,1828,133"/>
+<area shape="poly" id="edge64_Node000001_Node000042" title=" " alt="" coords="1631,50,1700,91,1698,96,1629,55"/>
+<area shape="rect" id="Node000046" href="$Slash_8h.html" title="Melee attack that deals damage in an arc." alt="" coords="1905,93,2100,133"/>
+<area shape="poly" id="edge69_Node000001_Node000046" title=" " alt="" coords="1692,46,1912,91,1911,96,1691,51"/>
+<area shape="rect" id="Node000048" href="$Attack_8cc_source.html" title=" " alt="" coords="2125,93,2291,133"/>
+<area shape="poly" id="edge72_Node000001_Node000048" title=" " alt="" coords="1698,36,1892,59,2112,91,2125,93,2124,98,2112,96,1891,65,1697,41"/>
+<area shape="rect" id="Node000003" href="$MeleeEnemy_8h.html" title="Melee Enemy character class." alt="" coords="222,445,405,485"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="492,404,368,448,366,443,490,399"/>
+<area shape="rect" id="Node000014" href="$ProjectileEnemy_8h.html" title="Projectile Enemy character class." alt="" coords="857,621,1039,661"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="569,410,584,447,606,491,635,535,672,571,696,581,742,593,857,619,856,624,741,599,695,586,669,576,631,538,601,494,579,450,565,411"/>
+<area shape="rect" id="Node000016" href="$Player_8h.html" title="Main player character class." alt="" coords="1048,445,1227,485"/>
+<area shape="poly" id="edge16_Node000002_Node000016" title=" " alt="" coords="661,397,1048,451,1048,456,661,402"/>
+<area shape="rect" id="Node000028" href="$Enemy_8cc_source.html" title=" " alt="" coords="43,445,197,485"/>
+<area shape="poly" id="edge37_Node000002_Node000028" title=" " alt="" coords="453,401,210,448,198,450,197,445,209,443,452,396"/>
+<area shape="rect" id="Node000004" href="$EnemyManager_8h.html" title="Manages and processes all Enemies." alt="" coords="607,709,809,749"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="342,494,369,532,385,569,392,602,402,631,411,645,426,659,467,686,513,705,561,717,607,723,606,729,560,722,511,710,464,691,422,663,407,648,397,633,387,603,380,571,364,535,337,498"/>
+<area shape="rect" id="Node000013" href="$MeleeEnemy_8cc_source.html" title=" " alt="" coords="200,533,355,573"/>
+<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="303,499,288,534,283,532,298,497"/>
+<area shape="rect" id="Node000005" href="$GameState_8h.html" title="Main gameplay state handling player, enemies, world and GUI elements." alt="" coords="455,797,633,837"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="661,758,581,800,579,795,659,753"/>
+<area shape="rect" id="Node000012" href="$EnemyManager_8cc_source.html" title=" " alt="" coords="657,797,831,837"/>
+<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="724,761,738,796,734,798,719,763"/>
+<area shape="rect" id="Node000006" href="$StateManager_8h.html" title="State machine for the application and runs the main game loop." alt="" coords="1014,885,1191,925"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="647,835,1014,890,1013,895,646,840"/>
+<area shape="rect" id="Node000011" href="$GameState_8cc_source.html" title=" " alt="" coords="469,885,619,925"/>
+<area shape="poly" id="edge10_Node000005_Node000011" title=" " alt="" coords="547,851,547,885,541,885,541,851"/>
+<area shape="rect" id="Node000007" href="$Game_8h.html" title="Creates a new SFML window and launches the StateManager." alt="" coords="911,981,1099,1006"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1072,937,1021,982,1017,978,1069,933"/>
+<area shape="rect" id="Node000010" href="$StateManager_8cc_source.html" title=" " alt="" coords="1124,973,1273,1013"/>
+<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="1136,933,1179,971,1176,975,1133,937"/>
+<area shape="rect" id="Node000008" href="$main_8cc.html" title="Main entry point for the game. Creates a new Game object." alt="" coords="865,1061,980,1087"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="985,1017,937,1063,933,1059,981,1014"/>
+<area shape="rect" id="Node000009" href="$Game_8cc_source.html" title=" " alt="" coords="1005,1061,1171,1087"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="1029,1014,1078,1059,1074,1063,1026,1017"/>
+<area shape="poly" id="edge14_Node000014_Node000004" title=" " alt="" coords="884,668,761,712,760,707,882,663"/>
+<area shape="rect" id="Node000015" href="$ProjectileEnemy_8cc_source.html" title=" " alt="" coords="871,709,1025,749"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="951,675,951,709,945,709,945,675"/>
+<area shape="poly" id="edge17_Node000016_Node000002" title=" " alt="" coords="1034,452,672,400,648,396,649,391,672,395,1034,447"/>
+<area shape="poly" id="edge18_Node000016_Node000004" title=" " alt="" coords="1034,471,934,477,827,488,733,507,698,520,672,535,648,563,636,592,637,624,648,660,664,686,684,707,680,711,659,689,643,662,631,624,631,591,643,560,669,531,695,515,732,502,826,483,933,472,1034,466"/>
+<area shape="poly" id="edge25_Node000016_Node000005" title=" " alt="" coords="1035,470,926,475,809,486,704,505,665,519,636,535,609,564,588,598,572,634,561,672,549,744,546,797,541,797,544,744,556,671,567,633,583,595,605,561,633,531,662,514,703,500,808,481,926,470,1034,465"/>
+<area shape="rect" id="Node000017" href="$InputManager_8h.html" title="Manages and processes all game input events from keyboard and mouse." alt="" coords="859,533,1061,573"/>
+<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="1087,494,1000,536,998,531,1085,489"/>
+<area shape="rect" id="Node000019" href="$GameOverState_8h.html" title="State shown when player dies, allowing restart or exit." alt="" coords="1287,533,1465,573"/>
+<area shape="poly" id="edge22_Node000016_Node000019" title=" " alt="" coords="1204,488,1325,531,1323,536,1202,493"/>
+<area shape="rect" id="Node000021" href="$UpgradeState_8h.html" title="State for handling player upgrades and ability improvements." alt="" coords="1086,533,1263,573"/>
+<area shape="poly" id="edge26_Node000016_Node000021" title=" " alt="" coords="1154,497,1169,532,1164,534,1149,499"/>
+<area shape="rect" id="Node000023" href="$Bow_8h.html" title="Ranged weapon that fires arrows." alt="" coords="1489,533,1684,573"/>
+<area shape="poly" id="edge29_Node000016_Node000023" title=" " alt="" coords="1240,485,1490,532,1489,537,1239,490"/>
+<area shape="rect" id="Node000025" href="$Sword_8h.html" title="Melee weapon that performs slash attacks." alt="" coords="1708,533,1903,573"/>
+<area shape="poly" id="edge33_Node000016_Node000025" title=" " alt="" coords="1240,485,1362,499,1460,507,1558,516,1684,531,1708,534,1707,539,1684,536,1558,521,1459,513,1362,505,1239,490"/>
+<area shape="rect" id="Node000027" href="$Player_8cc_source.html" title=" " alt="" coords="683,533,834,573"/>
+<area shape="poly" id="edge36_Node000016_Node000027" title=" " alt="" coords="1041,491,835,538,834,532,1040,486"/>
+<area shape="poly" id="edge20_Node000017_Node000006" title=" " alt="" coords="1011,579,1034,597,1053,620,1071,655,1085,692,1101,767,1107,836,1106,885,1101,885,1101,836,1096,768,1080,693,1066,657,1048,623,1030,601,1007,583"/>
+<area shape="rect" id="Node000018" href="$InputManager_8cc_source.html" title=" " alt="" coords="658,621,833,661"/>
+<area shape="poly" id="edge21_Node000017_Node000018" title=" " alt="" coords="901,581,793,624,791,619,899,576"/>
+<area shape="poly" id="edge23_Node000019_Node000006" title=" " alt="" coords="1454,577,1481,595,1502,620,1509,641,1502,663,1472,707,1434,747,1391,782,1345,811,1253,858,1172,888,1170,883,1251,853,1343,807,1388,777,1430,743,1467,704,1498,660,1504,641,1498,623,1477,599,1451,582"/>
+<area shape="rect" id="Node000020" href="$GameOverState_8cc_source.html" title=" " alt="" coords="1339,621,1488,661"/>
+<area shape="poly" id="edge24_Node000019_Node000020" title=" " alt="" coords="1392,585,1408,620,1403,622,1387,587"/>
+<area shape="poly" id="edge27_Node000021_Node000006" title=" " alt="" coords="1166,587,1156,622,1125,774,1108,886,1103,885,1120,773,1151,621,1161,586"/>
+<area shape="rect" id="Node000022" href="$UpgradeState_8cc_source.html" title=" " alt="" coords="1165,621,1315,661"/>
+<area shape="poly" id="edge28_Node000021_Node000022" title=" " alt="" coords="1199,583,1228,619,1223,623,1195,586"/>
+<area shape="poly" id="edge30_Node000023_Node000014" title=" " alt="" coords="1476,576,1236,609,1040,632,1039,627,1235,603,1475,571"/>
+<area shape="poly" id="edge31_Node000023_Node000016" title=" " alt="" coords="1482,533,1226,485,1227,480,1483,528"/>
+<area shape="rect" id="Node000024" href="$Bow_8cc_source.html" title=" " alt="" coords="1563,621,1730,661"/>
+<area shape="poly" id="edge32_Node000023_Node000024" title=" " alt="" coords="1610,583,1636,620,1631,623,1606,586"/>
+<area shape="poly" id="edge34_Node000025_Node000016" title=" " alt="" coords="1695,534,1572,520,1475,512,1376,504,1250,488,1227,484,1228,479,1251,483,1377,498,1475,507,1573,515,1695,529"/>
+<area shape="rect" id="Node000026" href="$Sword_8cc_source.html" title=" " alt="" coords="1754,621,1921,661"/>
+<area shape="poly" id="edge35_Node000025_Node000026" title=" " alt="" coords="1820,585,1833,620,1828,622,1815,587"/>
+<area shape="poly" id="edge42_Node000029_Node000001" title=" " alt="" coords="1513,83,1567,43,1570,48,1516,88"/>
+<area shape="poly" id="edge39_Node000029_Node000004" title=" " alt="" coords="1354,127,1126,152,991,172,853,197,721,228,605,265,556,286,514,309,480,333,455,359,441,384,434,409,433,434,438,460,447,486,461,511,498,561,544,607,593,648,678,707,675,711,590,652,541,611,494,564,457,514,443,488,433,461,428,435,429,408,437,382,451,356,476,329,511,304,554,281,604,260,720,223,852,192,990,167,1125,147,1354,121"/>
+<area shape="poly" id="edge41_Node000029_Node000005" title=" " alt="" coords="1355,127,1024,156,738,184,659,187,554,186,434,183,310,183,194,190,143,197,98,207,60,221,32,239,14,261,8,288,8,642,11,659,20,674,35,689,55,702,108,728,174,749,246,768,321,783,455,803,455,809,320,788,245,773,172,754,106,733,53,707,32,693,16,677,6,661,3,643,3,288,9,259,28,235,58,216,96,202,142,192,194,184,310,178,434,178,554,180,659,182,737,179,1024,151,1354,122"/>
+<area shape="poly" id="edge40_Node000029_Node000016" title=" " alt="" coords="1473,147,1470,202,1459,269,1449,304,1435,339,1416,371,1392,399,1370,410,1330,423,1226,448,1225,443,1329,418,1368,405,1389,395,1412,368,1430,336,1444,303,1454,268,1465,201,1467,147"/>
+<area shape="poly" id="edge43_Node000029_Node000023" title=" " alt="" coords="1480,147,1491,212,1497,288,1497,378,1505,424,1524,467,1548,503,1571,531,1566,535,1543,506,1519,469,1500,426,1492,379,1492,288,1486,212,1474,148"/>
+<area shape="poly" id="edge44_Node000029_Node000025" title=" " alt="" coords="1502,141,1545,179,1675,307,1721,343,1761,367,1796,396,1812,417,1826,444,1832,468,1831,492,1818,534,1812,532,1825,491,1827,468,1822,446,1807,420,1792,400,1758,372,1718,347,1672,311,1541,183,1499,145"/>
+<area shape="rect" id="Node000030" href="$Weapon_8h.html" title="Base class for all weapon types." alt="" coords="1617,445,1812,485"/>
+<area shape="poly" id="edge45_Node000029_Node000030" title=" " alt="" coords="1492,143,1516,180,1546,245,1559,274,1580,308,1641,385,1697,443,1693,447,1637,388,1575,311,1554,276,1541,247,1511,183,1488,146"/>
+<area shape="rect" id="Node000032" href="$Obstacle_8h.html" title="Base class for static world obstacles." alt="" coords="1208,181,1381,221"/>
+<area shape="poly" id="edge49_Node000029_Node000032" title=" " alt="" coords="1420,142,1334,184,1332,179,1418,137"/>
+<area shape="rect" id="Node000041" href="$CollisionManager_8cc_source.html" title=" " alt="" coords="1009,181,1183,221"/>
+<area shape="poly" id="edge63_Node000029_Node000041" title=" " alt="" coords="1375,139,1178,184,1177,179,1374,134"/>
+<area shape="poly" id="edge46_Node000030_Node000023" title=" " alt="" coords="1676,496,1616,535,1614,531,1673,491"/>
+<area shape="poly" id="edge47_Node000030_Node000025" title=" " alt="" coords="1746,493,1787,531,1783,535,1743,497"/>
+<area shape="rect" id="Node000031" href="$Weapon_8cc_source.html" title=" " alt="" coords="1927,533,2094,573"/>
+<area shape="poly" id="edge48_Node000030_Node000031" title=" " alt="" coords="1793,487,1947,531,1945,536,1792,492"/>
+<area shape="poly" id="edge50_Node000032_Node000016" title=" " alt="" coords="1338,228,1356,246,1370,268,1377,294,1380,332,1378,371,1369,399,1349,410,1313,423,1220,448,1218,443,1312,418,1347,405,1365,396,1373,370,1375,332,1371,295,1366,270,1352,249,1334,232"/>
+<area shape="rect" id="Node000033" href="$Hedge_8h.html" title="Obstacle tile representing hedges in the game world." alt="" coords="985,269,1159,309"/>
+<area shape="poly" id="edge51_Node000032_Node000033" title=" " alt="" coords="1234,229,1122,272,1120,267,1232,224"/>
+<area shape="rect" id="Node000037" href="$Tree_8h.html" title="Tree obstacle classes for world decoration and barriers." alt="" coords="1183,269,1356,309"/>
+<area shape="poly" id="edge57_Node000032_Node000037" title=" " alt="" coords="1288,235,1277,270,1272,268,1283,234"/>
+<area shape="rect" id="Node000039" href="$Wall_8h.html" title="Represents wall tile sprites in the game world." alt="" coords="788,269,961,309"/>
+<area shape="poly" id="edge60_Node000032_Node000039" title=" " alt="" coords="1195,226,962,273,961,268,1194,220"/>
+<area shape="rect" id="Node000034" href="$World_8h.html" title="Handles loading and parsing of level files into game worlds." alt="" coords="1012,357,1185,397"/>
+<area shape="poly" id="edge52_Node000033_Node000034" title=" " alt="" coords="1084,322,1095,356,1090,358,1079,323"/>
+<area shape="rect" id="Node000036" href="$Hedge_8cc_source.html" title=" " alt="" coords="842,357,987,397"/>
+<area shape="poly" id="edge56_Node000033_Node000036" title=" " alt="" coords="1027,318,950,360,948,355,1024,314"/>
+<area shape="poly" id="edge54_Node000034_Node000005" title=" " alt="" coords="1006,403,686,484,550,525,510,542,496,553,496,643,500,687,511,729,537,796,532,798,506,731,495,687,491,643,491,551,507,537,548,520,685,479,1004,398"/>
+<area shape="poly" id="edge53_Node000034_Node000016" title=" " alt="" coords="1115,409,1131,444,1126,446,1110,411"/>
+<area shape="rect" id="Node000035" href="$World_8cc_source.html" title=" " alt="" coords="1251,445,1397,485"/>
+<area shape="poly" id="edge55_Node000034_Node000035" title=" " alt="" coords="1162,400,1276,443,1274,448,1160,405"/>
+<area shape="poly" id="edge58_Node000037_Node000034" title=" " alt="" coords="1221,318,1137,360,1135,355,1218,313"/>
+<area shape="rect" id="Node000038" href="$Tree_8cc_source.html" title=" " alt="" coords="1210,357,1355,397"/>
+<area shape="poly" id="edge59_Node000037_Node000038" title=" " alt="" coords="1277,322,1282,357,1277,358,1272,323"/>
+<area shape="poly" id="edge61_Node000039_Node000034" title=" " alt="" coords="937,312,1051,355,1049,360,936,317"/>
+<area shape="rect" id="Node000040" href="$Wall_8cc_source.html" title=" " alt="" coords="673,357,818,397"/>
+<area shape="poly" id="edge62_Node000039_Node000040" title=" " alt="" coords="836,320,775,359,772,355,833,315"/>
+<area shape="rect" id="Node000043" href="$Arrow_8h.html" title="Projectile weapon that travels in a straight line." alt="" coords="1633,181,1828,221"/>
+<area shape="poly" id="edge65_Node000042_Node000043" title=" " alt="" coords="1733,147,1733,181,1728,181,1728,147"/>
+<area shape="rect" id="Node000045" href="$Projectile_8cc_source.html" title=" " alt="" coords="1853,181,2019,221"/>
+<area shape="poly" id="edge68_Node000042_Node000045" title=" " alt="" coords="1789,136,1892,179,1890,184,1787,141"/>
+<area shape="poly" id="edge66_Node000043_Node000023" title=" " alt="" coords="1704,233,1676,271,1650,317,1634,355,1608,446,1598,493,1591,534,1586,533,1592,492,1603,445,1629,353,1645,315,1671,268,1700,230"/>
+<area shape="rect" id="Node000044" href="$Arrow_8cc_source.html" title=" " alt="" coords="1685,269,1851,309"/>
+<area shape="poly" id="edge67_Node000043_Node000044" title=" " alt="" coords="1747,233,1762,268,1757,270,1742,235"/>
+<area shape="poly" id="edge70_Node000046_Node000025" title=" " alt="" coords="2021,145,2047,210,2056,248,2060,288,2060,379,2055,410,2043,437,2024,461,2000,482,1943,514,1885,536,1883,531,1941,509,1997,477,2020,457,2038,434,2050,408,2055,378,2055,288,2051,249,2042,211,2016,147"/>
+<area shape="rect" id="Node000047" href="$Slash_8cc_source.html" title=" " alt="" coords="2095,181,2262,221"/>
+<area shape="poly" id="edge71_Node000046_Node000047" title=" " alt="" coords="2055,137,2141,179,2139,184,2052,142"/>
+</map>

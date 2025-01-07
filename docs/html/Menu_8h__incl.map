@@ -1,0 +1,32 @@
+<map id="game/src/include/ui/Menu.h" name="game/src/include/ui/Menu.h">
+<area shape="rect" id="Node000001" title="Generic menu class." alt="" coords="322,5,471,45"/>
+<area shape="rect" id="Node000002" href="$Common_8h.html" title="Common includes, using declarations, and global constants used throughout the game." alt="" coords="350,240,443,265"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="368,48,332,75,297,111,285,131,278,151,277,171,284,191,308,215,338,232,336,237,304,220,280,193,272,172,272,150,280,128,293,108,328,71,365,43"/>
+<area shape="rect" id="Node000011" href="$InputEvents_8h.html" title="Struct used by InputManager and StateManager for passing user inputs." alt="" coords="295,167,405,192"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="393,47,378,94,360,154,355,153,373,93,388,45"/>
+<area shape="rect" id="Node000012" href="$AssetManager_8h.html" title="Singleton manager class for loading and caching game textures." alt="" coords="481,167,675,192"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="439,43,476,64,513,91,543,122,566,154,561,157,539,126,510,95,473,69,436,48"/>
+<area shape="rect" id="Node000013" href="$State_8h.html" title="Abstract base class for all game states in the state machine." alt="" coords="387,93,499,119"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="410,44,432,80,427,83,406,47"/>
+<area shape="rect" id="Node000003" href="$Excepetions_8h_source.html" title=" " alt="" coords="5,313,119,339"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="350,267,130,313,129,308,349,261"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="127,387,186,412"/>
+<area shape="poly" id="edge9_Node000002_Node000005" title=" " alt="" coords="350,257,310,261,265,271,222,288,184,315,174,328,167,343,160,373,155,372,162,341,170,325,180,311,219,284,264,266,309,256,349,252"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="194,313,341,339"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="377,268,302,309,300,304,375,263"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="365,313,428,339"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="399,266,399,300,394,300,394,266"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="453,313,533,339"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="414,263,467,303,464,307,411,268"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="557,313,615,339"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="428,263,545,307,543,312,426,268"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="639,313,701,339"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="442,263,626,310,624,315,441,268"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="16,387,103,412"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="64,339,63,373,58,373,59,339"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="79,337,132,376,129,380,76,341"/>
+<area shape="poly" id="edge12_Node000011_Node000002" title=" " alt="" coords="360,191,384,227,379,230,355,194"/>
+<area shape="poly" id="edge14_Node000012_Node000002" title=" " alt="" coords="550,195,440,237,438,232,548,190"/>
+<area shape="poly" id="edge16_Node000013_Node000002" title=" " alt="" coords="443,120,421,193,408,228,403,226,415,191,438,118"/>
+<area shape="poly" id="edge17_Node000013_Node000011" title=" " alt="" coords="430,121,378,160,374,156,427,117"/>
+</map>

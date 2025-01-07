@@ -1,0 +1,39 @@
+<map id="game/src/include/ui/Menu.h" name="game/src/include/ui/Menu.h">
+<area shape="rect" id="Node000001" title="Generic menu class." alt="" coords="553,5,703,45"/>
+<area shape="rect" id="Node000002" href="$GameOverState_8h.html" title="State shown when player dies, allowing restart or exit." alt="" coords="842,93,1019,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="709,47,865,91,864,96,707,52"/>
+<area shape="rect" id="Node000009" href="$LevelState_8h.html" title="State for level selection menu." alt="" coords="37,93,214,133"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="540,43,226,96,215,98,214,93,225,91,539,38"/>
+<area shape="rect" id="Node000011" href="$MainMenuState_8h.html" title="Initial game state showing main menu with play and exit options." alt="" coords="238,93,415,133"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="549,52,393,96,392,91,548,47"/>
+<area shape="rect" id="Node000013" href="$PauseState_8h.html" title="State shown when game is paused, providing menu options to resume or exit." alt="" coords="439,93,617,133"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="597,56,552,95,548,91,594,52"/>
+<area shape="rect" id="Node000015" href="$UpgradeState_8h.html" title="State for handling player upgrades and ability improvements." alt="" coords="641,93,818,133"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="663,52,709,91,705,95,659,56"/>
+<area shape="rect" id="Node000017" href="$Menu_8cc_source.html" title=" " alt="" coords="1044,101,1223,126"/>
+<area shape="poly" id="edge20_Node000001_Node000017" title=" " alt="" coords="717,38,1032,91,1073,98,1072,103,1032,96,716,43"/>
+<area shape="rect" id="Node000003" href="$StateManager_8h.html" title="State machine for the application and runs the main game loop." alt="" coords="353,181,530,221"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="829,136,543,184,531,186,530,181,542,179,828,131"/>
+<area shape="rect" id="Node000008" href="$GameOverState_8cc_source.html" title=" " alt="" coords="901,181,1051,221"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="949,144,968,180,964,182,945,147"/>
+<area shape="rect" id="Node000004" href="$Game_8h.html" title="Creates a new SFML window and launches the StateManager." alt="" coords="250,277,438,302"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="411,233,359,278,356,274,408,229"/>
+<area shape="rect" id="Node000007" href="$StateManager_8cc_source.html" title=" " alt="" coords="463,269,612,309"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="475,229,518,267,514,271,471,233"/>
+<area shape="rect" id="Node000005" href="$main_8cc.html" title="Main entry point for the game. Creates a new Game object." alt="" coords="204,357,319,383"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="324,313,275,359,272,355,320,310"/>
+<area shape="rect" id="Node000006" href="$Game_8cc_source.html" title=" " alt="" coords="343,357,510,383"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="368,310,416,355,413,359,364,313"/>
+<area shape="poly" id="edge9_Node000009_Node000003" title=" " alt="" coords="209,134,373,179,371,184,207,140"/>
+<area shape="rect" id="Node000010" href="$LevelState_8cc_source.html" title=" " alt="" coords="5,181,155,221"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="111,147,92,182,88,180,107,144"/>
+<area shape="poly" id="edge12_Node000011_Node000003" title=" " alt="" coords="365,140,418,179,414,183,361,144"/>
+<area shape="rect" id="Node000012" href="$MainMenuState_8cc_source.html" title=" " alt="" coords="179,181,328,221"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="304,146,272,183,268,179,300,142"/>
+<area shape="poly" id="edge15_Node000013_Node000003" title=" " alt="" coords="501,145,462,183,459,179,497,141"/>
+<area shape="rect" id="Node000014" href="$PauseState_8cc_source.html" title=" " alt="" coords="555,181,704,221"/>
+<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="563,140,609,179,605,183,559,144"/>
+<area shape="poly" id="edge18_Node000015_Node000003" title=" " alt="" coords="654,140,505,184,504,179,652,135"/>
+<area shape="rect" id="Node000016" href="$UpgradeState_8cc_source.html" title=" " alt="" coords="728,181,877,221"/>
+<area shape="poly" id="edge19_Node000015_Node000016" title=" " alt="" coords="756,142,788,179,784,183,752,146"/>
+</map>

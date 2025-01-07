@@ -1,0 +1,35 @@
+<map id="game/src/include/weapons/Attack.h" name="game/src/include/weapons/Attack.h">
+<area shape="rect" id="Node000001" title="Base class for all weapon attack types." alt="" coords="334,5,529,45"/>
+<area shape="rect" id="Node000002" href="$Collider_8h.html" title="Base class for all game entities with a collider." alt="" coords="238,167,374,192"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="374,48,340,67,314,95,304,124,304,153,299,153,299,123,309,92,337,63,371,43"/>
+<area shape="rect" id="Node000014" href="$CollisionManager_8h.html" title="Singleton manager class for handling collisions between game entities." alt="" coords="324,93,539,119"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="426,46,426,79,420,79,421,45"/>
+<area shape="rect" id="Node000003" href="$Entity_8h.html" title="Base class for all game entities with position and health attributes." alt="" coords="335,240,458,265"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="322,190,373,229,369,233,319,194"/>
+<area shape="rect" id="Node000013" href="$AssetManager_8h.html" title="Singleton manager class for loading and caching game textures." alt="" coords="117,240,311,265"/>
+<area shape="poly" id="edge13_Node000002_Node000013" title=" " alt="" coords="293,194,241,234,238,229,290,190"/>
+<area shape="rect" id="Node000004" href="$Common_8h.html" title="Common includes, using declarations, and global constants used throughout the game." alt="" coords="350,313,443,339"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="399,266,399,300,394,300,394,266"/>
+<area shape="rect" id="Node000005" href="$Excepetions_8h_source.html" title=" " alt="" coords="5,387,119,412"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="350,340,130,386,129,381,349,335"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="127,460,186,485"/>
+<area shape="poly" id="edge11_Node000004_Node000007" title=" " alt="" coords="350,330,310,335,265,344,222,362,184,389,174,401,167,416,160,447,155,446,162,414,170,399,180,385,219,357,264,339,309,329,349,325"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="194,387,341,412"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="377,341,302,382,300,377,375,336"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="365,387,428,412"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="399,339,399,373,394,373,394,339"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="453,387,533,412"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="414,337,467,376,464,380,411,341"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="557,387,615,412"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="428,336,545,380,543,385,426,341"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="639,387,701,412"/>
+<area shape="poly" id="edge12_Node000004_Node000012" title=" " alt="" coords="442,336,626,384,624,389,441,341"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="16,460,103,485"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="64,412,63,447,58,446,59,412"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="79,410,132,449,129,454,76,414"/>
+<area shape="poly" id="edge14_Node000013_Node000004" title=" " alt="" coords="244,263,355,306,353,311,242,268"/>
+<area shape="poly" id="edge19_Node000014_Node000001" title=" " alt="" coords="435,93,438,59,443,59,441,93"/>
+<area shape="poly" id="edge17_Node000014_Node000002" title=" " alt="" coords="413,121,340,162,337,157,410,116"/>
+<area shape="poly" id="edge18_Node000014_Node000003" title=" " alt="" coords="431,120,405,227,400,226,426,118"/>
+<area shape="poly" id="edge16_Node000014_Node000004" title=" " alt="" coords="442,118,457,145,473,182,481,224,479,246,472,267,455,290,433,308,430,304,451,286,468,264,474,245,475,225,468,184,452,147,437,120"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="game/src/include/states/PauseState.h" name="game/src/include/states/PauseState.h">
+<area shape="rect" id="Node000001" title="State shown when game is paused, providing menu options to resume or exit." alt="" coords="246,5,423,45"/>
+<area shape="rect" id="Node000002" href="$StateManager_8h.html" title="State machine for the application and runs the main game loop." alt="" coords="153,93,330,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="306,57,264,95,260,91,302,53"/>
+<area shape="rect" id="Node000007" href="$PauseState_8cc_source.html" title=" " alt="" coords="355,93,504,133"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="368,53,410,91,407,95,364,57"/>
+<area shape="rect" id="Node000003" href="$Game_8h.html" title="Creates a new SFML window and launches the StateManager." alt="" coords="51,189,239,214"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,145,160,190,157,186,208,141"/>
+<area shape="rect" id="Node000006" href="$StateManager_8cc_source.html" title=" " alt="" coords="264,181,413,221"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="275,140,319,179,315,183,271,144"/>
+<area shape="rect" id="Node000004" href="$main_8cc.html" title="Main entry point for the game. Creates a new Game object." alt="" coords="5,269,120,295"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="125,225,77,271,73,267,121,222"/>
+<area shape="rect" id="Node000005" href="$Game_8cc_source.html" title=" " alt="" coords="145,269,311,295"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="169,222,218,267,214,271,166,225"/>
+</map>

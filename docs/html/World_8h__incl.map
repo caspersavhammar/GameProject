@@ -1,0 +1,60 @@
+<map id="game/src/include/world/World.h" name="game/src/include/world/World.h">
+<area shape="rect" id="Node000001" title="Handles loading and parsing of level files into game worlds." alt="" coords="519,5,692,45"/>
+<area shape="rect" id="Node000002" href="$Grass_8h.html" title="Represents grass tile sprites in the game world." alt="" coords="611,387,682,412"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="616,45,635,103,642,140,645,178,645,254,648,373,643,373,640,254,640,178,637,141,629,105,611,46"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="680,607,760,632"/>
+<area shape="poly" id="edge37_Node000001_Node000009" title=" " alt="" coords="635,44,663,67,691,98,714,136,720,156,723,178,723,474,723,593,717,593,717,474,717,178,715,157,709,138,687,102,659,71,631,48"/>
+<area shape="rect" id="Node000013" href="$Hedge_8h.html" title="Obstacle tile representing hedges in the game world." alt="" coords="434,93,510,119"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="575,48,505,89,502,84,572,43"/>
+<area shape="rect" id="Node000019" href="$Tree_8h.html" title="Tree obstacle classes for world decoration and barriers." alt="" coords="183,93,244,119"/>
+<area shape="poly" id="edge28_Node000001_Node000019" title=" " alt="" coords="519,47,258,98,257,93,518,41"/>
+<area shape="rect" id="Node000020" href="$Wall_8h.html" title="Represents wall tile sprites in the game world." alt="" coords="538,93,601,119"/>
+<area shape="poly" id="edge32_Node000001_Node000020" title=" " alt="" coords="599,47,583,82,578,79,594,44"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="758,93,831,119"/>
+<area shape="poly" id="edge36_Node000001_Node000021" title=" " alt="" coords="652,43,755,85,753,90,650,48"/>
+<area shape="rect" id="Node000003" href="$Common_8h.html" title="Common includes, using declarations, and global constants used throughout the game." alt="" coords="331,533,424,559"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="645,414,626,450,612,470,594,487,556,509,516,525,439,542,437,537,515,520,554,505,590,483,608,467,622,447,640,411"/>
+<area shape="rect" id="Node000012" href="$AssetManager_8h.html" title="Singleton manager class for loading and caching game textures." alt="" coords="316,460,511,485"/>
+<area shape="poly" id="edge12_Node000002_Node000012" title=" " alt="" coords="612,414,465,458,463,453,610,409"/>
+<area shape="rect" id="Node000004" href="$Excepetions_8h_source.html" title=" " alt="" coords="321,607,434,632"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="380,559,380,593,375,593,375,559"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="443,680,501,705"/>
+<area shape="poly" id="edge10_Node000003_Node000006" title=" " alt="" coords="397,557,424,577,449,605,463,636,471,666,466,667,458,637,444,608,420,581,394,561"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="509,607,656,632"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="411,556,537,600,536,605,409,561"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="66,607,129,632"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="332,561,143,609,141,604,330,556"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="425,554,667,604,666,609,424,559"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="153,607,210,632"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="347,561,224,606,222,600,345,556"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="234,607,297,632"/>
+<area shape="poly" id="edge11_Node000003_Node000011" title=" " alt="" coords="361,561,297,601,294,597,358,556"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="331,680,418,705"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="380,632,378,667,373,666,374,632"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="394,630,447,669,444,674,391,634"/>
+<area shape="poly" id="edge13_Node000012_Node000003" title=" " alt="" coords="410,487,392,522,387,520,405,484"/>
+<area shape="rect" id="Node000014" href="$Collider_8h.html" title="Base class for all game entities with a collider." alt="" coords="296,387,432,412"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="474,119,461,214,445,278,420,340,406,361,390,379,386,375,402,357,415,337,440,276,456,213,469,119"/>
+<area shape="rect" id="Node000016" href="$Obstacle_8h.html" title="Base class for static world obstacles." alt="" coords="304,167,435,192"/>
+<area shape="poly" id="edge19_Node000013_Node000016" title=" " alt="" coords="457,121,399,161,396,156,454,116"/>
+<area shape="poly" id="edge18_Node000014_Node000012" title=" " alt="" coords="374,411,400,447,395,450,370,414"/>
+<area shape="rect" id="Node000015" href="$Entity_8h.html" title="Base class for all game entities with position and health attributes." alt="" coords="169,460,292,485"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="344,414,266,456,263,451,341,410"/>
+<area shape="poly" id="edge17_Node000015_Node000003" title=" " alt="" coords="255,483,342,525,340,530,253,488"/>
+<area shape="poly" id="edge20_Node000016_Node000014" title=" " alt="" coords="377,191,397,255,403,297,399,339,382,376,377,374,393,338,397,297,392,256,372,193"/>
+<area shape="rect" id="Node000017" href="$CollisionManager_8h.html" title="Singleton manager class for handling collisions between game entities." alt="" coords="135,240,350,265"/>
+<area shape="poly" id="edge21_Node000016_Node000017" title=" " alt="" coords="350,194,277,235,274,231,348,190"/>
+<area shape="poly" id="edge22_Node000017_Node000003" title=" " alt="" coords="233,268,200,307,163,363,150,395,143,426,146,456,159,484,183,500,223,515,318,534,316,539,222,520,181,505,155,487,141,457,138,426,145,393,158,361,195,304,229,264"/>
+<area shape="poly" id="edge23_Node000017_Node000014" title=" " alt="" coords="240,266,230,300,229,320,236,337,261,363,294,380,292,385,258,367,231,340,224,321,224,300,235,265"/>
+<area shape="poly" id="edge24_Node000017_Node000015" title=" " alt="" coords="240,266,224,314,220,349,221,385,228,446,223,447,216,386,215,349,219,313,235,265"/>
+<area shape="rect" id="Node000018" href="$Attack_8h.html" title="Base class for all weapon attack types." alt="" coords="245,313,384,339"/>
+<area shape="poly" id="edge25_Node000017_Node000018" title=" " alt="" coords="250,264,288,302,284,306,246,268"/>
+<area shape="poly" id="edge26_Node000018_Node000014" title=" " alt="" coords="325,337,350,374,346,377,321,341"/>
+<area shape="poly" id="edge27_Node000018_Node000017" title=" " alt="" coords="308,315,270,276,273,272,312,311"/>
+<area shape="poly" id="edge29_Node000019_Node000003" title=" " alt="" coords="185,121,146,140,104,169,86,186,72,206,62,228,59,252,59,401,61,420,66,438,86,468,115,492,153,510,194,523,237,532,317,541,317,546,236,538,193,529,151,515,113,497,82,472,61,440,55,421,53,401,53,251,57,226,67,203,82,183,101,165,143,136,182,116"/>
+<area shape="poly" id="edge30_Node000019_Node000012" title=" " alt="" coords="183,112,150,118,111,128,73,144,39,169,22,188,13,205,9,225,8,251,8,327,10,339,16,350,39,371,75,390,119,407,222,436,322,455,321,460,221,441,117,412,73,395,36,375,12,353,5,340,3,328,3,251,4,225,8,203,18,185,36,165,70,140,110,123,149,113,182,107"/>
+<area shape="poly" id="edge31_Node000019_Node000016" title=" " alt="" coords="239,116,332,158,330,163,237,121"/>
+<area shape="poly" id="edge33_Node000020_Node000003" title=" " alt="" coords="573,119,576,251,576,401,572,426,562,449,547,468,528,486,482,513,436,531,434,527,480,508,524,481,543,465,558,446,567,424,571,400,571,251,567,119"/>
+<area shape="poly" id="edge34_Node000020_Node000012" title=" " alt="" coords="565,120,540,176,530,213,525,251,525,327,523,348,517,367,497,402,470,431,444,454,440,450,466,427,492,399,512,365,518,346,520,327,520,251,525,212,535,174,560,118"/>
+<area shape="poly" id="edge35_Node000020_Node000016" title=" " alt="" coords="539,121,415,165,413,160,537,116"/>
+</map>

@@ -1,0 +1,19 @@
+<map id="game/src/include/managers/EnemyManager.h" name="game/src/include/managers/EnemyManager.h">
+<area shape="rect" id="Node000001" title="Manages and processes all Enemies." alt="" coords="333,5,536,45"/>
+<area shape="rect" id="Node000002" href="$GameState_8h.html" title="Main gameplay state handling player, enemies, world and GUI elements." alt="" coords="246,93,423,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="404,56,359,95,355,91,400,52"/>
+<area shape="rect" id="Node000009" href="$EnemyManager_8cc_source.html" title=" " alt="" coords="447,93,622,133"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="469,52,514,91,511,95,465,56"/>
+<area shape="rect" id="Node000003" href="$StateManager_8h.html" title="State machine for the application and runs the main game loop." alt="" coords="153,181,330,221"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="306,145,264,183,260,179,302,141"/>
+<area shape="rect" id="Node000008" href="$GameState_8cc_source.html" title=" " alt="" coords="355,181,504,221"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="368,141,410,179,407,183,364,145"/>
+<area shape="rect" id="Node000004" href="$Game_8h.html" title="Creates a new SFML window and launches the StateManager." alt="" coords="51,277,239,302"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="212,233,160,278,157,274,208,229"/>
+<area shape="rect" id="Node000007" href="$StateManager_8cc_source.html" title=" " alt="" coords="264,269,413,309"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="275,228,319,267,315,271,271,232"/>
+<area shape="rect" id="Node000005" href="$main_8cc.html" title="Main entry point for the game. Creates a new Game object." alt="" coords="5,357,120,383"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="125,313,77,359,73,355,121,310"/>
+<area shape="rect" id="Node000006" href="$Game_8cc_source.html" title=" " alt="" coords="145,357,311,383"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="169,310,218,355,214,359,166,313"/>
+</map>

@@ -1,0 +1,35 @@
+<map id="Entity" name="Entity">
+<area shape="rect" id="Node000001" title="Base class for all game entities." alt="" coords="419,79,479,104"/>
+<area shape="rect" id="Node000003" href="$classCollider.html" title="Base class for all game entities with colliders." alt="" coords="413,152,485,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="452,118,452,152,447,152,447,118"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="419,5,479,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="452,44,452,79,447,79,447,44"/>
+<area shape="rect" id="Node000004" href="$classAttack.html" title="Abstract base class defining common attack behavior." alt="" coords="109,225,173,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="400,180,174,232,173,227,399,175"/>
+<area shape="rect" id="Node000008" href="$classEnemy.html" title="Enemy class." alt="" coords="356,225,423,251"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="433,190,401,227,397,223,429,186"/>
+<area shape="rect" id="Node000011" href="$classObstacle.html" title="Abstract base class for collidable world objects." alt="" coords="470,225,549,251"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="470,186,502,223,498,227,466,190"/>
+<area shape="rect" id="Node000017" href="$classPlayer.html" title="Main player character class." alt="" coords="573,225,635,251"/>
+<area shape="poly" id="edge16_Node000003_Node000017" title=" " alt="" coords="488,181,580,223,578,228,485,185"/>
+<area shape="rect" id="Node000005" href="$classProjectile.html" title="Abstract base class for moving projectile attacks." alt="" coords="5,299,88,324"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="117,261,64,301,61,296,114,257"/>
+<area shape="rect" id="Node000007" href="$classSlash.html" title="Slash attack class for melee combat." alt="" coords="113,299,170,324"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="144,264,144,299,139,299,139,264"/>
+<area shape="rect" id="Node000006" href="$classArrow.html" title="Arrow projectile class for ranged combat." alt="" coords="17,372,77,397"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="49,338,49,372,44,372,44,338"/>
+<area shape="rect" id="Node000009" href="$classMeleeEnemy.html" title="Melee Enemy class." alt="" coords="195,299,301,324"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="356,259,272,301,270,296,353,254"/>
+<area shape="rect" id="Node000010" href="$classProjectileEnemy.html" title="Projectile Enemy class." alt="" coords="325,299,453,324"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="392,264,392,299,387,299,387,264"/>
+<area shape="rect" id="Node000012" href="$classHedge.html" title="Hedge obstacle class for world boundaries and barriers." alt="" coords="477,299,541,324"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="512,264,512,299,507,299,507,264"/>
+<area shape="rect" id="Node000013" href="$classTree.html" title="Base tree obstacle class." alt="" coords="566,299,615,324"/>
+<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="534,258,579,296,576,300,531,262"/>
+<area shape="rect" id="Node000016" href="$classWall.html" title="Game tile." alt="" coords="640,299,691,324"/>
+<area shape="poly" id="edge15_Node000011_Node000016" title=" " alt="" coords="548,254,641,296,639,301,546,259"/>
+<area shape="rect" id="Node000014" href="$classOak.html" title="Oak tree variant." alt="" coords="525,372,573,397"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="579,337,558,373,554,371,575,335"/>
+<area shape="rect" id="Node000015" href="$classSpruce.html" title="Spruce tree variant." alt="" coords="597,372,664,397"/>
+<area shape="poly" id="edge14_Node000013_Node000015" title=" " alt="" coords="606,335,627,371,622,373,602,338"/>
+</map>

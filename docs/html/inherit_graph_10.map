@@ -1,0 +1,37 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,204,65,229"/>
+<area shape="rect" id="Node000001" href="$classEntity.html" title="Base class for all game entities." alt="" coords="113,179,173,204"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="78,204,113,196,114,201,79,209"/>
+<area shape="rect" id="Node000017" href="$classGrass.html" title="Game tile." alt="" coords="114,228,173,253"/>
+<area shape="poly" id="edge17_Node000000_Node000017" title=" " alt="" coords="79,224,115,232,113,237,78,229"/>
+<area shape="rect" id="Node000002" href="$classCollider.html" title="Base class for all game entities with colliders." alt="" coords="221,179,293,204"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="187,189,221,189,221,194,187,194"/>
+<area shape="rect" id="Node000003" href="$classAttack.html" title="Abstract base class defining common attack behavior." alt="" coords="349,55,413,80"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="279,167,365,78,369,82,282,171"/>
+<area shape="rect" id="Node000007" href="$classEnemy.html" title="Enemy class." alt="" coords="347,153,414,179"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="306,179,346,170,348,175,307,184"/>
+<area shape="rect" id="Node000010" href="$classObstacle.html" title="Abstract base class for collidable world objects." alt="" coords="341,203,420,228"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="308,198,342,205,341,210,306,204"/>
+<area shape="rect" id="Node000016" href="$classPlayer.html" title="Main player character class." alt="" coords="349,252,412,277"/>
+<area shape="poly" id="edge16_Node000002_Node000016" title=" " alt="" coords="293,209,360,250,357,254,290,214"/>
+<area shape="rect" id="Node000004" href="$classProjectile.html" title="Abstract base class for moving projectile attacks." alt="" coords="491,5,573,31"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="425,50,491,28,493,33,427,55"/>
+<area shape="rect" id="Node000006" href="$classSlash.html" title="Slash attack class for melee combat." alt="" coords="503,55,561,80"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="426,65,503,65,503,70,426,70"/>
+<area shape="rect" id="Node000005" href="$classArrow.html" title="Arrow projectile class for ranged combat." alt="" coords="647,5,707,31"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="587,15,647,15,647,21,587,21"/>
+<area shape="rect" id="Node000008" href="$classMeleeEnemy.html" title="Melee Enemy class." alt="" coords="479,104,585,129"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="426,148,491,127,493,132,428,154"/>
+<area shape="rect" id="Node000009" href="$classProjectileEnemy.html" title="Projectile Enemy class." alt="" coords="468,153,596,179"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="428,163,468,163,468,169,428,169"/>
+<area shape="rect" id="Node000011" href="$classHedge.html" title="Hedge obstacle class for world boundaries and barriers." alt="" coords="500,203,564,228"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="434,213,500,213,500,218,434,218"/>
+<area shape="rect" id="Node000012" href="$classTree.html" title="Base tree obstacle class." alt="" coords="507,252,557,277"/>
+<area shape="poly" id="edge12_Node000010_Node000012" title=" " alt="" coords="434,230,508,254,506,259,432,235"/>
+<area shape="rect" id="Node000015" href="$classWall.html" title="Game tile." alt="" coords="507,301,557,327"/>
+<area shape="poly" id="edge15_Node000010_Node000015" title=" " alt="" coords="417,234,422,237,445,263,455,275,469,286,507,304,505,309,467,291,451,278,441,267,418,241,414,238"/>
+<area shape="rect" id="Node000013" href="$classOak.html" title="Oak tree variant." alt="" coords="653,227,701,252"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="570,256,652,241,653,246,571,261"/>
+<area shape="rect" id="Node000014" href="$classSpruce.html" title="Spruce tree variant." alt="" coords="644,276,711,301"/>
+<area shape="poly" id="edge14_Node000012_Node000014" title=" " alt="" coords="571,268,644,281,643,286,570,273"/>
+</map>

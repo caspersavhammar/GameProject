@@ -1,0 +1,24 @@
+<map id="game/src/include/entities/Projectile.h" name="game/src/include/entities/Projectile.h">
+<area shape="rect" id="Node000001" title="Entity class representing projectiles fired by players and enemies." alt="" coords="303,5,490,45"/>
+<area shape="rect" id="Node000002" href="$Entity_8h.html" title="Base class for all game entities with position and health attributes." alt="" coords="361,93,432,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="399,46,399,79,394,79,394,46"/>
+<area shape="rect" id="Node000003" href="$Common_8h.html" title="Common includes, using declarations, and global constants used throughout the game." alt="" coords="350,167,443,192"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="399,119,399,153,394,153,394,119"/>
+<area shape="rect" id="Node000004" href="$Excepetions_8h_source.html" title=" " alt="" coords="5,240,119,265"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="350,193,130,240,129,235,349,188"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="127,313,186,339"/>
+<area shape="poly" id="edge10_Node000003_Node000006" title=" " alt="" coords="350,184,310,188,265,198,222,215,184,242,174,255,167,269,160,300,155,299,162,268,170,252,180,238,219,210,264,193,309,183,349,178"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="194,240,341,265"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="377,194,302,235,300,231,375,190"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="365,240,428,265"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="399,192,399,226,394,226,394,192"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="453,240,533,265"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="414,190,467,229,464,234,411,194"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="557,240,615,265"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="428,190,545,233,543,238,426,195"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="639,240,701,265"/>
+<area shape="poly" id="edge11_Node000003_Node000011" title=" " alt="" coords="442,189,626,237,624,242,441,195"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="16,313,103,339"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="64,266,63,300,58,300,59,266"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="79,263,132,303,129,307,76,267"/>
+</map>

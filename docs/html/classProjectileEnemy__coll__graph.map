@@ -1,0 +1,19 @@
+<map id="ProjectileEnemy" name="ProjectileEnemy">
+<area shape="rect" id="Node000001" title="Projectile Enemy class." alt="" coords="144,360,272,385"/>
+<area shape="rect" id="Node000002" href="$classEnemy.html" title="Enemy class." alt="" coords="175,285,241,311"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,325,211,360,205,360,205,325"/>
+<area shape="rect" id="Node000003" href="$classCollider.html" title="Base class for all game entities with colliders." alt="" coords="5,175,77,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="71,206,152,259,190,283,187,287,149,264,68,210"/>
+<area shape="rect" id="Node000004" href="$classEntity.html" title="Base class for all game entities." alt="" coords="11,80,71,105"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="44,119,44,175,39,175,39,119"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="11,5,71,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="44,45,44,80,39,80,39,45"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="102,175,178,201"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="150,213,160,236,173,260,195,283,191,287,169,263,155,239,145,215"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="203,168,355,208"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="271,222,250,263,226,287,222,283,246,260,266,220"/>
+<area shape="rect" id="Node000008" href="$classAnimation.html" title="Animation class." alt="" coords="381,175,470,201"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="421,215,408,241,388,263,362,275,323,284,242,296,241,291,322,279,360,270,385,259,404,238,416,213"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="391,80,459,105"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="428,119,428,175,423,175,423,119"/>
+</map>

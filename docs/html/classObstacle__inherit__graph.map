@@ -1,0 +1,19 @@
+<map id="Obstacle" name="Obstacle">
+<area shape="rect" id="Node000001" title="Abstract base class for collidable world objects." alt="" coords="79,225,158,251"/>
+<area shape="rect" id="Node000005" href="$classHedge.html" title="Hedge obstacle class for world boundaries and barriers." alt="" coords="5,299,69,324"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="97,262,52,300,49,296,94,258"/>
+<area shape="rect" id="Node000006" href="$classTree.html" title="Base tree obstacle class." alt="" coords="94,299,143,324"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="121,264,121,299,116,299,116,264"/>
+<area shape="rect" id="Node000009" href="$classWall.html" title="Game tile." alt="" coords="168,299,219,324"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="142,258,183,297,179,300,139,262"/>
+<area shape="rect" id="Node000002" href="$classCollider.html" title="Base class for all game entities with colliders." alt="" coords="83,152,155,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,191,121,225,116,225,116,191"/>
+<area shape="rect" id="Node000003" href="$classEntity.html" title="Base class for all game entities." alt="" coords="89,79,149,104"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="121,118,121,152,116,152,116,118"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="89,5,149,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="121,44,121,79,116,79,116,44"/>
+<area shape="rect" id="Node000007" href="$classOak.html" title="Oak tree variant." alt="" coords="55,372,103,397"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="108,338,87,373,83,371,103,335"/>
+<area shape="rect" id="Node000008" href="$classSpruce.html" title="Spruce tree variant." alt="" coords="127,372,193,397"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="135,335,156,371,151,373,130,337"/>
+</map>

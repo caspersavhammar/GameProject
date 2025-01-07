@@ -17,7 +17,7 @@ public:
     /** @brief Handle collision with other entities.
      *  @param other Entity collided with.
      */
-    void onCollision(const Collider& other) override { (void)other; };
+    void onCollision(Collider& other) override { (void)other; };
 
     /** @brief Update obstacle state.
      *  @param delta Time since last update.

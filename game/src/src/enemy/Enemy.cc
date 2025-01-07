@@ -18,7 +18,7 @@ void Enemy::draw(RenderWindow* window) const
     window->draw(*this);
 }
 
-void Enemy::onCollision(Collider const& other)
+void Enemy::onCollision(Collider& other)
 {
     const Attack* attack = dynamic_cast<const Attack*>(&other);
 

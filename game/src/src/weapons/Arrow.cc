@@ -1,4 +1,5 @@
 #include "weapons/Arrow.h"
+#include "player/Player.h"
 
 Arrow::Arrow(Vector2f const& startPos, Vector2f const& targetPos, const Entity* owner, float const speed) :
     Projectile(startPos, // startPos
@@ -25,8 +26,11 @@ Arrow::Arrow(Vector2f const& startPos, Vector2f const& targetPos, const Entity* 
     setScale(scaleX, scaleY);
 }
 
-void Arrow::onCollision(Collider const& other)
+void Arrow::onCollision(Collider& other)
 {
+    if (Player* player = dynamic_cast<Player*>(&other))
+    {
+    }
     (void)other;
     return;
 }

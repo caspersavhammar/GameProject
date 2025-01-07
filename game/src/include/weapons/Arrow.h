@@ -22,5 +22,5 @@ public:
     /** @brief Handle collision with other entities.
      *  @param other Entity collided with.
      */
-    void onCollision(Collider const& other) override;
+    void onCollision(Collider& other) override;
 };

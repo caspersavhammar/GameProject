@@ -23,7 +23,7 @@ Slash::Slash(Vector2f const& startPos, Vector2f const& targetPos, float const _r
     setScale(scaleX, scaleY);
 }
 
-void Slash::onCollision(Collider const& other)
+void Slash::onCollision(Collider& other)
 {
     (void)other;
     return;

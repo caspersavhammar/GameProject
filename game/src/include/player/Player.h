@@ -92,6 +92,11 @@ public:
     /** @brief sets player XP to 0.*/
     static void resetXP();
 
+    /** @brief lowers current HP by amount.
+     *  @param amount (int) of HP to remove.
+     */
+    void takeDamage(int amount);
+
 private:
     /** @brief Check if player can move to new position.
      *  @param newPos Position to check.
@@ -113,11 +118,6 @@ private:
      *  @returns True if player can take damage.
      */
     bool canTakeDamage();
-
-    /** @brief lowers current HP by amount.
-     *  @param amount (int) of HP to remove.
-     */
-    void takeDamage(int amount);
 
     bool isDead{};
     Clock damageClock;

@@ -20,20 +20,14 @@ void Enemy::draw(RenderWindow* window) const
 
 void Enemy::onCollision(Collider& other)
 {
-    const Attack* attack = dynamic_cast<const Attack*>(&other);
-
-    if (attack)
-    {
-        if (dynamic_cast<const Player*>(attack->owner) != nullptr && !immortal)
-        {
-            onAttacked(attack->damage);
-            // TODO: Destroy projectile
-        }
-    }
+    (void)other;
 }
 
 void Enemy::onAttacked(int const damage)
 {
+    if (immortal)
+        return;
+
     currentHP -= damage;
     addDamageNumber(currentHP);
 

@@ -30,7 +30,14 @@ void Arrow::onCollision(Collider& other)
 {
     if (Player* player = dynamic_cast<Player*>(&other))
     {
+        if (!dynamic_cast<const Player*>(owner))
+            player->takeDamage(damage);
+        return;
     }
-    (void)other;
-    return;
+
+    if (Enemy* enemy = dynamic_cast<Enemy*>(&other))
+    {
+        if (dynamic_cast<const Player*>(owner))
+            enemy->onAttacked(damage);
+    }
 }

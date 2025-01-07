@@ -52,6 +52,11 @@ public:
     /** @brief After taking damage, the enemy is immortal for a short while. */
     bool immortal{};
 
+    /** @brief Triggered when the enemy collides with an Attack
+     * @param damage int damage to take from Attack
+     */
+    void onAttacked(int const damage);
+
 protected:
     /** @brief Check whether the enemy can move to the intended destination
      *  @param dest Vector2f destination from player.
@@ -69,11 +74,6 @@ protected:
      *  @param newPos Vector2f desired position to move to.
      */
     void updateDestination(Vector2f const& newPos);
-
-    /** @brief Triggered when the enemy collides with an Attack
-     * @param damage int damage to take from Attack
-     */
-    void onAttacked(int const damage);
 
     /** @brief Add a "floating" number above the enemy representing damage.
      *  @param damage The damage to show.

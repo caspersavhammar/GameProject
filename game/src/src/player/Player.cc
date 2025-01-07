@@ -228,13 +228,6 @@ void Player::onCollision(Collider& other)
         takeDamage(10);
         return;
     }
-
-    if (const Arrow* collidingProjectile = dynamic_cast<const Arrow*>(&other);
-        collidingProjectile && collidingProjectile->owner != this && canTakeDamage())
-    {
-        takeDamage(collidingProjectile->damage);
-        return;
-    }
 }
 
 bool Player::canTakeDamage()

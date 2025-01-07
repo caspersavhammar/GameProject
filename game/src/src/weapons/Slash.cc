@@ -1,4 +1,5 @@
 #include "weapons/Slash.h"
+#include "player/Player.h"
 
 Slash::Slash(Vector2f const& startPos, Vector2f const& targetPos, float const _rotation, const Entity* owner) :
     Attack(startPos, // startPos
@@ -25,6 +26,16 @@ Slash::Slash(Vector2f const& startPos, Vector2f const& targetPos, float const _r
 
 void Slash::onCollision(Collider& other)
 {
-    (void)other;
-    return;
+    if (Player* player = dynamic_cast<Player*>(&other))
+    {
+        if (!dynamic_cast<const Player*>(owner))
+            player->takeDamage(damage);
+        return;
+    }
+
+    if (Enemy* enemy = dynamic_cast<Enemy*>(&other))
+    {
+        if (dynamic_cast<const Player*>(owner))
+            enemy->onAttacked(damage);
+    }
 }

@@ -27,4 +27,5 @@ void Attack::destroy()
 {
     CollisionManager cm{CollisionManager::getInstance()};
     cm.removeCollider(this);
+    delete this;
 }

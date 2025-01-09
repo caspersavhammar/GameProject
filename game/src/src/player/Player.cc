@@ -222,8 +222,17 @@ void Player::animate(float delta)
 
 void Player::onCollision(Collider& other)
 {
-    if (const Enemy* enemy = dynamic_cast<const Enemy*>(&other);
-        enemy != nullptr && canTakeDamage() && !enemy->immortal)
+    if (dynamic_cast<const Obstacle*>(&other) != nullptr)
+    {
+        Vector2f deltapos{getPosition() - other.getPosition()};
+
+        blockedDirection.x = getDirection().x;
+        blockedDirection.y = getDirection().y;
+
+        setPosition(getPosition() - (getDirection() * 6.f));
+    }
+
+    if (const Enemy* enemy = dynamic_cast<const Enemy*>(&other); enemy != nullptr && !enemy->immortal)
     {
         takeDamage(10);
         return;
@@ -242,6 +251,9 @@ bool Player::canTakeDamage()
 
 void Player::takeDamage(int amount)
 {
+    if (!canTakeDamage())
+        return;
+
     if (NO_DAMAGE)
     {
         return;

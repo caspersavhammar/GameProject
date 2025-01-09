@@ -1,4 +1,5 @@
 #include "managers/CollisionManager.h"
+#include <algorithm>
 
 CollisionManager* CollisionManager::instance;
 
@@ -43,38 +44,31 @@ void CollisionManager::update(float delta)
 
 void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider*>& second)
 {
-    if (first == second)
-    {
-        vector<Collider*> tmp{second};
-
-        for (Collider* collider : first)
-        {
-            tmp.erase(tmp.begin());
-
-            for (Collider* collidas : second)
-            {
-                if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
-                {
-                    collider->onCollision(*collidas);
-
-                    collidas->onCollision(*collider);
-                }
-            }
-        }
-    }
     for (Collider* collider : first)
     {
         for (Collider* collidas : second)
         {
+            // Check if any of the objects is in the graveyard in which case it is deleted after every collision.
+            if (std::find(graveyard.begin(), graveyard.end(), collidas) != graveyard.end())
+                continue;
+
+            if (std::find(graveyard.begin(), graveyard.end(), collider) != graveyard.end())
+                break;
+
             if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
             {
                 collider->onCollision(*collidas);
+
+                if (std::find(graveyard.begin(), graveyard.end(), collidas) != graveyard.end())
+                    continue;
+
+                if (std::find(graveyard.begin(), graveyard.end(), collider) != graveyard.end())
+                    break;
 
                 collidas->onCollision(*collider);
             }
         }
     }
-
     cleanColliders();
 }
 
@@ -84,10 +78,6 @@ void CollisionManager::cleanColliders()
     {
         instance->movableColliders.erase(
             std::remove(instance->movableColliders.begin(), instance->movableColliders.end(), e));
-
-        // only delete unnamed attacks
-        if (dynamic_cast<Attack*>(e) != nullptr)
-            delete e;
     }
 
     instance->graveyard.erase(instance->graveyard.begin(), instance->graveyard.end());

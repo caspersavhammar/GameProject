@@ -232,8 +232,7 @@ void Player::onCollision(Collider& other)
         setPosition(getPosition() - (getDirection() * 6.f));
     }
 
-    if (const Enemy* enemy = dynamic_cast<const Enemy*>(&other);
-        enemy != nullptr && canTakeDamage() && !enemy->immortal)
+    if (const Enemy* enemy = dynamic_cast<const Enemy*>(&other); enemy != nullptr && !enemy->immortal)
     {
         takeDamage(10);
         return;
@@ -252,6 +251,9 @@ bool Player::canTakeDamage()
 
 void Player::takeDamage(int amount)
 {
+    if (!canTakeDamage())
+        return;
+
     if (NO_DAMAGE)
     {
         return;

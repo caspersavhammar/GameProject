@@ -14,7 +14,7 @@ InputManager::InputManager()
     }
 }
 
-void InputManager::tick(RenderWindow* window)
+bool InputManager::tick(RenderWindow* window)
 {
     events.clear();
 
@@ -24,7 +24,7 @@ void InputManager::tick(RenderWindow* window)
     mousePos.y = 0;
 
     if (!window->hasFocus())
-        return;
+        return true;
 
     // Set just pressed to false.
     for (int i{InputEvent::Move}; i <= InputEvent::Escape; i++)
@@ -53,6 +53,7 @@ void InputManager::tick(RenderWindow* window)
         else
             events.push_back({type, {}, {}});
     }
+    return true;
 }
 
 void InputManager::handleKeyboardInput()

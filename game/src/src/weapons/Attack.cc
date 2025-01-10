@@ -14,18 +14,18 @@ Attack::Attack(Vector2f const& _startPos, Vector2f const& _targetPos, float cons
     }
 }
 
-void Attack::tick(float const delta)
+Attack::~Attack()
+{
+    CollisionManager cm{CollisionManager::getInstance()};
+    cm.removeCollider(this);
+}
+
+bool Attack::tick(float const delta)
 {
     ttl -= delta;
     if (ttl < 0)
     {
-        destroy();
+        return false;
     }
-}
-
-void Attack::destroy()
-{
-    CollisionManager cm{CollisionManager::getInstance()};
-    cm.removeCollider(this);
-    delete this;
+    return true;
 }

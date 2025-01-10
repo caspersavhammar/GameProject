@@ -19,7 +19,7 @@ public:
     /** @brief Process input events for current frame.
      *  @param window Pointer to main render window for mouse position.
      */
-    void tick(RenderWindow* window);
+    bool tick(RenderWindow* window);
 
     /** @brief Get vector of current frame's input events.
      *  @returns Const reference to events vector.

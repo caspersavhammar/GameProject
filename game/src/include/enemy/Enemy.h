@@ -25,13 +25,17 @@ public:
     /** @brief tick() inherited from Collider. CURRENTLY NOT IN USE, as Enemy requires a reference to the player.
      *  @param delta Time since last update in seconds.
      */
-    void tick(float delta) override { (void)delta; };
+    bool tick(float delta) override
+    {
+        (void)delta;
+        return true;
+    };
 
     /** @brief A custom tick that includes a reference to the player
      *  @param delta Time since last update in seconds.
      *  @param playerPos Vector2f player position.
      */
-    void tick(float const delta, Vector2f const& playerPos);
+    bool tick(float const delta, Vector2f const& playerPos);
 
     /** @brief Draw the enemy + enemy damage numbers.
      *  @param window The window to draw the enemy on.

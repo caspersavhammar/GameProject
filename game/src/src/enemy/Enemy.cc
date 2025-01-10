@@ -80,8 +80,10 @@ void Enemy::addDamageNumber(int const damage)
     damageNumbers.push_back(numb);
 }
 
-void Enemy::tick(float const delta, Vector2f const& playerPos)
+bool Enemy::tick(float const delta, Vector2f const& playerPos)
 {
+    if (currentHP <= 0)
+        return false;
     // Update the targetPos at predetermined intervals, rather than every frame
     countDown -= delta;
 
@@ -102,7 +104,7 @@ void Enemy::tick(float const delta, Vector2f const& playerPos)
     {
         immortalTime += delta;
         dashTick();
-        return;
+        return true;
     }
     else
     {
@@ -121,6 +123,7 @@ void Enemy::tick(float const delta, Vector2f const& playerPos)
     }
     animation.update(1, 0, delta);
     setTextureRect(animation.imgIndex);
+    return true;
 }
 
 bool Enemy::canMove(Vector2f const& dest)

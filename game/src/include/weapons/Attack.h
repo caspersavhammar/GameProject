@@ -23,15 +23,12 @@ public:
         const Entity* owner);
 
     /** @brief Viritual destructor. */
-    virtual ~Attack() = default;
+    virtual ~Attack();
 
     /** @brief Update attack state.
      *  @param delta Time since last update.
      */
-    virtual void tick(float const delta) override;
-
-    /** @brief Mark attack for destruction. */
-    void destroy();
+    virtual bool tick(float const delta) override;
 
     int damage{};
     const Entity* owner;

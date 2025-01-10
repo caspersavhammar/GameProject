@@ -26,7 +26,7 @@ public:
     /** @brief Custom tick function called from GameState.cc
      *  @param delta Time since last update in seconds.
      */
-    void tick(float delta);
+    bool tick(float delta);
 
     /** @brief Check how many enemies are currently active in the field, used by GameState.cc
      *  @returns Vector with Enemy*.

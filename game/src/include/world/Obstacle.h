@@ -24,9 +24,13 @@ public:
     /** @brief Update obstacle state.
      *  @param delta Time since last update.
      */
-    void tick(float delta) override { (void)delta; };
 
 private:
     bool blocking;
     bool damage;
+    bool tick(float delta) override
+    {
+        (void)delta;
+        return true;
+    };
 };

@@ -22,5 +22,5 @@ public:
     /** @brief Update player state.
      *  @param delta Time since last update in seconds.
      */
-    virtual void tick(float delta) = 0;
+    virtual bool tick(float delta) = 0;
 };

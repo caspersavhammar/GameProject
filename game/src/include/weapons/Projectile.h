@@ -24,7 +24,7 @@ public:
     /** @brief Update projectile position.
      *  @param delta Time since last update.
      */
-    void tick(float delta) override;
+    bool tick(float delta) override;
 
 private:
     float speed{};

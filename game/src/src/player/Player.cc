@@ -29,11 +29,11 @@ void Player::die()
     isDead = true;
 }
 
-void Player::tick(float delta)
+bool Player::tick(float delta)
 {
     if (currentHP <= 0)
     {
-        die();
+        return false;
     }
 
     if (dashing)
@@ -67,6 +67,7 @@ void Player::tick(float delta)
         // Reset direction at the end of every frame so that the player doesn't keep moving in eternity.
         direction = Vector2f{};
     }
+    return true;
 }
 
 void Player::setDirection(Vector2f const& newDirection)

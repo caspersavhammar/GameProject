@@ -41,7 +41,7 @@ public:
     /** @brief Update player state.
      *  @param delta Time since last update in seconds.
      */
-    void tick(float delta);
+    bool tick(float delta);
 
     /** @brief Handle collision with other entities.
      *  @param other Entity the player collided with.

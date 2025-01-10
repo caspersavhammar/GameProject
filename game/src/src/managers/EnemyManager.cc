@@ -120,13 +120,12 @@ void EnemyManager::benchEnemy(Enemy* enemy)
     player->addXP(enemy->xpDrop);
     --currentNumberOfActiveEnemies;
 }
-
-void EnemyManager::tick(float delta)
+bool EnemyManager::tick(float delta)
 {
     // Debug
     if (NO_ENEMIES)
     {
-        return;
+        return true;
     }
 
     Vector2f playerCurrentPos{calculatePlayerPos()};
@@ -154,6 +153,7 @@ void EnemyManager::tick(float delta)
             advanceToNextWave();
         }
     }
+    return true;
 }
 
 void EnemyManager::advanceToNextWave()

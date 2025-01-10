@@ -1,6 +1,5 @@
 #include "managers/CollisionManager.h"
 #include <algorithm>
-#include <pthread.h>
 
 CollisionManager* CollisionManager::instance;
 
@@ -112,7 +111,6 @@ vector<Collider*> CollisionManager::getCollidersDebugRect(FloatRect const& viewB
 
 void CollisionManager::addMovableCollider(Collider* collider)
 {
-    cout << "movablecolliders: " << instance->movableColliders.size() << endl;
     instance->movableColliders.push_back(collider);
 }
 

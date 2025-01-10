@@ -1,9 +1,11 @@
 #include "enemy/Enemy.h"
+#include "player/Player.h"
 
 Enemy::Enemy(const Player* player) :
     immortal{false}, speed{225.f}, updateFrequency{0.5f}, countDown{0.1f}, immortalDuration{1.f},
     immortalTime{immortalDuration},
-    animation{AssetManager::getInstance().getTexture("assets/sprites/MeleeEnemy.png"), sf::Vector2i{4, 4}, 3, 0.10f}
+    animation{AssetManager::getInstance().getTexture("assets/sprites/MeleeEnemy.png"), sf::Vector2i{4, 4}, 3, 0.10f},
+    player{player}
 {
     updateDestination(player->getPosition());
 }
@@ -82,8 +84,10 @@ void Enemy::addDamageNumber(int const damage)
     damageNumbers.push_back(numb);
 }
 
-bool Enemy::tick(float const delta, Vector2f const& playerPos)
+bool Enemy::tick(float const delta)
 {
+    Vector2f playerPos{player->getPosition()};
+
     if (currentHP <= 0)
         return false;
     // Update the targetPos at predetermined intervals, rather than every frame

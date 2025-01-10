@@ -1,6 +1,7 @@
 #pragma once
 
 #include "managers/CollisionManager.h"
+#include "managers/UpdateManager.h"
 
 class Player;
 
@@ -17,7 +18,7 @@ public:
      *  @param owner Entity wielding the weapon.
      *  @param cooldown Time between attacks.
      */
-    Weapon(CollisionManager const& cm, const Entity* owner, float cooldown);
+    Weapon(CollisionManager const& cm, UpdateManager const& um, const Entity* owner, float cooldown);
 
     /** @brief Virtual destructor. */
     virtual ~Weapon() = default;
@@ -43,6 +44,7 @@ protected:
     bool onCooldown();
 
     CollisionManager cm;
+    UpdateManager um;
     const Entity* owner{nullptr};
 
     Clock cooldownClock{};

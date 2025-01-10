@@ -1,4 +1,5 @@
 #include "player/Player.h"
+#include "managers/UpdateManager.h"
 
 Player::Player(World* world) :
     Collider(), world{world},
@@ -13,9 +14,10 @@ Player::Player(World* world) :
     setScale(TILE / getLocalBounds().width, TILE / getLocalBounds().width);
     setOrigin(getLocalBounds().width / 2, getLocalBounds().height / 2);
     CollisionManager cm = CollisionManager::getInstance();
+    UpdateManager um = UpdateManager::getInstance();
 
-    currentRightHandWeapon = new Sword(cm, this);
-    currentLeftHandWeapon = new Bow{cm, this};
+    currentRightHandWeapon = new Sword(this);
+    currentLeftHandWeapon = new Bow{this};
 }
 
 Player::~Player()

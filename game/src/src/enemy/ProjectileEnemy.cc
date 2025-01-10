@@ -1,7 +1,6 @@
 #include "enemy/ProjectileEnemy.h"
 
-ProjectileEnemy::ProjectileEnemy(const Player* player) :
-    Enemy(player), bow{new Bow(CollisionManager::getInstance(), this)}, fireRateThrottle{1.f}
+ProjectileEnemy::ProjectileEnemy(const Player* player) : Enemy(player), bow{new Bow(this)}, fireRateThrottle{1.f}
 {
     setTexture(AssetManager::getInstance().getTexture("assets/sprites/ProjectileEnemy.png"));
     setTextureRect(animation.imgIndex);

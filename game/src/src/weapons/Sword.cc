@@ -1,6 +1,10 @@
 #include "weapons/Sword.h"
+#include "managers/CollisionManager.h"
+#include "managers/UpdateManager.h"
 
-Sword::Sword(const CollisionManager& cm, const Entity* owner) : Weapon(cm, owner, 1000) {}
+Sword::Sword(const Entity* owner) : Weapon(CollisionManager::getInstance(), UpdateManager::getInstance(), owner, 1000)
+{
+}
 
 void Sword::setup()
 {
@@ -9,7 +13,6 @@ void Sword::setup()
 
 void Sword::attack(Vector2f const& targetPos, float const rotation)
 {
-    CollisionManager cm{CollisionManager::getInstance()};
     Slash* slash = new Slash(owner->getPosition(), targetPos, rotation, owner);
     cm.addMovableCollider(slash);
 }

@@ -17,7 +17,7 @@ public:
      *  @param cm Reference to collision manager.
      *  @param owner Entity wielding the sword.
      */
-    Sword(CollisionManager const& cm, const Entity* owner);
+    Sword(const Entity* owner);
 
     /** @brief Default destructor. */
     ~Sword() = default;

@@ -13,20 +13,20 @@ UpdateManager& UpdateManager::getInstance()
     return *instance;
 }
 
-void UpdateManager::addToUpdateVector(Collider* collider)
+void UpdateManager::addToUpdateVector(Tickable* collider)
 {
-    updateable.push_back(collider);
+    instance->updateable.push_back(collider);
 }
 
 void UpdateManager::update(float delta)
 {
-    for (Collider* collider : updateable)
+    for (Tickable* collider : updateable)
     {
         if (!collider->tick(delta))
             graveyard.push_back(collider);
     }
 
-    for (Collider* collider : graveyard)
+    for (Tickable* collider : graveyard)
     {
         updateable.erase(std::remove(updateable.begin(), updateable.end(), collider));
         delete collider;

@@ -12,4 +12,5 @@ void Bow::attack(Vector2f const& targetPos)
     Arrow* arrow{new Arrow(owner->getPosition(), targetPos, owner, 200)};
 
     cm.addMovableCollider(arrow);
+    um.addToUpdateVector(arrow);
 }

@@ -15,4 +15,5 @@ void Sword::attack(Vector2f const& targetPos, float const rotation)
 {
     Slash* slash = new Slash(owner->getPosition(), targetPos, rotation, owner);
     cm.addMovableCollider(slash);
+    um.addToUpdateVector(slash);
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "entities/Entity.h"
+#include "interfaces/tickable.h"
 #include "managers/AssetManager.h"
 
 /** @file Collider.h
@@ -8,7 +9,7 @@
  */
 
 /** @brief Base class for all game entities with colliders. */
-class Collider : public Entity
+class Collider : public Entity, public Tickable
 {
 public:
     /** @brief Constructor using Entitys constructor. */

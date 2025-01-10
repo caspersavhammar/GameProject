@@ -1,6 +1,7 @@
 #pragma once
 
-#include "entities/Collider.h"
+#include "Common.h"
+#include "interfaces/tickable.h"
 
 class UpdateManager
 {
@@ -8,13 +9,13 @@ public:
     static UpdateManager& getInstance();
 
     // TODO: rename
-    void addToUpdateVector(Collider*);
+    void addToUpdateVector(Tickable*);
     void update(float delta);
 
 private:
     UpdateManager() = default;
     static UpdateManager* instance;
 
-    vector<Collider*> updateable{};
-    vector<Collider*> graveyard{};
+    vector<Tickable*> updateable{};
+    vector<Tickable*> graveyard{};
 };

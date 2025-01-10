@@ -1,5 +1,6 @@
 #include "managers/CollisionManager.h"
 #include <algorithm>
+#include <pthread.h>
 
 CollisionManager* CollisionManager::instance;
 
@@ -15,6 +16,7 @@ CollisionManager& CollisionManager::getInstance()
 
 vector<Attack*> CollisionManager::getAttacks()
 {
+    cleanColliders();
     vector<Attack*> attacks{};
 
     for (Collider* collider : movableColliders)
@@ -26,19 +28,8 @@ vector<Attack*> CollisionManager::getAttacks()
     return attacks;
 }
 
-void CollisionManager::updateLogic(float delta)
+void CollisionManager::update()
 {
-    return;
-    for (Collider* collider : instance->movableColliders)
-    {
-        collider->tick(delta);
-    }
-}
-
-void CollisionManager::update(float delta)
-{
-    updateLogic(delta);
-
     checkCollisions(movableColliders, movableColliders);
     checkCollisions(movableColliders, stationaryColliders);
 }
@@ -49,6 +40,7 @@ void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider
     {
         for (Collider* collidas : second)
         {
+            cout << "I am" << endl;
             // Check if any of the objects is in the graveyard in which case it is deleted after every collision.
             if (std::find(graveyard.begin(), graveyard.end(), collidas) != graveyard.end())
                 continue;
@@ -58,6 +50,7 @@ void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider
 
             if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
             {
+                cout << "BONK!!" << endl;
                 collider->onCollision(*collidas);
 
                 if (std::find(graveyard.begin(), graveyard.end(), collidas) != graveyard.end())
@@ -117,6 +110,7 @@ vector<Collider*> CollisionManager::getCollidersDebugRect(FloatRect const& viewB
 
 void CollisionManager::addMovableCollider(Collider* collider)
 {
+    cout << "movablecolliders: " << instance->movableColliders.size() << endl;
     instance->movableColliders.push_back(collider);
 }
 

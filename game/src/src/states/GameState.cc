@@ -1,10 +1,17 @@
 #include "states/GameState.h"
+#include "managers/CollisionManager.h"
 #include "managers/UpdateManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
     State(window, States::GamePlay), world{level}, player{&world}, enemyManager{&player, &gameView}
 {
-    CollisionManager::getInstance().addMovableCollider(&player);
+    CollisionManager cm{CollisionManager::getInstance()};
+    UpdateManager um{UpdateManager::getInstance()};
+
+    cm.addMovableCollider(&player);
+    um.addToUpdateVector(&player);
+    um.addToUpdateVector(&enemyManager);
+
     Player::resetXP();
     initUI();
     panToFollowPlayer(true);
@@ -148,10 +155,10 @@ void GameState::initViews()
 void GameState::updateGame(float delta)
 {
     UpdateManager::getInstance().update(delta);
-    CollisionManager::getInstance().update(delta);
+    /*CollisionManager::getInstance().update(delta);*/
 
-    player.tick(delta);
-    enemyManager.tick(delta);
+    /*player.tick(delta);*/
+    /*enemyManager.tick(delta);*/
 
     panToFollowPlayer();
 }

@@ -23,7 +23,7 @@ public:
     /** @brief Update collision checks and entity states.
      *  @param delta Time since last update in seconds.
      */
-    void update(float delta);
+    void update();
 
     /** @brief Add a moving entity to collision checking.
      *  @param collider Pointer to movable collider entity.
@@ -57,11 +57,6 @@ public:
 private:
     /** @brief Private constructor for singleton pattern. */
     CollisionManager() = default;
-
-    /** @brief Update collision logic.
-     *  @param delta Time since last update in seconds.
-     */
-    void updateLogic(float delta);
 
     /** @brief Remove inactive colliders. */
     void cleanColliders();

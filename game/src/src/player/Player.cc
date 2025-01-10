@@ -7,7 +7,7 @@ Player::Player(World* world) :
     dashCoolDown{2.f}
 {
     maxHP = 100;
-    currentHP = 100;
+    currentHP = 10;
     setTexture(AssetManager::getInstance().getTexture("assets/sprites/Player2.png"));
     setTextureRect(animation.imgIndex);
     setPosition(world->getSpawnPoint());
@@ -33,9 +33,11 @@ void Player::die()
 
 bool Player::tick(float delta)
 {
+    if (isDead)
+        return false;
     if (currentHP <= 0)
     {
-        return false;
+        die();
     }
 
     if (dashing)

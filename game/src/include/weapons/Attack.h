@@ -34,6 +34,7 @@ public:
     const Entity* owner;
 
 protected:
+    bool dead{};
     float ttl{};          // Time to live
     float speed{};        // Movement speed
     Vector2f targetPos{}; // Target position

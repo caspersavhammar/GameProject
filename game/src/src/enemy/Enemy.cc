@@ -8,6 +8,8 @@ Enemy::Enemy(const Player* player) :
     updateDestination(player->getPosition());
 }
 
+Enemy::~Enemy() {}
+
 void Enemy::draw(RenderWindow* window) const
 {
     for (const auto& dmg : damageNumbers)

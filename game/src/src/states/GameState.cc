@@ -3,14 +3,13 @@
 #include "managers/UpdateManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
-    State(window, States::GamePlay), world{level}, player{&world}, enemyManager{&player, &gameView}
+    State(window, States::GamePlay), world{level}, player{new Player(&world)}, enemyManager{player, &gameView}
 {
     CollisionManager cm{CollisionManager::getInstance()};
     UpdateManager um{UpdateManager::getInstance()};
 
-    cm.addMovableCollider(&player);
-    um.addToUpdateVector(&player);
-    um.addToUpdateVector(&enemyManager);
+    cm.addMovableCollider(player);
+    um.addToUpdateVector(player);
 
     Player::resetXP();
     initUI();
@@ -20,6 +19,7 @@ GameState::GameState(RenderWindow* window, string const& level) :
 GameState::~GameState()
 {
     CollisionManager::getInstance().emptyColliders();
+    UpdateManager::getInstance().cleanup();
 }
 
 States GameState::tick(float delta)
@@ -30,10 +30,10 @@ States GameState::tick(float delta)
         return States::Pause;
     }
 
-    if (player.getIsDead())
+    if (player->getIsDead())
         return States::GameOver;
 
-    if (player.getXP() >= nextUpgrade && !NO_UPGRADES)
+    if (player->getXP() >= nextUpgrade && !NO_UPGRADES)
     {
         nextUpgrade += (nextUpgrade * 0.8);
         return States::Upgrade;
@@ -53,7 +53,7 @@ void GameState::draw() const
 
     drawWorld();
     drawEntities();
-    window->draw(player);
+    window->draw(*player);
 
     if (SHOW_COLLIDERS == true)
     {
@@ -77,15 +77,15 @@ void GameState::handleInput(const InputEvent& event)
     switch (event.type)
     {
     case InputEvent::Move:
-        player.setDirection(event.direction);
+        player->setDirection(event.direction);
         break;
 
     case InputEvent::Attack:
-        player.attack(true, mousePos);
+        player->attack(true, mousePos);
         break;
 
     case InputEvent::Shoot:
-        player.attack(false, mousePos);
+        player->attack(false, mousePos);
         break;
 
     case InputEvent::Pause:
@@ -95,7 +95,7 @@ void GameState::handleInput(const InputEvent& event)
         break;
 
     case InputEvent::Dash:
-        player.dash();
+        player->dash();
         break;
     case InputEvent::Up:
         break;
@@ -145,7 +145,7 @@ void GameState::initUI()
 void GameState::initViews()
 {
     gameView.setSize(WIDTH, HEIGHT);
-    gameView.setCenter(player.getPosition());
+    gameView.setCenter(player->getPosition());
 
     guiView.setSize(WIDTH, HEIGHT);
     guiView.setCenter(WIDTH / 2, HEIGHT / 2);
@@ -156,9 +156,10 @@ void GameState::updateGame(float delta)
 {
     UpdateManager::getInstance().update(delta);
     /*CollisionManager::getInstance().update(delta);*/
+    CollisionManager::getInstance().update();
 
-    /*player.tick(delta);*/
-    /*enemyManager.tick(delta);*/
+    /*player->tick(delta);*/
+    enemyManager.tick(delta);
 
     panToFollowPlayer();
 }
@@ -173,8 +174,8 @@ void GameState::updateUI(float delta)
         fpsUpdateTimer = 0;
     }
 
-    hpBar.update("HP", player.getHP(), player.getMaxHP());
-    xpBar.update("XP", player.getXP(), nextUpgrade);
+    hpBar.update("HP", player->getHP(), player->getMaxHP());
+    xpBar.update("XP", player->getXP(), nextUpgrade);
 }
 
 void GameState::drawWorld() const
@@ -235,7 +236,7 @@ void GameState::drawCollidersDebug() const
     debugRectangle.setOutlineThickness(2.0f);
 
     // Ritar spelarens bounding box
-    sf::FloatRect bounds = player.getGlobalBounds();
+    sf::FloatRect bounds = player->getGlobalBounds();
     debugRectangle.setSize(sf::Vector2f(bounds.width, bounds.height));
     debugRectangle.setPosition(bounds.left, bounds.top);
     window->draw(debugRectangle);
@@ -286,7 +287,7 @@ void GameState::panToFollowPlayer(bool instant)
     float viewWidth{viewHeight * RATIO};
 
     Vector2f worldSize{world.getWorldSize()};
-    Vector2f playerPos{player.getPosition()};
+    Vector2f playerPos{player->getPosition()};
     Vector2f centerPos{gameView.getCenter()};
 
     // Distance from edge to trigger pad

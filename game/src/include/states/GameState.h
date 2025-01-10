@@ -45,7 +45,7 @@ public:
     /** @brief Get pointer to player object.
      *  @returns Pointer to current player instance.
      */
-    Player* getPlayer() { return &player; };
+    Player* getPlayer() { return player; };
 
 private:
     /** @brief Initialize game resources, world and GUI elements. */
@@ -83,7 +83,7 @@ private:
     View guiView;
 
     World world;
-    Player player;
+    Player* player;
     EnemyManager enemyManager;
 
     bool paused{};

@@ -15,6 +15,7 @@ public:
      *  @param player A Player* to be used for tracking the player.
      */
     MeleeEnemy(const Player* player);
+    ~MeleeEnemy();
 
 private:
     /** @brief What should the enemy do when player is within reach?

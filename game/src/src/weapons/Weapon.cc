@@ -6,6 +6,7 @@ Weapon::Weapon(CollisionManager const& cm, UpdateManager const& um, const Entity
 
     };
 
+Weapon::~Weapon() {}
 bool Weapon::onCooldown()
 {
     if (cooldownClock.getElapsedTime().asSeconds() > cooldown)

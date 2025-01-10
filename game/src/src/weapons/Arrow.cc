@@ -33,7 +33,7 @@ void Arrow::onCollision(Collider& other)
         if (!dynamic_cast<const Player*>(owner))
         {
             player->takeDamage(damage);
-            delete this;
+            dead = true;
         }
         return;
     }
@@ -43,7 +43,7 @@ void Arrow::onCollision(Collider& other)
         if (dynamic_cast<const Player*>(owner))
         {
             enemy->onAttacked(damage);
-            delete this;
+            dead = true;
         }
     }
 }

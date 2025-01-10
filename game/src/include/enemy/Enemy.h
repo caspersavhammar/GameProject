@@ -20,7 +20,7 @@ public:
     Enemy(const Player* player);
 
     /** @brief Destructor. */
-    virtual ~Enemy() = default;
+    virtual ~Enemy();
 
     /** @brief tick() inherited from Collider. CURRENTLY NOT IN USE, as Enemy requires a reference to the player.
      *  @param delta Time since last update in seconds.

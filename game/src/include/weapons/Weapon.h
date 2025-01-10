@@ -21,7 +21,7 @@ public:
     Weapon(CollisionManager const& cm, UpdateManager const& um, const Entity* owner, float cooldown);
 
     /** @brief Virtual destructor. */
-    virtual ~Weapon() = default;
+    virtual ~Weapon();
 
     /** @brief Perform ranged attack.
      *  @param targetPos Position to attack.

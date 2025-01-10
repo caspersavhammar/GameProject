@@ -22,6 +22,8 @@ Attack::~Attack()
 
 bool Attack::tick(float const delta)
 {
+    if (dead)
+        return false;
     ttl -= delta;
     if (ttl < 0)
     {

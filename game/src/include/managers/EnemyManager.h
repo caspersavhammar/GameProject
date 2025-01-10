@@ -7,7 +7,7 @@
 #include "managers/CollisionManager.h"
 #include "player/Player.h"
 
-class EnemyManager : public Tickable
+class EnemyManager
 /** @file EnemyManager.h
  *  @brief Manages and processes all Enemies.
  */

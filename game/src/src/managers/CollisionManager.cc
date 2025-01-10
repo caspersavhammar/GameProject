@@ -14,6 +14,10 @@ CollisionManager& CollisionManager::getInstance()
     return *instance;
 }
 
+CollisionManager::~CollisionManager() {
+
+};
+
 vector<Attack*> CollisionManager::getAttacks()
 {
     cleanColliders();
@@ -40,7 +44,6 @@ void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider
     {
         for (Collider* collidas : second)
         {
-            cout << "I am" << endl;
             // Check if any of the objects is in the graveyard in which case it is deleted after every collision.
             if (std::find(graveyard.begin(), graveyard.end(), collidas) != graveyard.end())
                 continue;
@@ -50,7 +53,6 @@ void CollisionManager::checkCollisions(vector<Collider*>& first, vector<Collider
 
             if (collider->getGlobalBounds().intersects(collidas->getGlobalBounds()))
             {
-                cout << "BONK!!" << endl;
                 collider->onCollision(*collidas);
 
                 if (std::find(graveyard.begin(), graveyard.end(), collidas) != graveyard.end())

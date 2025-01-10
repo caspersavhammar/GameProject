@@ -11,6 +11,8 @@ MeleeEnemy::MeleeEnemy(const Player* player) : Enemy(player)
     distanceFromPlayerToAct = 50;
 }
 
+MeleeEnemy::~MeleeEnemy() {}
+
 void MeleeEnemy::playerWithinReach(Vector2f const& playerPos, float const delta)
 {
     (void)playerPos;

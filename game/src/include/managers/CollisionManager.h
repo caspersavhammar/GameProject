@@ -20,6 +20,10 @@ public:
      */
     static CollisionManager& getInstance();
 
+    ~CollisionManager();
+
+    bool tick(float delta);
+
     /** @brief Update collision checks and entity states.
      *  @param delta Time since last update in seconds.
      */

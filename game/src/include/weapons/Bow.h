@@ -17,7 +17,7 @@ public:
      *  @param cm Reference to collision manager.
      *  @param owner Entity wielding the bow.
      */
-    Bow(CollisionManager const& cm, const Entity* owner);
+    Bow(const Entity* owner);
 
     /** @brief Default destructor. */
     ~Bow() = default;

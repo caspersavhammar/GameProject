@@ -28,6 +28,7 @@ vector<Attack*> CollisionManager::getAttacks()
 
 void CollisionManager::updateLogic(float delta)
 {
+    return;
     for (Collider* collider : instance->movableColliders)
     {
         collider->tick(delta);

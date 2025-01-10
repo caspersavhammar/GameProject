@@ -1,8 +1,8 @@
 #include "weapons/Weapon.h"
 
-Weapon::Weapon(CollisionManager const& cm, const Entity* _owner, float cooldown) :
+Weapon::Weapon(CollisionManager const& cm, UpdateManager const& um, const Entity* _owner, float cooldown) :
 
-    cm{cm}, owner{_owner}, cooldown{cooldown} {
+    cm{cm}, um{um}, owner{_owner}, cooldown{cooldown} {
 
     };
 

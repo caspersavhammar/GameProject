@@ -1,4 +1,5 @@
 #include "states/GameState.h"
+#include "managers/UpdateManager.h"
 
 GameState::GameState(RenderWindow* window, string const& level) :
     State(window, States::GamePlay), world{level}, player{&world}, enemyManager{&player, &gameView}
@@ -146,6 +147,7 @@ void GameState::initViews()
 
 void GameState::updateGame(float delta)
 {
+    UpdateManager::getInstance().update(delta);
     CollisionManager::getInstance().update(delta);
 
     player.tick(delta);

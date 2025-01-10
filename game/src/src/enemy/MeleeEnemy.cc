@@ -1,6 +1,6 @@
 #include "enemy/MeleeEnemy.h"
 
-MeleeEnemy::MeleeEnemy(const Player* player) : Enemy(player)
+MeleeEnemy::MeleeEnemy(Player* player) : Enemy(player)
 {
     setTexture(AssetManager::getInstance().getTexture("assets/sprites/MeleeEnemy.png"));
     setTextureRect(animation.imgIndex);

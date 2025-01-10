@@ -17,7 +17,7 @@ class Enemy : public Collider
 {
 public:
     /** @brief Constructor. */
-    Enemy(const Player* player);
+    Enemy(Player* player);
 
     /** @brief Destructor. */
     virtual ~Enemy();
@@ -128,5 +128,5 @@ protected:
     vector<DamageNumber> damageNumbers;
 
     Animation animation;
-    const Player* player;
+    Player* player;
 };

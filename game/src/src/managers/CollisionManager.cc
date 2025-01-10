@@ -85,12 +85,9 @@ void CollisionManager::removeCollider(Collider* entity)
 
 void CollisionManager::emptyColliders()
 {
-    for (Collider* e : movableColliders)
-        removeCollider(e);
-
     stationaryColliders.erase(stationaryColliders.begin(), stationaryColliders.end());
-
-    cleanColliders();
+    movableColliders.erase(movableColliders.begin(), movableColliders.end());
+    graveyard.erase(graveyard.begin(), graveyard.end());
 }
 
 vector<Collider*> CollisionManager::getCollidersDebugRect(FloatRect const& viewBounds)

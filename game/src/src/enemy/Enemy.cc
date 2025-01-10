@@ -1,7 +1,7 @@
 #include "enemy/Enemy.h"
 #include "player/Player.h"
 
-Enemy::Enemy(const Player* player) :
+Enemy::Enemy(Player* player) :
     immortal{false}, speed{225.f}, updateFrequency{0.5f}, countDown{0.1f}, immortalDuration{1.f},
     immortalTime{immortalDuration},
     animation{AssetManager::getInstance().getTexture("assets/sprites/MeleeEnemy.png"), sf::Vector2i{4, 4}, 3, 0.10f},
@@ -10,7 +10,10 @@ Enemy::Enemy(const Player* player) :
     updateDestination(player->getPosition());
 }
 
-Enemy::~Enemy() {}
+Enemy::~Enemy()
+{
+    player->addXP(xpDrop);
+}
 
 void Enemy::draw(RenderWindow* window) const
 {

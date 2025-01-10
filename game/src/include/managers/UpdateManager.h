@@ -2,6 +2,7 @@
 
 #include "Common.h"
 #include "entities/Collider.h"
+#include <SFML/Graphics/RenderWindow.hpp>
 
 class UpdateManager
 {
@@ -12,6 +13,7 @@ public:
     void addToUpdateVector(Collider*);
     void update(float delta);
     void cleanup();
+    void draw(sf::RenderWindow*);
 
 private:
     UpdateManager() = default;

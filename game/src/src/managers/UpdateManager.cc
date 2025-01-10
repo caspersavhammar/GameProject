@@ -1,5 +1,7 @@
 #include "managers/UpdateManager.h"
+#include "enemy/Enemy.h"
 #include "entities/Collider.h"
+#include <SFML/Graphics/RenderWindow.hpp>
 #include <algorithm>
 
 UpdateManager* UpdateManager::instance;
@@ -29,10 +31,23 @@ void UpdateManager::addToUpdateVector(Collider* collider)
     instance->updateable.push_back(collider);
 }
 
+void UpdateManager::draw(RenderWindow* renderWindow)
+{
+    for (Entity* drawable : updateable)
+    {
+        renderWindow->draw(*drawable);
+    }
+}
+
 void UpdateManager::update(float delta)
 {
+    CollisionManager::getInstance().update();
+
     for (Collider* collider : updateable)
     {
+        if (dynamic_cast<Player*>(collider))
+        {
+        }
         if (!collider->tick(delta))
             graveyard.push_back(collider);
     }
@@ -43,5 +58,6 @@ void UpdateManager::update(float delta)
         delete collider;
         collider = nullptr;
     }
+
     graveyard.clear();
 }

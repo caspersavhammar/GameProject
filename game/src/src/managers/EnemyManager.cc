@@ -1,4 +1,8 @@
 #include "managers/EnemyManager.h"
+#include "enemy/MeleeEnemy.h"
+#include "enemy/ProjectileEnemy.h"
+#include "managers/CollisionManager.h"
+#include "managers/UpdateManager.h"
 
 EnemyManager::EnemyManager(Player* player, const View* gameView) :
     player{player}, gameView{gameView}, wave{1}, enemiesToSpawn{2}, spawnInterval{4.f}
@@ -20,13 +24,7 @@ EnemyManager::EnemyManager(Player* player, const View* gameView) :
     maximumNumberOfAllowedEnemies = cachedEnemies.size();
 }
 
-EnemyManager::~EnemyManager()
-{
-    for (Enemy* enemy : cachedEnemies)
-    {
-        delete enemy;
-    }
-}
+EnemyManager::~EnemyManager() {}
 
 Vector2f EnemyManager::calculatePlayerPos() const
 {
@@ -81,35 +79,53 @@ void EnemyManager::spawnEnemy()
     ++totalNumberOfEnemiesSpawned;
     ++currentNumberOfActiveEnemies;
 
-    // Every 8th enemy should be a range-enemy
+    Enemy* enemy{};
     if (totalNumberOfEnemiesSpawned % 6 == 0)
     {
-        for (Enemy* i : cachedEnemies)
-        {
-            const ProjectileEnemy* rangedenemy{dynamic_cast<const ProjectileEnemy*>(i)};
-
-            if (rangedenemy && !i->activeInTheField)
-            {
-                swapVector(cachedEnemies, activeEnemies, i);
-                cm.addMovableCollider(i);
-                i->activeInTheField = true;
-                i->setPosition(randomSpawnPoint());
-                return;
-            }
-        }
+        enemy = new ProjectileEnemy(player);
     }
-
-    for (Enemy* i : cachedEnemies)
+    else
     {
-        if (!i->activeInTheField)
-        {
-            swapVector(cachedEnemies, activeEnemies, i);
-            cm.addMovableCollider(i);
-            i->activeInTheField = true;
-            i->setPosition(randomSpawnPoint());
-            return;
-        }
+        enemy = new MeleeEnemy(player);
     }
+
+    enemy->activeInTheField = true;
+    enemy->setPosition(randomSpawnPoint());
+
+    CollisionManager::getInstance().addMovableCollider(enemy);
+    UpdateManager::getInstance().addToUpdateVector(enemy);
+
+    // Every 8th enemy should be a range-enemy
+    /*if (totalNumberOfEnemiesSpawned % 6 == 0)*/
+    /*{*/
+    /*    for (Enemy* i : cachedEnemies)*/
+    /*    {*/
+    /*        const ProjectileEnemy* rangedenemy{dynamic_cast<const ProjectileEnemy*>(i)};*/
+    /**/
+    /*        if (rangedenemy && !i->activeInTheField)*/
+    /*        {*/
+    /*            swapVector(cachedEnemies, activeEnemies, i);*/
+    /*            cm.addMovableCollider(i);*/
+    /*            UpdateManager::getInstance().addToUpdateVector(i);*/
+    /*            i->activeInTheField = true;*/
+    /*            i->setPosition(randomSpawnPoint());*/
+    /*            return;*/
+    /*        }*/
+    /*    }*/
+    /*}*/
+
+    /*for (Enemy* i : cachedEnemies)*/
+    /*{*/
+    /*    if (!i->activeInTheField)*/
+    /*    {*/
+    /*        swapVector(cachedEnemies, activeEnemies, i);*/
+    /*        cm.addMovableCollider(i);*/
+    /*        UpdateManager::getInstance().addToUpdateVector(i);*/
+    /*        i->activeInTheField = true;*/
+    /*        i->setPosition(randomSpawnPoint());*/
+    /*        return;*/
+    /*    }*/
+    /*}*/
 }
 
 void EnemyManager::benchEnemy(Enemy* enemy)
@@ -132,10 +148,9 @@ bool EnemyManager::tick(float delta)
 
     for (Enemy* enemy : activeEnemies)
     {
-        if (enemy->activeInTheField)
-            enemy->tick(delta, playerCurrentPos);
-        else
-            benchEnemy(enemy);
+        /*if (enemy->activeInTheField)*/
+        /*enemy->tick(delta, playerCurrentPos);*/
+        /*else benchEnemy(enemy);*/
     }
 
     countDown -= delta;

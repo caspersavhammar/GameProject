@@ -53,7 +53,7 @@ void GameState::draw() const
 
     drawWorld();
     drawEntities();
-    window->draw(*player);
+    /*window->draw(*player);*/
 
     if (SHOW_COLLIDERS == true)
     {
@@ -61,7 +61,6 @@ void GameState::draw() const
     }
 
     drawUI();
-
     window->display();
 }
 
@@ -155,7 +154,6 @@ void GameState::initViews()
 void GameState::updateGame(float delta)
 {
     UpdateManager::getInstance().update(delta);
-    /*CollisionManager::getInstance().update(delta);*/
     CollisionManager::getInstance().update();
 
     /*player->tick(delta);*/
@@ -200,6 +198,9 @@ void GameState::drawWorld() const
 
 void GameState::drawEntities() const
 {
+    UpdateManager::getInstance().draw(window);
+    return;
+
     for (Entity* e : CollisionManager::getInstance().getAttacks())
     {
         window->draw(*e);

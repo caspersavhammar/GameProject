@@ -14,7 +14,7 @@ public:
     /** @brief Constructor.
      *  @param Player A Player* to be used for tracking the player.
      */
-    ProjectileEnemy(const Player* player);
+    ProjectileEnemy(Player* player);
 
     /** @brief Destructor. */
     ~ProjectileEnemy();

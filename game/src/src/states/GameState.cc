@@ -18,8 +18,8 @@ GameState::GameState(RenderWindow* window, string const& level) :
 
 GameState::~GameState()
 {
-    CollisionManager::getInstance().emptyColliders();
     UpdateManager::getInstance().cleanup();
+    CollisionManager::getInstance().emptyColliders();
 }
 
 States GameState::tick(float delta)

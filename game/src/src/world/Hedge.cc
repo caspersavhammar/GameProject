@@ -1,6 +1,6 @@
 #include "world/Hedge.h"
 
-Hedge::Hedge(float const x, float const y, int const part)
+Hedge::Hedge(float const x, float const y, int const part) : Obstacle(true, true)
 {
     setPosition(x, y);
 

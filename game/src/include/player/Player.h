@@ -8,7 +8,6 @@
 #include "managers/CollisionManager.h"
 #include "weapons/Bow.h"
 #include "weapons/Sword.h"
-#include "world/Obstacle.h"
 #include "world/World.h"
 
 /** @file Player.h
@@ -75,6 +74,8 @@ public:
      */
     Vector2f getDirection() const { return mostRecentDirection; };
 
+    void setBlockDirection(Vector2f const& dir);
+
     /** @brief Dashes the player a short distance forward, requires that the player is moving
      */
     void dash(int dashLength = 125);
@@ -92,6 +93,16 @@ public:
     /** @brief sets player XP to 0.*/
     static void resetXP();
 
+    /** @brief Check if player can move to new position.
+     *  @returns True if player can take damage.
+     */
+    bool canTakeDamage();
+
+    /** @brief lowers current HP by amount.
+     *  @param amount (int) of HP to remove.
+     */
+    void takeDamage(int amount);
+
 private:
     /** @brief Check if player can move to new position.
      *  @param newPos Position to check.
@@ -108,16 +119,6 @@ private:
      *  @param delta Time since last update in seconds.
      */
     void animate(float delta);
-
-    /** @brief Check if player can move to new position.
-     *  @returns True if player can take damage.
-     */
-    bool canTakeDamage();
-
-    /** @brief lowers current HP by amount.
-     *  @param amount (int) of HP to remove.
-     */
-    void takeDamage(int amount);
 
     bool isDead{};
     Clock damageClock;

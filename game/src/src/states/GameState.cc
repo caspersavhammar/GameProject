@@ -156,7 +156,6 @@ void GameState::updateGame(float delta)
     UpdateManager::getInstance().update(delta);
     CollisionManager::getInstance().update();
 
-    /*player->tick(delta);*/
     enemyManager.tick(delta);
 
     panToFollowPlayer();
@@ -173,7 +172,7 @@ void GameState::updateUI(float delta)
     }
 
     hpBar.update("HP", player->getHP(), player->getMaxHP());
-    xpBar.update("XP", player->getXP(), nextUpgrade);
+    xpBar.update("XP", Player::getXP(), nextUpgrade);
 }
 
 void GameState::drawWorld() const

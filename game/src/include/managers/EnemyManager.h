@@ -57,11 +57,6 @@ private:
      */
     void spawnEnemy();
 
-    /** @brief Bench and emey.
-     *  @details Sets the enemy as inactive and moves it to the benched list.
-     */
-    void benchEnemy(Enemy* enemy);
-
     void advanceToNextWave();
 
     /** @brief Player pointer used for move target. */

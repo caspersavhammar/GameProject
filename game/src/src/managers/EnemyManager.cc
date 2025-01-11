@@ -7,18 +7,6 @@
 EnemyManager::EnemyManager(Player* player, const View* gameView) :
     player{player}, gameView{gameView}, wave{1}, enemiesToSpawn{2}, spawnInterval{4.f}
 {
-    // Pre-allocate for 100 enemies.
-    for (int i{0}; i < 100; ++i)
-    {
-        cachedEnemies.push_back(new MeleeEnemy(player));
-    }
-
-    for (int i{0}; i < 4; ++i)
-    {
-        cachedEnemies.push_back(new ProjectileEnemy(player));
-    }
-
-    // Seed the random generator
     srand(time(NULL));
 
     maximumNumberOfAllowedEnemies = cachedEnemies.size();
@@ -94,63 +82,14 @@ void EnemyManager::spawnEnemy()
 
     CollisionManager::getInstance().addMovableCollider(enemy);
     UpdateManager::getInstance().addToUpdateVector(enemy);
-
-    // Every 8th enemy should be a range-enemy
-    /*if (totalNumberOfEnemiesSpawned % 6 == 0)*/
-    /*{*/
-    /*    for (Enemy* i : cachedEnemies)*/
-    /*    {*/
-    /*        const ProjectileEnemy* rangedenemy{dynamic_cast<const ProjectileEnemy*>(i)};*/
-    /**/
-    /*        if (rangedenemy && !i->activeInTheField)*/
-    /*        {*/
-    /*            swapVector(cachedEnemies, activeEnemies, i);*/
-    /*            cm.addMovableCollider(i);*/
-    /*            UpdateManager::getInstance().addToUpdateVector(i);*/
-    /*            i->activeInTheField = true;*/
-    /*            i->setPosition(randomSpawnPoint());*/
-    /*            return;*/
-    /*        }*/
-    /*    }*/
-    /*}*/
-
-    /*for (Enemy* i : cachedEnemies)*/
-    /*{*/
-    /*    if (!i->activeInTheField)*/
-    /*    {*/
-    /*        swapVector(cachedEnemies, activeEnemies, i);*/
-    /*        cm.addMovableCollider(i);*/
-    /*        UpdateManager::getInstance().addToUpdateVector(i);*/
-    /*        i->activeInTheField = true;*/
-    /*        i->setPosition(randomSpawnPoint());*/
-    /*        return;*/
-    /*    }*/
-    /*}*/
 }
 
-void EnemyManager::benchEnemy(Enemy* enemy)
-{
-    CollisionManager cm{CollisionManager::getInstance()};
-    cm.removeCollider(enemy);
-    swapVector(activeEnemies, cachedEnemies, enemy);
-    player->addXP(enemy->xpDrop);
-    --currentNumberOfActiveEnemies;
-}
 bool EnemyManager::tick(float delta)
 {
     // Debug
     if (NO_ENEMIES)
     {
         return true;
-    }
-
-    Vector2f playerCurrentPos{calculatePlayerPos()};
-
-    for (Enemy* enemy : activeEnemies)
-    {
-        /*if (enemy->activeInTheField)*/
-        /*enemy->tick(delta, playerCurrentPos);*/
-        /*else benchEnemy(enemy);*/
     }
 
     countDown -= delta;

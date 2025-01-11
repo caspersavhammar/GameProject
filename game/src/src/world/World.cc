@@ -1,4 +1,7 @@
 #include "world/World.h"
+#include "managers/UpdateManager.h"
+#include <memory>
+#include <type_traits>
 
 World::World(string const& name) : name{name}
 {
@@ -8,6 +11,11 @@ World::World(string const& name) : name{name}
     }
 
     load();
+}
+World::~World()
+{
+    for (auto pair : world)
+        world.clear();
 }
 
 int World::getHeight() const
@@ -80,16 +88,18 @@ void World::parse()
             case '.':
                 world.emplace_back(coord, Grass{xPos, yPos});
                 break;
-            case '#':
-                CollisionManager::getInstance().addStationaryCollider(new Wall{xPos, yPos});
-                world.emplace_back(coord, Wall{xPos, yPos});
-                break;
             case 'o':
             case 's':
                 addTree(x, y, data[y][x]);
                 break;
             case '/':
                 addHedge(x, y);
+                break;
+            case '#':
+                Wall* wall{new Wall{xPos, yPos}};
+                CollisionManager::getInstance().addStationaryCollider(wall);
+                UpdateManager::getInstance().addToUpdateVector(wall);
+                world.emplace_back(coord, Wall{xPos, yPos});
                 break;
             }
         }
@@ -114,6 +124,7 @@ void World::addHedge(int x, int y)
     Hedge* hedge = new Hedge{xPos, yPos, calcHedgeType(n, ne, e, se, s, sw, w, nw)};
     CollisionManager::getInstance().addStationaryCollider(hedge);
     world.emplace_back(coord, *hedge);
+    delete hedge;
 }
 
 int World::calcHedgeType(bool n, bool ne, bool e, bool se, bool s, bool sw, bool w, bool nw)
@@ -195,6 +206,7 @@ void World::addTree(int x, int y, char type)
             };
             CollisionManager::getInstance().addStationaryCollider(tree);
             world.emplace_back(coord, *tree);
+            delete tree;
         }
     }
 }

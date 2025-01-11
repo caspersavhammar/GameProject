@@ -1,3 +1,10 @@
+# Komplettering
+Minskad coupling och nya väggtyper är implementerat.
+Centralisering av minneshantering också men med vissa funktioner icke fungerande.
+Ett gott försök i vilket fall.
+
+
+
 # TDP005 Game Project
 
 A 2D action game built with SFML where players fight enemies, level up, and upgrade their abilities.

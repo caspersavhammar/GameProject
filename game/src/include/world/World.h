@@ -19,6 +19,7 @@ public:
      *  @param name Name of level file to load.
      */
     World(string const& name);
+    ~World();
 
     /** @brief Get world height in tiles.
      *  @returns Height of world.

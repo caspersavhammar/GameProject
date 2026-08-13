@@ -1,10 +1,3 @@
-# Komplettering
-Minskad coupling och nya väggtyper är implementerat.
-Centralisering av minneshantering också men med vissa funktioner icke fungerande.
-Ett gott försök i vilket fall.
-
-
-
 # TDP005 Game Project
 
 A 2D action game built with SFML where players fight enemies, level up, and upgrade their abilities.
@@ -33,7 +26,9 @@ This is a top-down 2D game where players navigate through levels, fight enemies,
 cd game
 make
 ```
+
 ### Cmake
+
 ```bash
 cd game
 mkdir build
@@ -49,6 +44,7 @@ Assets path are relative to game root directory, meaning `TDP005/game/`. Make su
 For cmake run using `./build/bin/game`, for normal Makefile run using `./bin/game.out`.
 
 The game can be run with the following flags:
+
 ```
 --fullscreen
 --max
@@ -78,13 +74,14 @@ To add new or to change current levels, this tool is usefull for quicker editing
 - `bin/`- Binary files for build.
 - `levels/`: Level files, ASCII files representing tiles.
 - `src/`: Header and C++ files.
-    - `include/`: Header files.
-    - `src/`: Source files.
+  - `include/`: Header files.
+  - `src/`: Source files.
 - `CMakeLists.txt`: Cmake build configuration.
 - `Makefile`: Makefile build configuration.
 
 ## Authors
-- Mattias Ajander, mataj513@student.liu.se
-- Joakim Engström, joaen574@student.liu.se
-- Alve Källberg, alvka474@student.liu.se
-- Casper Sävhammar, casav929@student.liu.se
+
+- Mattias Ajander, <mataj513@student.liu.se>
+- Joakim Engström, <joaen574@student.liu.se>
+- Alve Källberg, <alvka474@student.liu.se>
+- Casper Sävhammar, <casav929@student.liu.se>
